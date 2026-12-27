@@ -1,0 +1,68 @@
+id: keep-speaking-german
+level: B1
+status: draft
+title:
+  german: Können wir Deutsch sprechen?
+  english: Can we speak German?
+situation: You order in a café, the waiter switches to English, and you want to carry on in German.
+dialogue:
+  - speaker: Du
+    german: Hallo, ich hätte gern einen Kaffee und ein … Moment, mir fällt das Wort nicht ein.
+    english: Hello, I'd like a coffee and a … hang on, I can't think of the word.
+  - speaker: Kellner
+    german: No problem, we can speak English!
+    english: No problem, we can speak English!
+  - speaker: Du
+    german: Danke, das ist nett. Aber können wir Deutsch sprechen? Ich möchte üben, weil ich hier wohne.
+    english: Thanks, that's kind. But can we speak German? I want to practise because I live here.
+  - speaker: Kellner
+    german: Ach so, klar! Was möchten Sie denn zum Kaffee?
+    english: Oh, I see, of course! What would you like with your coffee?
+  - speaker: Du
+    german: Das da vorne. Wie sagt man das auf Deutsch?
+    english: That one at the front. How do you say that in German?
+  - speaker: Kellner
+    german: Das ist ein Streuselkuchen. Möchten Sie ihn hier essen oder mitnehmen?
+    english: That's a crumble cake. Would you like to eat it here or take it away?
+  - speaker: Du
+    german: Entschuldigung, das habe ich nicht verstanden. Etwas langsamer, bitte.
+    english: Sorry, I didn't understand that. A bit slower, please.
+  - speaker: Kellner
+    german: Gern. Essen Sie hier, oder möchten Sie den Kuchen mitnehmen?
+    english: Sure. Are you eating here, or would you like to take the cake away?
+  - speaker: Du
+    german: Ich esse hier. Danke, dass Sie Deutsch mit mir sprechen!
+    english: I'm eating here. Thanks for speaking German with me!
+vocab:
+  - fehler
+  - ueben
+  - verbessern
+  - weil
+  - koennen-wir-deutsch-sprechen
+  - koennen-sie-das-noch-mal-sagen
+  - etwas-langsamer-bitte
+  - das-habe-ich-nicht-verstanden
+  - wie-sagt-man-das-auf-deutsch
+  - mir-faellt-das-wort-nicht-ein
+grammar:
+  explanation: After weil, wenn and dass the conjugated verb goes to the end, as in "Ich möchte üben, weil ich hier wohne."
+  reference: subordinate-clauses
+exercises:
+  - kind: build
+    english: Can we speak German?
+    german: Können wir Deutsch sprechen?
+  - kind: gap
+    sentence: Ich möchte üben, weil ich hier ___.
+    answer: wohne
+    hint: wohnen
+  - kind: build
+    english: I'm learning German because I live here.
+    german: Ich lerne Deutsch, weil ich hier wohne.
+  - kind: gap
+    sentence: Mir fällt das Wort nicht ___.
+    answer: ein
+    hint: the missing part of einfallen
+  - kind: gap
+    sentence: Es hilft mir, wenn Sie meine Fehler ___.
+    answer: verbessern
+    hint: to correct

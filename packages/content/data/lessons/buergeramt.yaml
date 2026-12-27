@@ -1,0 +1,63 @@
+id: buergeramt
+level: A2
+status: draft
+title:
+  german: Beim Bürgeramt
+  english: At the citizens' office
+situation: You have moved into a new flat and go to the Bürgeramt to register your address.
+dialogue:
+  - speaker: Du
+    german: Guten Morgen. Ich habe um zehn einen Termin.
+    english: Good morning. I have an appointment at ten.
+  - speaker: Mitarbeiterin
+    german: Guten Morgen. Worum geht es denn?
+    english: Good morning. What is it about?
+  - speaker: Du
+    german: Ich bin umgezogen und möchte mich anmelden.
+    english: I've moved and would like to register.
+  - speaker: Mitarbeiterin
+    german: Haben Sie Ihren Ausweis und die Wohnungsgeberbestätigung mitgebracht?
+    english: Have you brought your ID and the landlord's confirmation?
+  - speaker: Du
+    german: Ja, hier bitte. Das Formular habe ich auch schon ausgefüllt.
+    english: Yes, here you are. I've already filled in the form too.
+  - speaker: Mitarbeiterin
+    german: Sehr gut. Dann unterschreiben Sie bitte hier unten.
+    english: Very good. Then please sign down here.
+  - speaker: Du
+    german: Gern. Brauchen Sie sonst noch etwas?
+    english: Sure. Do you need anything else?
+  - speaker: Mitarbeiterin
+    german: Nein, das war's schon. Schönen Tag noch!
+    english: No, that's it already. Have a nice day!
+vocab:
+  - buergeramt
+  - anmeldung
+  - formular
+  - ausweis
+  - wohnungsgeberbestaetigung
+  - sich-anmelden
+  - ausfuellen
+  - mitbringen
+  - unterschreiben
+  - ich-habe-um-zehn-einen-termin
+  - was-muss-ich-mitbringen
+  - das-wars-schon
+grammar:
+  explanation: Anmelden, ausfüllen and mitbringen split in a simple sentence, as in "Ich fülle das Formular aus." After möchte or muss they stay in one piece at the end, as in "Ich möchte mich anmelden."
+  reference: separable-verbs
+exercises:
+  - kind: build
+    english: I would like to register.
+    german: Ich möchte mich anmelden.
+  - kind: gap
+    sentence: Ich fülle das Formular ___.
+    answer: aus
+    hint: the missing part of ausfüllen
+  - kind: build
+    english: What do I have to bring?
+    german: Was muss ich mitbringen?
+  - kind: gap
+    sentence: Ich habe meinen Ausweis ___.
+    answer: mitgebracht
+    hint: mitbringen, perfect

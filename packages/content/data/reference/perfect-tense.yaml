@@ -1,0 +1,22 @@
+id: perfect-tense
+level: A2
+status: draft
+title: The perfect tense
+summary: Use haben or sein with a past participle to talk about the past in conversation.
+sections:
+  - heading: How it works
+    body: 'Haben or sein takes the second position and the participle goes to the end: Wir haben uns im Urlaub kennengelernt. In conversation this covers both "we met" and "we have met".'
+  - heading: Haben or sein
+    body: 'Most verbs take haben, including reflexive verbs like sich unterhalten. Verbs without an object take sein when they describe a move from one place to another or a change of state: Ich bin umgezogen. Ich bin eingeschlafen. Sein and bleiben also take sein: Ich bin zu Hause geblieben.'
+  - heading: Building the participle
+    body: Regular participles end in t, and many irregular ones end in en. Learn the irregular ones together with haben or sein.
+    table:
+      columns: [Type, Verb, Perfect]
+      rows:
+        - [regular, wohnen, hat gewohnt]
+        - [irregular, sprechen, hat gesprochen]
+        - [separable, umziehen, ist umgezogen]
+        - [no ge after an unstressed prefix, verstehen, hat verstanden]
+        - [no ge with ieren, telefonieren, hat telefoniert]
+  - heading: Verbs that prefer the simple past
+    body: 'With sein, haben and verbs like können and müssen, people usually use the simple past, even in conversation: Ich war müde. Ich hatte Fieber. Ich musste arbeiten.'

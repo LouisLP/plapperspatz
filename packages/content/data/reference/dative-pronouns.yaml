@@ -1,0 +1,25 @@
+id: dative-pronouns
+level: A2
+status: draft
+title: Dative pronouns
+summary: Use mir, dir and Ihnen to say how someone feels, what hurts and who something is for.
+sections:
+  - heading: The forms
+    body: The dative often answers the question "to whom?" or "for whom?".
+    table:
+      columns: [Nominative, Dative, English]
+      rows:
+        - [ich, mir, to me]
+        - [du, dir, to you]
+        - [er / es, ihm, to him / to it]
+        - [sie, ihr, to her]
+        - [wir, uns, to us]
+        - [ihr, euch, to you (several people)]
+        - [sie, ihnen, to them]
+        - [Sie, Ihnen, to you (formal)]
+  - heading: How you feel
+    body: 'Many feelings use the dative instead of ich: Mir ist kalt. Mir ist schlecht. Wie geht es Ihnen? Ich bin kalt sounds as if you were a cold-hearted person.'
+  - heading: What hurts
+    body: 'With wehtun, the body part is the subject and the person is in the dative. The verb matches the body part: Mir tut der Kopf weh. Mir tun die Beine weh. German uses der, die or das here, where English uses "my".'
+  - heading: Other verbs with the dative
+    body: 'Some common verbs always take the dative: Können Sie mir helfen? Das passt mir gut. Das Wort fällt mir nicht ein.'

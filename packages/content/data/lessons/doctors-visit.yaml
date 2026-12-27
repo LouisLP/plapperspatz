@@ -1,0 +1,65 @@
+id: doctors-visit
+level: A2
+status: draft
+title:
+  german: In der Arztpraxis
+  english: At the doctor's
+situation: You have been ill for a few days and explain your symptoms to a doctor.
+dialogue:
+  - speaker: Ärztin
+    german: Guten Tag. Was fehlt Ihnen denn?
+    english: Hello. What seems to be the matter?
+  - speaker: Du
+    german: Mir geht's nicht gut. Ich habe Halsschmerzen und Husten.
+    english: I'm not feeling well. I have a sore throat and a cough.
+  - speaker: Ärztin
+    german: Seit wann haben Sie das?
+    english: How long have you had that?
+  - speaker: Du
+    german: Seit drei Tagen. Mir tut auch der Kopf weh, und manchmal ist mir schwindelig.
+    english: For three days. My head hurts too, and sometimes I feel dizzy.
+  - speaker: Ärztin
+    german: Haben Sie auch Fieber?
+    english: Do you have a temperature as well?
+  - speaker: Du
+    german: Gestern Abend hatte ich 38,5. Können Sie mich krankschreiben?
+    english: Last night it was 38.5. Can you sign me off sick?
+  - speaker: Ärztin
+    german: Ja, bis Freitag. Ruhen Sie sich aus und trinken Sie viel. Gute Besserung!
+    english: Yes, until Friday. Rest and drink plenty. Get well soon!
+  - speaker: Du
+    german: Vielen Dank. Auf Wiedersehen!
+    english: Thank you very much. Goodbye!
+vocab:
+  - husten
+  - fieber
+  - rezept
+  - versichertenkarte
+  - wehtun
+  - sich-ausruhen
+  - krankschreiben
+  - ich-habe-halsschmerzen
+  - mir-ist-schwindelig
+  - mir-gehts-nicht-gut
+  - gute-besserung
+grammar:
+  explanation: German often puts the person who feels something in the dative, as in "Mir ist schwindelig" and "Mir tut der Kopf weh." What hurts is the subject, so several things need the plural, as in "Mir tun die Beine weh."
+  reference: dative-pronouns
+exercises:
+  - kind: build
+    english: I'm not feeling well.
+    german: Mir geht's nicht gut.
+  - kind: gap
+    sentence: Tut ___ der Kopf weh, Frau Schneider?
+    answer: Ihnen
+    hint: Sie, dative
+  - kind: build
+    english: My back hurts.
+    german: Mir tut der Rücken weh.
+  - kind: gap
+    sentence: Mir ___ die Beine weh.
+    answer: tun
+    hint: wehtun, matching die Beine
+  - kind: build
+    english: Do I need a prescription for that?
+    german: Brauche ich dafür ein Rezept?

@@ -1,0 +1,66 @@
+id: party-small-talk
+level: A2
+status: draft
+title:
+  german: Small Talk auf der Party
+  english: Small talk at a party
+situation: You are at a friend's party and start talking to someone you have never met.
+dialogue:
+  - speaker: Jonas
+    german: Hi, ich bin Jonas. Woher kennst du Miriam?
+    english: Hi, I'm Jonas. How do you know Miriam?
+  - speaker: Du
+    german: Wir haben früher zusammen in einer WG gewohnt. Und ihr, woher kennt ihr euch?
+    english: We used to live together in a shared flat. And you two, how do you know each other?
+  - speaker: Jonas
+    german: Wir haben uns beim Sport kennengelernt. Wohnst du auch hier in der Nähe?
+    english: We met through sport. Do you live around here too?
+  - speaker: Du
+    german: Ja, ich bin gerade erst umgezogen. Und was machst du so?
+    english: Yes, I've only just moved. And what do you do?
+  - speaker: Jonas
+    german: Ich bin Lehrer. Und selbst?
+    english: I'm a teacher. And you?
+  - speaker: Du
+    german: Ich arbeite in einem Café. Der Kuchen da drüben ist übrigens von mir.
+    english: I work in a café. The cake over there is mine, by the way.
+  - speaker: Jonas
+    german: Echt? Der ist super! Ich hol mir mal was zu trinken. Willst du auch was?
+    english: Really? It's great! I'm just going to get myself a drink. Do you want something too?
+  - speaker: Du
+    german: Gern, ich komme mit. Schön, dich kennenzulernen!
+    english: Sure, I'll come with you. Nice to meet you!
+vocab:
+  - wg
+  - kennenlernen
+  - sich-unterhalten
+  - umziehen
+  - gemuetlich
+  - uebrigens
+  - woher-kennt-ihr-euch
+  - was-machst-du-so
+  - und-selbst
+  - ich-hol-mir-was-zu-trinken
+  - schoen-dich-kennenzulernen
+grammar:
+  explanation: To talk about the past in conversation, use haben or sein plus a past participle at the end, as in "Wir haben uns beim Sport kennengelernt." Moving from one place to another takes sein, as in "Ich bin umgezogen."
+  reference: perfect-tense
+exercises:
+  - kind: build
+    english: How do you know each other?
+    german: Woher kennt ihr euch?
+  - kind: gap
+    sentence: Ich ___ vor zwei Monaten umgezogen.
+    answer: bin
+    hint: haben or sein?
+  - kind: build
+    english: We met on holiday.
+    german: Wir haben uns im Urlaub kennengelernt.
+  - kind: gap
+    sentence: Wir haben früher zusammen in einer WG ___.
+    answer: gewohnt
+    hint: wohnen, past participle
+  - kind: gap
+    sentence: Wir haben uns den ganzen Abend ___.
+    answer: unterhalten
+    hint: sich unterhalten, past participle
