@@ -20,6 +20,7 @@ import house from '@phosphor-icons/core/bold/house-bold.svg?raw'
 import lightbulb from '@phosphor-icons/core/bold/lightbulb-bold.svg?raw'
 import link from '@phosphor-icons/core/bold/link-bold.svg?raw'
 import magnifyingGlass from '@phosphor-icons/core/bold/magnifying-glass-bold.svg?raw'
+import mapPin from '@phosphor-icons/core/bold/map-pin-bold.svg?raw'
 import moon from '@phosphor-icons/core/bold/moon-bold.svg?raw'
 import palette from '@phosphor-icons/core/bold/palette-bold.svg?raw'
 import pencil from '@phosphor-icons/core/bold/pencil-simple-bold.svg?raw'
@@ -54,6 +55,7 @@ export const ICONS = {
   lightbulb,
   link,
   'magnifying-glass': magnifyingGlass,
+  'map-pin': mapPin,
   moon,
   palette,
   pencil,

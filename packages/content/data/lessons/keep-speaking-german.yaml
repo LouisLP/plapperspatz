@@ -45,7 +45,22 @@ vocab:
   - wie-sagt-man-das-auf-deutsch
   - mir-faellt-das-wort-nicht-ein
 grammar:
-  explanation: After weil, wenn and dass the conjugated verb goes to the end, as in "Ich möchte üben, weil ich hier wohne."
+  explanation: After *weil*, *wenn* and *dass*, the *verb* goes to the end.
+  blocks:
+    - kind: word-order
+      columns:
+        - label: Main part
+        - label: Connector
+        - label: Middle
+        - label: Verb
+          verb: true
+      sentences:
+        - german: ['Ich möchte [üben](ueben),', '[weil](weil)', ich hier, arbeite.]
+          english: I want to practise because I work here.
+        - german: ['Es hilft mir,', wenn, Sie langsam, sprechen.]
+          english: It helps me when you speak slowly.
+        - german: ['Danke,', dass, Sie Deutsch mit mir, sprechen!]
+          english: Thanks for speaking German with me!
   reference: subordinate-clauses
 exercises:
   - kind: build

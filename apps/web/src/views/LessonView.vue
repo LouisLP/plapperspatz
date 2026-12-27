@@ -4,27 +4,23 @@ import content from 'virtual:content'
 import { computed, useTemplateRef, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import BackLink from '@/components/BackLink.vue'
-import EntryCard from '@/components/EntryCard.vue'
 import EntryTags from '@/components/EntryTags.vue'
 import FlagLink from '@/components/FlagLink.vue'
 import LessonDialogue from '@/components/LessonDialogue.vue'
 import LessonExercises from '@/components/LessonExercises.vue'
+import LessonGrammar from '@/components/LessonGrammar.vue'
+import LessonSituation from '@/components/LessonSituation.vue'
+import LessonSteps from '@/components/LessonSteps.vue'
+import LessonVocab from '@/components/LessonVocab.vue'
 import PageStack from '@/components/PageStack.vue'
-import SpokenGerman from '@/components/SpokenGerman.vue'
 import UiButton from '@/components/ui/UiButton.vue'
 import UiIcon from '@/components/ui/UiIcon.vue'
-import VocabExample from '@/components/VocabExample.vue'
-import VocabForms from '@/components/VocabForms.vue'
-import VocabTerm from '@/components/VocabTerm.vue'
-import { flagLessonUrl, flagVocabUrl } from '@/flag/flagUrl.ts'
+import { flagLessonUrl } from '@/flag/flagUrl.ts'
 import { LESSON_STEPS, STEP_LABELS } from '@/lesson/steps.ts'
-import { spokenVocab } from '@/vocab/spokenVocab.ts'
 
 const { id, step } = defineProps<{ id: string, step: LessonStep }>()
 
 const lesson = computed(() => content.lessons.find(entry => entry.id === id))
-const vocab = computed(() => lesson.value?.vocab.flatMap(vocabId => content.vocab.filter(entry => entry.id === vocabId)))
-const reference = computed(() => content.references.find(page => page.id === lesson.value?.grammar.reference))
 
 const position = computed(() => LESSON_STEPS.indexOf(step))
 const previous = computed(() => LESSON_STEPS[position.value - 1])
@@ -49,44 +45,21 @@ watch(() => step, () => heading.value?.focus({ preventScroll: true }), { flush: 
       </p>
     </header>
     <EntryTags :entry="lesson" />
-    <label class="progress">
-      Step {{ position + 1 }} of {{ LESSON_STEPS.length }}
-      <progress class="bar" :value="position + 1" :max="LESSON_STEPS.length" />
-    </label>
+    <LessonSteps :id="id" :step="step" />
     <section class="step">
       <h2 ref="heading" tabindex="-1">
         {{ STEP_LABELS[step] }}
       </h2>
-      <p v-if="step === 'situation'">
-        {{ lesson.situation }}
-      </p>
+      <LessonSituation v-if="step === 'situation'" :lesson="lesson" />
       <LessonDialogue v-else-if="step === 'dialogue'" :key="lesson.id" :lines="lesson.dialogue" />
-      <template v-else-if="step === 'vocab'">
-        <EntryCard v-for="entry in vocab" :key="entry.id" :entry="entry">
-          <SpokenGerman :german="spokenVocab(entry)">
-            <h3><VocabTerm :vocab="entry" /></h3>
-          </SpokenGerman>
-          <VocabForms :vocab="entry" />
-          <p>{{ entry.english }}</p>
-          <VocabExample class="example" :vocab="entry" />
-          <FlagLink :href="flagVocabUrl(entry)" />
-        </EntryCard>
-      </template>
-      <template v-else-if="step === 'grammar'">
-        <p>{{ lesson.grammar.explanation }}</p>
-        <p v-if="reference">
-          Look it up:
-          <RouterLink :to="{ name: 'reference-page', params: { id: reference.id }, query: { lesson: lesson.id } }">
-            {{ reference.title }}
-          </RouterLink>
-        </p>
-      </template>
+      <LessonVocab v-else-if="step === 'vocab'" :ids="lesson.vocab" />
+      <LessonGrammar v-else-if="step === 'grammar'" :lesson="lesson" />
       <KeepAlive>
         <LessonExercises v-if="step === 'exercises'" :key="lesson.id" :lesson="lesson" />
       </KeepAlive>
     </section>
     <FlagLink v-if="step !== 'vocab'" :href="flagLessonUrl(lesson, step)" />
-    <nav class="actions" aria-label="Lesson steps">
+    <nav class="actions" aria-label="Previous and next step">
       <UiButton v-if="previous" as-child variant="quiet">
         <RouterLink :to="{ name: 'lesson-step', params: { id, step: previous } }">
           <UiIcon name="arrow-left" />
@@ -101,11 +74,7 @@ watch(() => step, () => heading.value?.focus({ preventScroll: true }), { flush: 
       </UiButton>
     </nav>
   </article>
-  <PageStack
-    v-else
-    title="Lesson not found"
-    intro="There is no lesson at this address. The link may be incomplete or out of date."
-  >
+  <PageStack v-else title="Lesson not found">
     <div>
       <UiButton as-child>
         <RouterLink :to="{ name: 'lessons' }">
@@ -124,24 +93,8 @@ watch(() => step, () => heading.value?.focus({ preventScroll: true }), { flush: 
   gap: var(--gap-stack);
 }
 
-.muted,
-.progress {
+.muted {
   color: var(--color-text-muted);
-}
-
-.progress {
-  font-size: var(--text-small);
-  font-weight: 700;
-}
-
-.bar {
-  display: block;
-  width: 100%;
-  accent-color: var(--color-accent);
-}
-
-.example {
-  margin-top: var(--gap-inline);
 }
 
 .actions {

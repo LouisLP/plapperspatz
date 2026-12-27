@@ -43,7 +43,16 @@ vocab:
   - mir-gehts-nicht-gut
   - gute-besserung
 grammar:
-  explanation: German often puts the person who feels something in the dative, as in "Mir ist schwindelig" and "Mir tut der Kopf weh." What hurts is the subject, so several things need the plural, as in "Mir tun die Beine weh."
+  explanation: German often puts the person who feels something in the *dative*. What hurts is the subject, so the *verb* matches it.
+  blocks:
+    - kind: examples
+      examples:
+        - german: '*[Mir](mir-ist-schwindelig)* [ist schwindelig](mir-ist-schwindelig).'
+          english: I feel dizzy.
+        - german: Mir *[tut](wehtun)* der Kopf *[weh](wehtun)*.
+          english: My head hurts.
+        - german: Mir *[tun](wehtun)* die Ohren *[weh](wehtun)*.
+          english: My ears hurt.
   reference: dative-pronouns
 exercises:
   - kind: build

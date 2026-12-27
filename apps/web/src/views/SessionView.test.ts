@@ -55,7 +55,21 @@ vi.mock('virtual:content', () => {
           },
         ],
         vocab: ['bis-bald'],
-        grammar: { explanation: 'Bald means soon.', reference: 'none' },
+        grammar: {
+          explanation: [
+            { text: 'Bald means soon.', focused: false },
+          ],
+          blocks: [
+            {
+              kind: 'callout',
+              tone: 'tip',
+              text: [
+                { text: 'Say it out loud.', focused: false },
+              ],
+            },
+          ],
+          reference: 'none',
+        },
         exercises: [
           { kind: 'build', english: 'See you soon, Jonas!', german: 'Bis bald, Jonas!' },
           {
@@ -235,6 +249,16 @@ describe('finishing a lesson', () => {
     expect(await storedReviews()).toEqual([])
   })
 
+  it('fills the gap once the answer is checked', async () => {
+    await openExercises()
+    expect(exercise(1).find('[aria-label="gap"]').exists()).toBe(true)
+    expect(exercise(1).text()).not.toContain('seit')
+
+    await submit(1, 'vor')
+    expect(exercise(1).find('[aria-label="gap"]').exists()).toBe(false)
+    expect(exercise(1).text()).toContain('Es regnet seit gestern.')
+  })
+
   it('ignores an empty answer', async () => {
     await openExercises()
     await submit(0, ' ')
@@ -273,7 +297,7 @@ describe('finishing a lesson', () => {
     await submit(1, 'vor')
     await waitForText('Finish lesson')
     await button('Finish lesson')!.trigger('click')
-    await waitForText('Lesson finished.')
+    await waitForText('Lesson finished')
 
     const { readFinishedLessons } = await import('@/storage.ts')
     expect(await readFinishedLessons()).toMatchObject([
@@ -283,7 +307,7 @@ describe('finishing a lesson', () => {
 
     app.unmount()
     await openExercises()
-    await waitForText('Lesson finished.')
+    await waitForText('Lesson finished')
 
     app.unmount()
     await openApp('/session')
@@ -307,6 +331,8 @@ describe('finishing a lesson', () => {
     expect(await storedReviews()).toEqual([
       { id: 'old' },
     ])
-    expect(app.text()).toContain('Try every exercise')
+    await submit(0, 'Bis bald, Jonas')
+    await submit(1, 'seit')
+    await waitForText('Finish lesson')
   })
 })

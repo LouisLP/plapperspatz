@@ -2,6 +2,7 @@
 import type { AnyVocab } from '@/vocab/anyVocab.ts'
 import { computed } from 'vue'
 import GermanSentence from './GermanSentence.vue'
+import TranslatedSentence from './TranslatedSentence.vue'
 
 const { vocab, concealed = [] } = defineProps<{ vocab: AnyVocab, concealed?: readonly string[] }>()
 
@@ -11,16 +12,7 @@ const german = computed(() => vocab.status === 'own'
 </script>
 
 <template>
-  <div v-if="german">
+  <TranslatedSentence v-if="german" :english="vocab.status === 'own' ? undefined : vocab.example.english">
     <GermanSentence :german="german" :concealed="concealed" />
-    <p v-if="vocab.status !== 'own'" class="translation">
-      {{ vocab.example.english }}
-    </p>
-  </div>
+  </TranslatedSentence>
 </template>
-
-<style scoped>
-.translation {
-  color: var(--color-text-muted);
-}
-</style>

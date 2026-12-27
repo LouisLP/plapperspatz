@@ -2,7 +2,7 @@
 import type { TaggedEntry } from '@/vocab/anyVocab.ts'
 import EntryTags from './EntryTags.vue'
 
-const { entry } = defineProps<{ entry: TaggedEntry }>()
+const { entry, hideLevel = false } = defineProps<{ entry: TaggedEntry, hideLevel?: boolean }>()
 </script>
 
 <template>
@@ -10,7 +10,7 @@ const { entry } = defineProps<{ entry: TaggedEntry }>()
     <div class="body">
       <slot />
     </div>
-    <EntryTags :entry="entry" />
+    <EntryTags :entry="entry" :hide-level="hideLevel" />
   </article>
 </template>
 

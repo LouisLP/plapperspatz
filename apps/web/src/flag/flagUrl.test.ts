@@ -60,7 +60,8 @@ describe('flagging', () => {
     const text = (step: typeof steps[number]) => issue(flagLessonUrl(lesson, step)).get('flagged-text')
 
     expect(text('situation')).toContain(lesson.situation)
-    expect(text('grammar')).toContain(lesson.grammar.explanation)
+    expect(text('grammar')).toContain('The second verb goes to the end in the infinitive.')
+    expect(text('grammar')).toContain('Könnten Sie jemanden vorbeischicken? (Could you send someone round?)')
     for (const { german, english } of lesson.dialogue) {
       expect(text('dialogue')).toContain(plainText(german))
       expect(text('dialogue')).toContain(english)

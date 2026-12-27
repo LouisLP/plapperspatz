@@ -21,6 +21,10 @@ const expected = computed(() => exercise.kind === 'build'
   ? exercise.german
   : exercise.answer)
 
+const gap = computed(() => exercise.kind === 'gap'
+  ? exercise.sentence.split('___')
+  : [])
+
 const solution = computed(() => exercise.kind === 'build'
   ? exercise.german
   : exercise.sentence.replace('___', () => exercise.answer))
@@ -49,13 +53,14 @@ function retry(): void {
         <span class="prompt">{{ exercise.english }}</span>
       </template>
       <template v-else>
-        <span class="task">Fill the gap ({{ exercise.hint }})</span>
-        <span class="prompt" lang="de">{{ exercise.sentence }}</span>
+        <span class="task">Fill the gap</span>
+        <span class="prompt" lang="de">{{ gap[0] }}<span v-if="result" class="answer">{{ exercise.answer }}</span><span v-else class="gap" role="img" aria-label="gap" />{{ gap[1] }}</span>
+        <span class="hint"><UiIcon name="lightbulb" /> {{ exercise.hint }}</span>
       </template>
     </label>
     <GermanField :id="id" ref="field" v-model="typed" :sentence="exercise.kind === 'build'" />
     <div role="status">
-      <div v-if="result" class="result">
+      <div v-if="result" class="result" :data-correct="result.correct">
         <SparrowImage :pose="result.correct ? 'right' : 'wrong'" :size="80" />
         <div>
           <template v-if="result.correct">
@@ -86,7 +91,7 @@ function retry(): void {
       </div>
     </div>
     <div class="actions">
-      <UiButton type="submit">
+      <UiButton type="submit" :variant="result ? 'quiet' : 'primary'">
         Check
       </UiButton>
       <UiButton v-if="result" variant="quiet" @click="retry">
@@ -118,9 +123,31 @@ function retry(): void {
   font-size: var(--text-small);
 }
 
+.prompt {
+  font-size: var(--text-heading);
+}
+
 .prompt,
 ins {
   font-weight: 700;
+}
+
+.answer {
+  color: var(--color-accent-text);
+}
+
+.gap {
+  display: inline-block;
+  width: 3em;
+  border-bottom: 2px solid var(--color-accent-text);
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-inline);
+  margin-top: var(--gap-inline);
+  color: var(--color-text-muted);
 }
 
 del {
@@ -132,6 +159,17 @@ del {
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: var(--gap-stack);
+  padding: var(--inset-card);
+  background: color-mix(in oklab, var(--result-color) 12%, var(--color-surface));
+  border-radius: var(--radius-card);
+}
+
+.result[data-correct='true'] {
+  --result-color: var(--color-right);
+}
+
+.result[data-correct='false'] {
+  --result-color: var(--color-wrong);
 }
 
 .actions {

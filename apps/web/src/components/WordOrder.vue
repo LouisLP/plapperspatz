@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import type { ReferenceBlock } from '@plapperspatz/content'
+import type { GrammarBlock } from '@plapperspatz/content'
 import { plainText } from '@plapperspatz/content'
 import GermanText from './GermanText.vue'
 import SpokenGerman from './SpokenGerman.vue'
 
 const { label, columns, sentences } = defineProps<{
   label: string
-  columns: Extract<ReferenceBlock, { kind: 'word-order' }>['columns']
-  sentences: Extract<ReferenceBlock, { kind: 'word-order' }>['sentences']
+  columns: Extract<GrammarBlock, { kind: 'word-order' }>['columns']
+  sentences: Extract<GrammarBlock, { kind: 'word-order' }>['sentences']
 }>()
 </script>
 

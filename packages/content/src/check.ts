@@ -1,4 +1,4 @@
-import type { Content, ReferenceBlock } from './schema.ts'
+import type { Content, GrammarBlock } from './schema.ts'
 import type { German } from './sentence.ts'
 import { markedVocab } from './sentence.ts'
 
@@ -8,7 +8,7 @@ function duplicates(ids: readonly string[]): readonly string[] {
   ]
 }
 
-function isUneven(block: ReferenceBlock): boolean {
+function isUneven(block: GrammarBlock): boolean {
   switch (block.kind) {
     case 'table':
       return block.rows.some(row => row.length !== block.columns.length)
@@ -19,7 +19,7 @@ function isUneven(block: ReferenceBlock): boolean {
   }
 }
 
-function germanIn(block: ReferenceBlock): readonly German[] {
+function germanIn(block: GrammarBlock): readonly German[] {
   switch (block.kind) {
     case 'examples':
       return block.examples.flatMap(({ german }) => german.map(segment => segment.german))
@@ -52,6 +52,12 @@ export function findProblems({ vocab, lessons, references }: Content): readonly 
     ...lessons
       .filter(({ grammar }) => !referenceIds.has(grammar.reference))
       .map(({ id, grammar }) => `lesson "${id}" links to unknown reference "${grammar.reference}"`),
+    ...lessons
+      .filter(({ grammar }) => grammar.blocks.some(isUneven))
+      .map(({ id }) => `the grammar of lesson "${id}" has uneven columns`),
+    ...lessons.flatMap(({ id, grammar }) => grammar.blocks.flatMap(germanIn)
+      .flatMap(unknownMarks)
+      .map(marked => `the grammar of lesson "${id}" marks unknown vocab "${marked}"`)),
     ...references.flatMap(({ id, sections }) => sections
       .filter(({ blocks = [] }) => blocks.some(isUneven))
       .map(({ heading }) => `reference "${id}" has uneven columns in "${heading}"`)),

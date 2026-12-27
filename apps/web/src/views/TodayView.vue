@@ -23,7 +23,7 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', loadWhenV
 </script>
 
 <template>
-  <PageStack title="Hallo!" intro="A few cards a day keep your German chattering.">
+  <PageStack title="Hallo!">
     <div class="hero">
       <SparrowImage :pose="state.status === 'ready' && state.queue.length === 0 ? 'asleep' : 'logo'" :size="176" />
       <StorageProblem v-if="state.status === 'failed'" />
@@ -37,15 +37,12 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', loadWhenV
       </template>
       <template v-else-if="state.status === 'ready'">
         <h2>That's it for today</h2>
-        <p>Your cards will be back when it's time to see them again. Bis bald!</p>
       </template>
       <p v-if="state.status === 'ready' && state.postponed > 0">
-        {{ state.postponed }} more {{ state.postponed === 1 ? 'card is' : 'cards are' }} postponed and spread over your
-        next sessions, so there's nothing to catch up on. New cards join in again after that.
+        {{ state.postponed }} more {{ state.postponed === 1 ? 'card' : 'cards' }} postponed
       </p>
       <template v-if="state.status === 'ready' && state.queue.length === 0 && state.lesson">
         <p>
-          Got five more minutes? Here's a lesson you haven't finished yet:
           <strong lang="de">{{ state.lesson.title.german }}</strong>
         </p>
         <UiButton as-child>

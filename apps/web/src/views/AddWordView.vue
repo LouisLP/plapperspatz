@@ -9,7 +9,7 @@ const id = ownWordId(crypto.randomUUID())
 </script>
 
 <template>
-  <PageStack title="Add a word" intro="A word or a whole phrase. Only you can see it.">
+  <PageStack title="Add a word" intro="Only you can see it.">
     <OwnWordForm :id="id" @saved="router.replace({ name: 'vocab' })" />
     <RouterLink :to="{ name: 'vocab' }">
       Cancel

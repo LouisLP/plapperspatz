@@ -43,7 +43,22 @@ vocab:
   - ich-hol-mir-was-zu-trinken
   - schoen-dich-kennenzulernen
 grammar:
-  explanation: To talk about the past in conversation, use haben or sein plus a past participle at the end, as in "Wir haben uns beim Sport kennengelernt." Moving from one place to another takes sein, as in "Ich bin umgezogen."
+  explanation: To talk about the past in conversation, use *haben* or *sein* plus a *past participle* at the end. Moving from one place to another takes *sein*.
+  blocks:
+    - kind: comparison
+      sides:
+        - title: With haben
+          examples:
+            - german: Wir *haben* uns beim Sport *[kennengelernt](kennenlernen)*.
+              english: We met through sport.
+            - german: Ich *habe* einen Kuchen *gebacken*.
+              english: I baked a cake.
+        - title: With sein
+          examples:
+            - german: Ich *bin* gerade erst *[umgezogen](umziehen)*.
+              english: I've only just moved.
+            - german: Ich *bin* mit dem Fahrrad *gekommen*.
+              english: I came by bike.
   reference: perfect-tense
 exercises:
   - kind: build

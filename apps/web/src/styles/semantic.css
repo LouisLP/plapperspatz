@@ -28,6 +28,9 @@
   --color-tip: light-dark(var(--teal-700), var(--teal-300));
   --color-warning: light-dark(var(--amber-700), var(--amber-300));
 
+  --color-right: var(--color-tip);
+  --color-wrong: var(--color-warning);
+
   --font-heading: 'DynaPuff Variable', ui-rounded, system-ui, sans-serif;
   --font-body: 'Fredoka Variable', ui-rounded, system-ui, sans-serif;
   --text-small: var(--size-sm);

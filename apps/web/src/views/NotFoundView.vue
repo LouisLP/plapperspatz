@@ -6,10 +6,7 @@ import UiButton from '@/components/ui/UiButton.vue'
 </script>
 
 <template>
-  <PageStack
-    title="Page not found"
-    intro="There is nothing at this address. The link may be incomplete or out of date."
-  >
+  <PageStack title="Page not found">
     <div class="lost">
       <SparrowImage pose="lost" :size="176" />
       <UiButton as-child>

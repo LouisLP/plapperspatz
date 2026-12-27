@@ -5,6 +5,7 @@ import { RouterLink } from 'vue-router'
 import { addFinishedLesson, readFinishedLessons } from '@/storage.ts'
 import { useSync } from '@/sync/useSync.ts'
 import LessonExercise from './LessonExercise.vue'
+import SparrowImage from './SparrowImage.vue'
 import StorageProblem from './StorageProblem.vue'
 import UiButton from './ui/UiButton.vue'
 
@@ -57,12 +58,10 @@ void load()
   </ol>
   <StorageProblem v-if="status === 'failed'" />
   <div role="status">
-    <p v-if="status === 'finished'">
-      <strong>Lesson finished.</strong> Its vocab comes first among your new cards.
-    </p>
-    <p v-else-if="status === 'open' && tried.size < lesson.exercises.length">
-      Try every exercise to finish the lesson. Mistakes are fine.
-    </p>
+    <div v-if="status === 'finished'" class="finished">
+      <SparrowImage pose="right" :size="80" />
+      <p><strong>Lesson finished</strong></p>
+    </div>
   </div>
   <div>
     <UiButton v-if="status === 'finished'" as-child>
@@ -81,5 +80,15 @@ void load()
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--gap-stack);
+}
+
+.finished {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--gap-stack);
+  padding: var(--inset-card);
+  background: color-mix(in oklab, var(--color-right) 12%, var(--color-surface));
+  border-radius: var(--radius-card);
 }
 </style>

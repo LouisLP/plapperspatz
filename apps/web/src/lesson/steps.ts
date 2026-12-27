@@ -1,3 +1,5 @@
+import type { IconName } from '@/components/ui/icons.ts'
+
 export const LESSON_STEPS = [
   'situation',
   'dialogue',
@@ -14,4 +16,12 @@ export const STEP_LABELS: Record<LessonStep, string> = {
   vocab: 'Vocab',
   grammar: 'Grammar',
   exercises: 'Exercises',
+}
+
+export const STEP_ICONS: Record<LessonStep, IconName> = {
+  situation: 'map-pin',
+  dialogue: 'chat',
+  vocab: 'cards',
+  grammar: 'graduation-cap',
+  exercises: 'pencil',
 }

@@ -106,12 +106,12 @@ describe('session limits', () => {
     await waitForText('10 cards are waiting')
   })
 
-  it('explains postponed cards and introduces new ones only once they fit', async () => {
+  it('counts postponed cards and introduces new ones only once they fit', async () => {
     localStorage.setItem('plapperspatz:review-limit', '10')
     await learnElevenVocabLongAgo()
     await openApp('/')
     await waitForText('10 cards are waiting')
-    expect(app.text()).toContain('1 more card is postponed')
+    expect(app.text()).toContain('1 more card postponed')
 
     await openSettings()
     await pressOnSlider('Reviews per session', 'ArrowRight')
