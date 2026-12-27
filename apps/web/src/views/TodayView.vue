@@ -44,6 +44,17 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', loadWhenV
         {{ state.postponed }} more {{ state.postponed === 1 ? 'card is' : 'cards are' }} postponed and spread over your
         next sessions, so there's nothing to catch up on. New cards join in again after that.
       </p>
+      <template v-if="state.status === 'ready' && state.queue.length === 0 && state.lesson">
+        <p>
+          Got five more minutes? Here's a lesson you haven't finished yet:
+          <strong lang="de">{{ state.lesson.title.german }}</strong>
+        </p>
+        <UiButton as-child>
+          <RouterLink :to="{ name: 'lesson', params: { id: state.lesson.id } }">
+            Open lesson
+          </RouterLink>
+        </UiButton>
+      </template>
     </div>
   </PageStack>
 </template>

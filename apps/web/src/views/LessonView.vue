@@ -6,6 +6,7 @@ import { RouterLink } from 'vue-router'
 import EntryCard from '@/components/EntryCard.vue'
 import EntryTags from '@/components/EntryTags.vue'
 import LessonDialogue from '@/components/LessonDialogue.vue'
+import LessonExercises from '@/components/LessonExercises.vue'
 import PageStack from '@/components/PageStack.vue'
 import UiButton from '@/components/ui/UiButton.vue'
 import VocabForms from '@/components/VocabForms.vue'
@@ -66,7 +67,7 @@ watch(() => step, () => heading.value?.focus({ preventScroll: true }), { flush: 
           </p>
         </EntryCard>
       </template>
-      <template v-else>
+      <template v-else-if="step === 'grammar'">
         <p>{{ lesson.grammar.explanation }}</p>
         <p v-if="reference">
           Look it up:
@@ -75,6 +76,9 @@ watch(() => step, () => heading.value?.focus({ preventScroll: true }), { flush: 
           </RouterLink>
         </p>
       </template>
+      <KeepAlive>
+        <LessonExercises v-if="step === 'exercises'" :key="lesson.id" :lesson="lesson" />
+      </KeepAlive>
     </section>
     <nav class="actions" aria-label="Lesson steps">
       <UiButton v-if="previous" as-child variant="quiet">

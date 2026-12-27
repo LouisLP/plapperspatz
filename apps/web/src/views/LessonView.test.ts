@@ -4,6 +4,7 @@ import content from 'virtual:content'
 import { afterEach, describe, expect, it } from 'vitest'
 import { RouterView } from 'vue-router'
 import { router } from '@/router.ts'
+import 'fake-indexeddb/auto'
 
 let wrapper: VueWrapper
 
@@ -50,17 +51,22 @@ describe('lessons', () => {
   it('steps forward in order and back again', async () => {
     await open(`/lessons/${lesson.id}`)
     expect(stepHeading()).toBe('Situation')
-    expect(wrapper.text()).toContain('Step 1 of 4')
+    expect(wrapper.text()).toContain('Step 1 of 5')
 
-    for (const [index, label] of ['Dialogue', 'Vocab', 'Grammar'].entries()) {
+    for (const [index, label] of [
+      'Dialogue',
+      'Vocab',
+      'Grammar',
+      'Exercises',
+    ].entries()) {
       await follow(`Next: ${label}`)
       expect(stepHeading()).toBe(label)
-      expect(wrapper.text()).toContain(`Step ${index + 2} of 4`)
+      expect(wrapper.text()).toContain(`Step ${index + 2} of 5`)
       expect(document.activeElement).toBe(wrapper.get('h2').element)
     }
 
     await follow('Back')
-    expect(stepHeading()).toBe('Vocab')
+    expect(stepHeading()).toBe('Grammar')
   })
 
   it('hides dialogue translations until asked for', async () => {

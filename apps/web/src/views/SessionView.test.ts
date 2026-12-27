@@ -25,7 +25,29 @@ vi.mock('virtual:content', () => {
         example: { german: 'Tschüss, bis bald!', english: 'Bye, see you soon!' },
       },
     ],
-    lessons: [],
+    lessons: [
+      {
+        id: 'saying-goodbye',
+        level: 'A2',
+        status: 'draft',
+        title: { german: 'Bis bald', english: 'See you soon' },
+        situation: 'You leave a party and say goodbye.',
+        dialogue: [
+          { speaker: 'Du', german: 'Bis bald!', english: 'See you soon!' },
+        ],
+        vocab: ['bis-bald'],
+        grammar: { explanation: 'Bald means soon.', reference: 'none' },
+        exercises: [
+          { kind: 'build', english: 'See you soon, Jonas!', german: 'Bis bald, Jonas!' },
+          {
+            kind: 'gap',
+            sentence: 'Es regnet ___ gestern.',
+            answer: 'seit',
+            hint: 'since',
+          },
+        ],
+      },
+    ],
     references: [],
   }
   return { default: content }
@@ -116,6 +138,7 @@ describe('a session', () => {
       await answer('4')
     }
     await waitForText('That\'s it for today')
+    expect(app.get('.hero a').attributes('href')).toContain('/lessons/saying-goodbye')
   })
 
   it('says so when a review cannot be stored', async () => {
@@ -127,5 +150,121 @@ describe('a session', () => {
     await press(' ')
     await press('3')
     await waitForText('can\'t be read or saved')
+  })
+})
+
+describe('finishing a lesson', () => {
+  const [seitGestern, bisBald] = content.vocab
+
+  beforeEach(() => {
+    vi.stubGlobal('indexedDB', new IDBFactory())
+  })
+
+  afterEach(() => app.unmount())
+
+  const exercise = (index: number) => app.findAll('form')[index]!
+  const button = (text: string) => app.findAll('button').find(entry => entry.text() === text)
+
+  async function submit(index: number, answer: string): Promise<void> {
+    await exercise(index).get('input').setValue(answer)
+    await exercise(index).trigger('submit')
+  }
+
+  async function openExercises(): Promise<void> {
+    await openApp('/lessons/saying-goodbye/exercises')
+    await vi.waitFor(() => expect(app.findAll('form')).toHaveLength(2))
+    await flushPromises()
+  }
+
+  it('shows what differs and lets an exercise be tried again', async () => {
+    await openExercises()
+    await submit(0, 'Bis morgen, Jonas')
+    expect(exercise(0).text()).toContain('Not quite')
+    expect(exercise(0).findAll('del').map(part => part.text())).toEqual(['morgen,'])
+    expect(exercise(0).findAll('ins').map(part => part.text())).toEqual(['bald,'])
+
+    await button('Try again')!.trigger('click')
+    expect(exercise(0).get('input').element.value).toBe('')
+    expect(exercise(0).text()).not.toContain('Not quite')
+
+    await submit(0, 'bis bald, jonas')
+    expect(exercise(0).text()).toContain('Correct!')
+    expect(exercise(0).text()).toContain('Watch the capitalisation: Bis, Jonas')
+    expect(await storedReviews()).toEqual([])
+  })
+
+  it('ignores an empty answer', async () => {
+    await openExercises()
+    await submit(0, ' ')
+    expect(exercise(0).text()).not.toContain('Not quite')
+  })
+
+  it('types a German letter where the cursor is', async () => {
+    await openExercises()
+    const input = exercise(0).get('input')
+    await input.setValue('schn')
+    input.element.setSelectionRange(3, 3)
+    await exercise(0).findAll('button').find(entry => entry.text() === 'ö')!.trigger('click')
+    await flushPromises()
+
+    expect(input.element.value).toBe('schön')
+    expect(input.element.selectionStart).toBe(4)
+    expect(document.activeElement).toBe(input.element)
+  })
+
+  it('keeps answers while looking back at an earlier step', async () => {
+    await openExercises()
+    await submit(0, 'Bis bald, Jonas')
+    const { router } = await import('@/router.ts')
+    await router.push('/lessons/saying-goodbye/grammar')
+    await flushPromises()
+    expect(app.findAll('form')).toHaveLength(0)
+    await router.push('/lessons/saying-goodbye/exercises')
+    await flushPromises()
+    expect(exercise(0).text()).toContain('Correct!')
+  })
+
+  it('is remembered, brings its vocab to the front and is not offered again', async () => {
+    await openExercises()
+    await submit(0, 'Bis bald, Jonas')
+    expect(button('Finish lesson')).toBeUndefined()
+    await submit(1, 'vor')
+    await waitForText('Finish lesson')
+    await button('Finish lesson')!.trigger('click')
+    await waitForText('Lesson finished.')
+
+    const { readFinishedLessons } = await import('@/storage.ts')
+    expect(await readFinishedLessons()).toMatchObject([
+      { lessonId: 'saying-goodbye' },
+    ])
+    expect(await storedReviews()).toEqual([])
+
+    app.unmount()
+    await openExercises()
+    await waitForText('Lesson finished.')
+
+    app.unmount()
+    await openApp('/session')
+    for (const vocab of [bisBald, seitGestern]) {
+      await waitForText(vocab!.german)
+      await answer('4')
+    }
+    await waitForText('That\'s it for today')
+    expect(app.find('.hero a').exists()).toBe(false)
+  })
+
+  it('keeps reviews stored before lessons could be finished', async () => {
+    const { openDB } = await import('idb')
+    const old = await openDB('plapperspatz', 1, {
+      upgrade: db => void db.createObjectStore('reviews', { keyPath: 'id' }),
+    })
+    await old.add('reviews', { id: 'old' })
+    old.close()
+
+    await openExercises()
+    expect(await storedReviews()).toEqual([
+      { id: 'old' },
+    ])
+    expect(app.text()).toContain('Try every exercise')
   })
 })

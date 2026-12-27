@@ -1,9 +1,9 @@
-import type { Vocab } from '@plapperspatz/content'
-import type { Direction, Rating, Review } from '@plapperspatz/core'
-import { planToday } from '@plapperspatz/core'
+import type { Lesson, Vocab } from '@plapperspatz/content'
+import type { Direction, FinishedLesson, Rating, Review } from '@plapperspatz/core'
+import { nextLesson, planToday, vocabFromFinished } from '@plapperspatz/core'
 import content from 'virtual:content'
 import { readonly, shallowRef, watch } from 'vue'
-import { addReview, readReviews } from '@/storage.ts'
+import { addReview, readFinishedLessons, readReviews } from '@/storage.ts'
 import { useLimits } from './useLimits.ts'
 
 interface SessionCard {
@@ -16,8 +16,10 @@ type SessionState
     | {
       readonly status: 'ready'
       readonly log: readonly Review[]
+      readonly finished: readonly FinishedLesson[]
       readonly queue: readonly SessionCard[]
       readonly postponed: number
+      readonly lesson: Lesson | undefined
     }
 
 const vocabById = new Map(content.vocab.map(vocab => [vocab.id, vocab]))
@@ -26,15 +28,17 @@ const { limits } = useLimits()
 
 const state = shallowRef<SessionState>({ status: 'loading' })
 
-function show(log: readonly Review[]): void {
+function show(log: readonly Review[], finished: readonly FinishedLesson[]): void {
   const { cards, postponed } = planToday(log, [
     ...vocabById.keys(),
-  ], new Date(), limits.value)
+  ], vocabFromFinished(content.lessons, finished), new Date(), limits.value)
 
   state.value = {
     status: 'ready',
     log,
+    finished,
     postponed,
+    lesson: nextLesson(content.lessons, finished),
     queue: cards
       .flatMap(({ vocabId, direction }) => {
         const vocab = vocabById.get(vocabId)
@@ -49,12 +53,15 @@ function show(log: readonly Review[]): void {
 
 watch(limits, () => {
   if (state.value.status === 'ready')
-    show(state.value.log)
+    show(state.value.log, state.value.finished)
 })
 
 async function load(): Promise<void> {
   try {
-    show(await readReviews())
+    show(...await Promise.all([
+      readReviews(),
+      readFinishedLessons(),
+    ]))
   }
   catch {
     state.value = { status: 'failed' }
@@ -65,7 +72,7 @@ async function rate({ vocab, direction }: SessionCard, rating: Rating): Promise<
   if (state.value.status !== 'ready')
     return
 
-  const { log } = state.value
+  const { log, finished } = state.value
   const review: Review = {
     id: crypto.randomUUID(),
     vocabId: vocab.id,
@@ -76,7 +83,7 @@ async function rate({ vocab, direction }: SessionCard, rating: Rating): Promise<
 
   try {
     await addReview(review)
-    show([...log, review])
+    show([...log, review], finished)
   }
   catch {
     state.value = { status: 'failed' }
