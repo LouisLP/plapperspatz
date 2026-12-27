@@ -30,14 +30,28 @@ function learned(vocabId: string, day: number, hour = 8, direction: Direction = 
 }
 
 function idsOn(moment: Date, log: readonly Review[], vocabIds: readonly string[]): readonly string[] {
-  return cardsForToday(log, vocabIds, moment, limits).map(({ vocabId }) => vocabId)
+  return cardsForToday(log, vocabIds, [], moment, limits).map(({ vocabId }) => vocabId)
 }
 
 describe('planToday', () => {
   it('starts with new cards when nothing has been learned', () => {
-    expect(cardsForToday([], ['a', 'b', 'c'], at(1, 8), limits)).toEqual([
+    expect(cardsForToday([], ['a', 'b', 'c'], [], at(1, 8), limits)).toEqual([
       { vocabId: 'a', direction: 'recognise' },
       { vocabId: 'b', direction: 'recognise' },
+    ])
+  })
+
+  it('introduces prioritised vocab first, in the given order', () => {
+    expect(cardsForToday([], ['a', 'b', 'c'], ['c', 'b'], at(1, 8), limits)).toEqual([
+      { vocabId: 'c', direction: 'recognise' },
+      { vocabId: 'b', direction: 'recognise' },
+    ])
+  })
+
+  it('introduces prioritised vocab ahead of produce cards for other vocab', () => {
+    expect(cardsForToday(learned('a', 1), ['a', 'b', 'c'], ['c'], at(2, 8), limits)).toEqual([
+      { vocabId: 'c', direction: 'recognise' },
+      { vocabId: 'a', direction: 'produce' },
     ])
   })
 
@@ -51,7 +65,7 @@ describe('planToday', () => {
 
   it('includes cards that fall due later the same day', () => {
     const log = learned('abends', 1, 20)
-    const isDue = (moment: Date) => cardsForToday(log, ['abends'], moment, limits)
+    const isDue = (moment: Date) => cardsForToday(log, ['abends'], [], moment, limits)
       .some(({ direction }) => direction === 'recognise')
     const dueDay = [2, 3, 4, 5, 6].find(day => isDue(at(day, 8)))
     expect(dueDay).toBeDefined()
@@ -106,9 +120,9 @@ describe('planToday', () => {
       review('b', 'good', at(20, 8)),
     ]
     const vocabIds = ['a', 'b', 'c', 'neu']
-    expect(planToday(backlog, vocabIds, at(20, 8), limits).postponed).toBe(1)
-    expect(planToday(finished, vocabIds, at(20, 9), limits)).toEqual({ cards: [], postponed: 1 })
-    expect(planToday(finished, vocabIds, at(21, 8), limits)).toEqual({
+    expect(planToday(backlog, vocabIds, [], at(20, 8), limits).postponed).toBe(1)
+    expect(planToday(finished, vocabIds, [], at(20, 9), limits)).toEqual({ cards: [], postponed: 1 })
+    expect(planToday(finished, vocabIds, [], at(21, 8), limits)).toEqual({
       cards: [
         { vocabId: 'c', direction: 'recognise' },
         { vocabId: 'a', direction: 'produce' },
@@ -137,10 +151,10 @@ describe('planToday', () => {
 
     it('unlocks one the day after its recognise card is learned, ahead of new vocab', () => {
       const log = learned('a', 1)
-      expect(cardsForToday(log, ['neu', 'a'], at(1, 12), limits)).toEqual([
+      expect(cardsForToday(log, ['neu', 'a'], [], at(1, 12), limits)).toEqual([
         recognise('neu'),
       ])
-      expect(cardsForToday(log, ['neu', 'a'], at(2, 8), limits)).toEqual([
+      expect(cardsForToday(log, ['neu', 'a'], [], at(2, 8), limits)).toEqual([
         produce('a'),
         recognise('neu'),
       ])
@@ -150,13 +164,13 @@ describe('planToday', () => {
       const log = [
         review('a', 'good', at(1, 8)),
       ]
-      expect(cardsForToday(log, ['a'], at(2, 8), limits)).toEqual([
+      expect(cardsForToday(log, ['a'], [], at(2, 8), limits)).toEqual([
         recognise('a'),
       ])
     })
 
     it('holds a new one back while its recognise card is due', () => {
-      expect(cardsForToday(learned('a', 1), ['a'], at(20, 8), limits)).toEqual([
+      expect(cardsForToday(learned('a', 1), ['a'], [], at(20, 8), limits)).toEqual([
         recognise('a'),
       ])
     })
@@ -166,7 +180,7 @@ describe('planToday', () => {
         ...learned('a', 1),
         ...learned('a', 2, 8, 'produce'),
       ]
-      expect(cardsForToday(log, ['a'], at(20, 8), limits)).toEqual([
+      expect(cardsForToday(log, ['a'], [], at(20, 8), limits)).toEqual([
         produce('a'),
       ])
 
@@ -174,8 +188,8 @@ describe('planToday', () => {
         ...log,
         review('a', 'good', at(20, 8), 'produce'),
       ]
-      expect(cardsForToday(answered, ['a'], at(20, 12), limits)).toEqual([])
-      expect(cardsForToday(answered, ['a'], at(21, 8), limits)).toEqual([
+      expect(cardsForToday(answered, ['a'], [], at(20, 12), limits)).toEqual([])
+      expect(cardsForToday(answered, ['a'], [], at(21, 8), limits)).toEqual([
         recognise('a'),
       ])
     })

@@ -20,6 +20,10 @@ _Avoid_: Topic, theme
 A task inside a lesson where the learner types German. It is never scheduled for repetition.
 _Avoid_: Quiz, flashcard
 
+**Finished**:
+Said of a lesson once the learner has tried all its exercises and marked it as done. Its vocab then comes first among new cards.
+_Avoid_: Completed, passed
+
 **Reference page**:
 A grammar page to look things up in, linked from lessons.
 _Avoid_: Resource, article, grammar lesson

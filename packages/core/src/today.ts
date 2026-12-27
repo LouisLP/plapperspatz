@@ -21,9 +21,16 @@ function onePerVocab<C extends Card>(cards: readonly C[]): readonly C[] {
   return cards.filter(({ vocabId, direction }) => direction === 'produce' || !produced.has(vocabId))
 }
 
+function prioritise(cards: readonly Card[], prioritised: readonly string[]): readonly Card[] {
+  const ranks = new Map(prioritised.map((id, index) => [id, index]))
+  const rank = ({ vocabId }: Card) => ranks.get(vocabId) ?? prioritised.length
+  return [...cards].sort((a, b) => rank(a) - rank(b))
+}
+
 export function planToday(
   log: readonly Review[],
   vocabIds: readonly string[],
+  prioritised: readonly string[],
   now: Date,
   limits: SessionLimits,
 ): TodayPlan {
@@ -49,14 +56,14 @@ export function planToday(
 
   const { reviews, newCards, postponed } = planSession(
     onePerVocab(dueToday.filter(({ vocabId }) => !practisedVocab.has(vocabId))),
-    [
+    prioritise([
       ...recognised
         .filter(({ vocabId, learned }) => learned && !produceStarted.has(vocabId) && !busyVocab.has(vocabId))
         .map(({ vocabId }): Card => ({ vocabId, direction: 'produce' })),
       ...vocabIds
         .filter(id => !started.has(id))
         .map((vocabId): Card => ({ vocabId, direction: 'recognise' })),
-    ],
+    ], prioritised),
     {
       reviews: Math.max(0, limits.reviews - (practised.length - introduced.length)),
       newCards: Math.max(0, limits.newCards - introduced.length),

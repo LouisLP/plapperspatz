@@ -1,3 +1,5 @@
+export * from './exercise.ts'
+export * from './lesson.ts'
 export * from './level.ts'
 export * from './review.ts'
 export * from './session.ts'
