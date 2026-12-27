@@ -1,0 +1,108 @@
+import type { VueWrapper } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
+import content from 'virtual:content'
+import { afterEach, describe, expect, it } from 'vitest'
+import { RouterView } from 'vue-router'
+import { router } from '@/router.ts'
+
+let wrapper: VueWrapper
+
+async function open(path: string): Promise<void> {
+  await router.push(path)
+  wrapper = mount(RouterView, {
+    attachTo: document.body,
+    global: {
+      plugins: [router],
+    },
+  })
+  await flushPromises()
+}
+
+async function follow(text: string): Promise<void> {
+  await wrapper.findAll('a').find(link => link.text() === text)!.trigger('click')
+  await flushPromises()
+}
+
+const title = () => wrapper.get('h1').text()
+const stepHeading = () => wrapper.get('h2').text()
+
+describe('lessons', () => {
+  const lesson = content.lessons[0]!
+
+  afterEach(() => wrapper.unmount())
+
+  it('links to every lesson from the list', async () => {
+    await open('/lessons')
+
+    expect(wrapper.findAll('h2 a').map(link => link.attributes('href')))
+      .toEqual(content.lessons.map(({ id }) => router.resolve(`/lessons/${id}`).href))
+  })
+
+  it.each(content.lessons)('opens $id from its own address with its tags', async (entry) => {
+    await open(`/lessons/${entry.id}`)
+
+    expect(wrapper.get('h1').text()).toBe(entry.title.german)
+    expect(wrapper.text()).toContain(entry.situation)
+    expect(wrapper.text()).toContain(entry.level)
+    expect(wrapper.text().includes('Draft')).toBe(entry.status === 'draft')
+  })
+
+  it('steps forward in order and back again', async () => {
+    await open(`/lessons/${lesson.id}`)
+    expect(stepHeading()).toBe('Situation')
+    expect(wrapper.text()).toContain('Step 1 of 4')
+
+    for (const [index, label] of ['Dialogue', 'Vocab', 'Grammar'].entries()) {
+      await follow(`Next: ${label}`)
+      expect(stepHeading()).toBe(label)
+      expect(wrapper.text()).toContain(`Step ${index + 2} of 4`)
+      expect(document.activeElement).toBe(wrapper.get('h2').element)
+    }
+
+    await follow('Back')
+    expect(stepHeading()).toBe('Vocab')
+  })
+
+  it('hides dialogue translations until asked for', async () => {
+    await open(`/lessons/${lesson.id}/dialogue`)
+    const { german, english } = lesson.dialogue[0]
+    expect(wrapper.text()).toContain(german)
+    expect(wrapper.text()).not.toContain(english)
+
+    await wrapper.get('button').trigger('click')
+    expect(wrapper.text()).toContain(english)
+
+    await wrapper.get('button').trigger('click')
+    expect(wrapper.text()).not.toContain(english)
+  })
+
+  it('shows every vocab of the lesson', async () => {
+    await open(`/lessons/${lesson.id}/vocab`)
+
+    expect(wrapper.findAll('h3')).toHaveLength(lesson.vocab.length)
+  })
+
+  it('returns to the grammar step from the Reference page', async () => {
+    const reference = content.references.find(({ id }) => id === lesson.grammar.reference)!
+    await open(`/lessons/${lesson.id}/grammar`)
+
+    await follow(reference.title)
+    await expect.poll(title).toBe(reference.title)
+    await follow('Back to lesson')
+    expect(wrapper.get('h1').text()).toBe(lesson.title.german)
+    expect(stepHeading()).toBe('Grammar')
+
+    await follow(reference.title)
+    await expect.poll(title).toBe(reference.title)
+    router.back()
+    await expect.poll(title).toBe(lesson.title.german)
+    expect(stepHeading()).toBe('Grammar')
+  })
+
+  it('explains an unknown address and links back to the list', async () => {
+    await open('/lessons/does-not-exist')
+
+    expect(wrapper.get('h1').text()).toBe('Lesson not found')
+    expect(wrapper.get('a').attributes('href')).toBe(router.resolve('/lessons').href)
+  })
+})

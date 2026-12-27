@@ -55,7 +55,7 @@ const lessons = computed(() => content.lessons.filter(lesson => lesson.vocab.inc
         <div>
           <dt>Lessons</dt>
           <dd v-for="lesson in lessons" :key="lesson.id">
-            <RouterLink :to="{ name: 'lessons' }" lang="de">
+            <RouterLink :to="{ name: 'lesson', params: { id: lesson.id } }" lang="de">
               {{ lesson.title.german }}
             </RouterLink>
           </dd>

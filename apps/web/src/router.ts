@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { LESSON_STEPS } from './lesson/steps.ts'
 import TodayView from './views/TodayView.vue'
 
 export const router = createRouter({
@@ -15,6 +16,20 @@ export const router = createRouter({
       path: '/lessons',
       name: 'lessons',
       component: () => import('./views/LessonsView.vue'),
+    },
+    {
+      path: '/lessons/:id',
+      name: 'lesson',
+      redirect: ({ params }) => ({
+        name: 'lesson-step',
+        params: { ...params, step: LESSON_STEPS[0] },
+      }),
+    },
+    {
+      path: `/lessons/:id/:step(${LESSON_STEPS.join('|')})`,
+      name: 'lesson-step',
+      component: () => import('./views/LessonView.vue'),
+      props: true,
     },
     {
       path: '/vocab',
