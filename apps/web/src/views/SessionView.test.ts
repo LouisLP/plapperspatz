@@ -46,6 +46,7 @@ vi.mock('virtual:content', () => {
         level: 'A2',
         status: 'draft',
         title: { german: 'Bis bald', english: 'See you soon' },
+        icon: 'confetti',
         situation: 'You leave a party and say goodbye.',
         dialogue: [
           {
@@ -172,6 +173,10 @@ describe('a session', () => {
     ])
 
     app.unmount()
+    await openApp('/')
+    await waitForText('Continue session')
+
+    app.unmount()
     await openApp('/session')
     await waitForText(second!.german)
     expect(app.text()).toContain(`${content.vocab.length - 1} to go`)
@@ -193,7 +198,7 @@ describe('a session', () => {
     }
     await waitForText('That\'s it for today')
     expect(app.get('.hero img').attributes('src')).toContain('sparrow-asleep')
-    expect(app.get('.hero a').attributes('href')).toContain('/lessons/saying-goodbye')
+    expect(app.get('.next-lesson a').attributes('href')).toContain('/lessons/saying-goodbye')
   })
 
   it('says so when a review cannot be stored', async () => {
@@ -320,7 +325,11 @@ describe('finishing a lesson', () => {
       await answer('4')
     }
     await waitForText('That\'s it for today')
-    expect(app.find('.hero a').exists()).toBe(false)
+    expect(app.find('.next-lesson').exists()).toBe(false)
+
+    app.unmount()
+    await openApp('/lessons')
+    await waitForText('Finished')
   })
 
   it('keeps reviews stored before lessons could be finished', async () => {

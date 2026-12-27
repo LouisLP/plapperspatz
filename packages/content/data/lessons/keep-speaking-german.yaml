@@ -4,6 +4,7 @@ status: draft
 title:
   german: Können wir Deutsch sprechen?
   english: Can we speak German?
+icon: coffee
 situation: You order in a café, the waiter switches to English, and you want to carry on in German.
 dialogue:
   - speaker: Du

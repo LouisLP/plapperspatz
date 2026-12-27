@@ -3,6 +3,9 @@ level: A2
 status: draft
 title: Separable verbs
 summary: Verbs like anmelden and ausfüllen split in two, and the first part moves to the end.
+example:
+  german: Ich *fülle* das Formular *aus*.
+  english: I'm filling in the form.
 sections:
   - heading: When they split
     body: In a simple sentence, the *verb* comes second and its *prefix* goes to the end.

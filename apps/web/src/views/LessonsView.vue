@@ -1,49 +1,26 @@
 <script setup lang="ts">
-import { LEVELS } from '@plapperspatz/core'
 import content from 'virtual:content'
-import { RouterLink } from 'vue-router'
-import EntryCard from '@/components/EntryCard.vue'
-import LevelHeading from '@/components/LevelHeading.vue'
+import { computed } from 'vue'
+import LessonCard from '@/components/LessonCard.vue'
+import LevelGroups from '@/components/LevelGroups.vue'
 import PageStack from '@/components/PageStack.vue'
+import StorageProblem from '@/components/StorageProblem.vue'
+import { useSession } from '@/composables/useSession.ts'
 
-const groups = LEVELS
-  .map(level => ({
-    level,
-    lessons: content.lessons.filter(lesson => lesson.level === level),
-  }))
-  .filter(({ lessons }) => lessons.length > 0)
+const { state, load } = useSession()
+
+void load()
+
+const finished = computed(() => new Set(state.value.status === 'ready'
+  ? state.value.finished.map(({ lessonId }) => lessonId)
+  : []))
 </script>
 
 <template>
   <PageStack title="Lessons">
-    <section v-for="{ level, lessons } in groups" :key="level" class="group">
-      <LevelHeading :level="level" />
-      <EntryCard v-for="lesson in lessons" :key="lesson.id">
-        <h3 lang="de">
-          <RouterLink class="link" :to="{ name: 'lesson', params: { id: lesson.id } }">
-            {{ lesson.title.german }}
-          </RouterLink>
-        </h3>
-        <p>{{ lesson.situation }}</p>
-      </EntryCard>
-    </section>
+    <StorageProblem v-if="state.status === 'failed'" />
+    <LevelGroups v-slot="{ entry }" :entries="content.lessons">
+      <LessonCard :lesson="entry" :finished="finished.has(entry.id)" />
+    </LevelGroups>
   </PageStack>
 </template>
-
-<style scoped>
-.group {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--gap-stack);
-}
-
-.group:not(:last-child) {
-  margin-bottom: var(--gap-stack);
-}
-
-.link::after {
-  position: absolute;
-  inset: 0;
-  content: '';
-}
-</style>

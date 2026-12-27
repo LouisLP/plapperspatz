@@ -1,4 +1,5 @@
 import type { VueWrapper } from '@vue/test-utils'
+import { LEVELS } from '@plapperspatz/core'
 import { flushPromises, mount } from '@vue/test-utils'
 import content from 'virtual:content'
 import { describe, expect, it, vi } from 'vitest'
@@ -75,8 +76,9 @@ describe('reference pages', () => {
   it('links to each page from the list', async () => {
     const wrapper = await open('/reference')
 
-    expect(wrapper.findAll('h2 a').map(link => link.attributes('href')))
-      .toEqual(content.references.map(({ id }) => router.resolve(`/reference/${id}`).href))
+    expect(wrapper.findAll('h3 a').map(link => link.attributes('href')))
+      .toEqual(LEVELS.flatMap(level => content.references.filter(page => page.level === level))
+        .map(({ id }) => router.resolve(`/reference/${id}`).href))
   })
 
   it('explains an unknown address and links back to the list', async () => {

@@ -3,6 +3,9 @@ level: A2
 status: draft
 title: Dative pronouns
 summary: Use mir, dir and Ihnen to say how someone feels, what hurts and who something is for.
+example:
+  german: '*Mir* ist kalt.'
+  english: I'm cold.
 sections:
   - heading: The forms
     body: The dative often answers the question *to whom?* or *for whom?*

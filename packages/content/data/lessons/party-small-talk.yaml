@@ -4,6 +4,7 @@ status: draft
 title:
   german: Small Talk auf der Party
   english: Small talk at a party
+icon: confetti
 situation: You are at a friend's party and start talking to someone you have never met.
 dialogue:
   - speaker: Jonas

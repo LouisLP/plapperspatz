@@ -3,6 +3,9 @@ level: B1
 status: draft
 title: Polite requests
 summary: Use könnte, würde and hätte to ask for things without sounding blunt.
+example:
+  german: Ich *hätte gern* einen Kaffee.
+  english: I'd like a coffee.
 sections:
   - heading: Why it matters
     body: One small change turns a demand into a friendly request.

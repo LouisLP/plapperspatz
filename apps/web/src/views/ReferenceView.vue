@@ -1,27 +1,25 @@
 <script setup lang="ts">
 import content from 'virtual:content'
-import { RouterLink } from 'vue-router'
-import EntryCard from '@/components/EntryCard.vue'
+import FocusedText from '@/components/FocusedText.vue'
+import LevelGroups from '@/components/LevelGroups.vue'
+import OverviewCard from '@/components/OverviewCard.vue'
 import PageStack from '@/components/PageStack.vue'
+import TranslatedSentence from '@/components/TranslatedSentence.vue'
 </script>
 
 <template>
   <PageStack title="Reference">
-    <EntryCard v-for="page in content.references" :key="page.id" :entry="page">
-      <h2>
-        <RouterLink class="link" :to="{ name: 'reference-page', params: { id: page.id } }">
-          {{ page.title }}
-        </RouterLink>
-      </h2>
-      <p>{{ page.summary }}</p>
-    </EntryCard>
+    <LevelGroups v-slot="{ entry }" :entries="content.references">
+      <OverviewCard :to="{ name: 'reference-page', params: { id: entry.id } }">
+        <template #title>
+          {{ entry.title }}
+        </template>
+        <TranslatedSentence :english="entry.example.english">
+          <p lang="de">
+            <FocusedText :segments="entry.example.german" />
+          </p>
+        </TranslatedSentence>
+      </OverviewCard>
+    </LevelGroups>
   </PageStack>
 </template>
-
-<style scoped>
-.link::after {
-  position: absolute;
-  inset: 0;
-  content: '';
-}
-</style>

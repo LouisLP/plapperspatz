@@ -55,6 +55,7 @@ const { vocab } = defineProps<{ vocab: readonly AnyVocab[] }>()
 .link::after {
   position: absolute;
   inset: 0;
+  z-index: 1;
   border-radius: var(--radius-card);
   content: '';
 }

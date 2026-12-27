@@ -4,6 +4,7 @@ status: draft
 title:
   german: Die Heizung ist kaputt
   english: The heating is broken
+icon: thermometer
 situation: Your heating has stopped working and you call the property management to get it fixed.
 dialogue:
   - speaker: Hausverwaltung
