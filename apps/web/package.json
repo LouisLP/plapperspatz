@@ -14,6 +14,7 @@
     "@fontsource-variable/nunito": "catalog:",
     "@plapperspatz/content": "workspace:*",
     "@plapperspatz/core": "workspace:*",
+    "idb": "catalog:",
     "reka-ui": "catalog:",
     "vue": "catalog:",
     "vue-router": "catalog:"
@@ -23,6 +24,7 @@
     "@vitejs/plugin-vue": "catalog:",
     "@vue/test-utils": "catalog:",
     "@vue/tsconfig": "catalog:",
+    "fake-indexeddb": "catalog:",
     "happy-dom": "catalog:",
     "vite": "catalog:",
     "vite-plugin-pwa": "catalog:",

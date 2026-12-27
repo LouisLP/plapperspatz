@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { RouterView } from 'vue-router'
+import { RouterView, useRoute } from 'vue-router'
 import AppHeader from './layout/AppHeader.vue'
 import AppNav from './layout/AppNav.vue'
+
+const route = useRoute()
 </script>
 
 <template>
@@ -10,7 +12,7 @@ import AppNav from './layout/AppNav.vue'
     <main class="main">
       <RouterView />
     </main>
-    <AppNav />
+    <AppNav v-if="route.name !== 'session'" />
   </div>
 </template>
 

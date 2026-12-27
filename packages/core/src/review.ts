@@ -2,10 +2,13 @@ export type Direction = 'recognise' | 'produce'
 
 export type Rating = 'again' | 'hard' | 'good' | 'easy'
 
-export interface Review {
-  readonly id: string
+export interface Card {
   readonly vocabId: string
   readonly direction: Direction
+}
+
+export interface Review extends Card {
+  readonly id: string
   readonly rating: Rating
   readonly reviewedAt: string
 }

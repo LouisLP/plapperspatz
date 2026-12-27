@@ -23,8 +23,11 @@ catalog:
   effect: ^4.2.2
   eslint: ^10.17.0
   eslint-plugin-format: ^2.0.1
+  fake-indexeddb: ^6.2.9
   happy-dom: ^21.0.4
+  idb: ^8.0.4
   reka-ui: ^2.13.0
+  ts-fsrs: ^5.4.2
   typescript: ~6.0.3
   vite: ^8.4.6
   vite-plugin-pwa: ^2.0.0
