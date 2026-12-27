@@ -1,6 +1,6 @@
 import { GENDERS, LEVELS } from '@plapperspatz/core'
 import { Schema, SchemaGetter } from 'effect'
-import { hasOnlyCompleteMarks, parseGerman } from './sentence.ts'
+import { hasOnlyCompleteFocus, hasOnlyCompleteMarks, parseFocused, parseFocusedGerman, parseGerman } from './sentence.ts'
 
 const Id = Schema.String.pipe(Schema.check(Schema.isPattern(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)))
 const Text = Schema.NonEmptyString
@@ -9,14 +9,19 @@ const Status = Schema.Literals(['draft', 'reviewed'])
 
 const Translated = Schema.Struct({ german: Text, english: Text })
 
-const German = Text.pipe(
+const MarkedText = Text.pipe(
   Schema.check(Schema.makeFilter(source => hasOnlyCompleteMarks(source)
     || 'a vocab mark must look like [kümmere mich](sich-kuemmern-um)')),
+)
+
+const GermanParts = Schema.Array(Schema.Union([
+  Schema.String,
+  Schema.Struct({ text: Text, vocab: Id }),
+]))
+
+const German = MarkedText.pipe(
   Schema.decodeTo(
-    Schema.Array(Schema.Union([
-      Schema.String,
-      Schema.Struct({ text: Text, vocab: Id }),
-    ])),
+    GermanParts,
     {
       decode: SchemaGetter.transform(parseGerman),
       encode: SchemaGetter.forbidden(() => 'content is only ever read'),
@@ -25,6 +30,33 @@ const German = Text.pipe(
 )
 
 const Sentence = Schema.Struct({ german: German, english: Text })
+
+const focus = Schema.makeFilter<string>(source => hasOnlyCompleteFocus(source)
+  || 'the focus must look like *mir*')
+
+const FocusedGerman = MarkedText.pipe(
+  Schema.check(focus),
+  Schema.decodeTo(
+    Schema.Array(Schema.Struct({ german: GermanParts, focused: Schema.Boolean })),
+    {
+      decode: SchemaGetter.transform(parseFocusedGerman),
+      encode: SchemaGetter.forbidden(() => 'content is only ever read'),
+    },
+  ),
+)
+
+const FocusedText = Text.pipe(
+  Schema.check(focus),
+  Schema.decodeTo(
+    Schema.Array(Schema.Struct({ text: Text, focused: Schema.Boolean })),
+    {
+      decode: SchemaGetter.transform(parseFocused),
+      encode: SchemaGetter.forbidden(() => 'content is only ever read'),
+    },
+  ),
+)
+
+const Examples = Schema.NonEmptyArray(Schema.Struct({ german: FocusedGerman, english: Text }))
 
 const entry = {
   id: Id,
@@ -49,6 +81,14 @@ const Noun = Schema.Struct({
 const Verb = Schema.Struct({
   ...word,
   kind: Schema.Literals(['verb']),
+  present: Schema.Struct({
+    ich: Text,
+    du: Text,
+    er: Text,
+    wir: Text,
+    ihr: Text,
+    sie: Text,
+  }),
   perfect: Text,
 })
 
@@ -92,17 +132,46 @@ export const Lesson = Schema.Struct({
   exercises: Schema.NonEmptyArray(Exercise),
 })
 
+const ReferenceBlock = Schema.Union([
+  Schema.Struct({
+    kind: Schema.Literals(['examples']),
+    examples: Examples,
+  }),
+  Schema.Struct({
+    kind: Schema.Literals(['word-order']),
+    columns: Schema.NonEmptyArray(Schema.Struct({
+      label: Text,
+      verb: Schema.optionalKey(Schema.Boolean),
+    })),
+    sentences: Schema.NonEmptyArray(Schema.Struct({
+      german: Schema.NonEmptyArray(German),
+      english: Text,
+    })),
+  }),
+  Schema.Struct({
+    kind: Schema.Literals(['comparison']),
+    sides: Schema.NonEmptyArray(Schema.Struct({ title: Text, examples: Examples })),
+  }),
+  Schema.Struct({
+    kind: Schema.Literals(['callout']),
+    tone: Schema.Literals(['tip', 'warning']),
+    text: FocusedText,
+  }),
+  Schema.Struct({
+    kind: Schema.Literals(['table']),
+    columns: Schema.NonEmptyArray(Text),
+    rows: Schema.NonEmptyArray(Schema.NonEmptyArray(FocusedText)),
+  }),
+])
+
 export const Reference = Schema.Struct({
   ...entry,
   title: Text,
   summary: Text,
   sections: Schema.NonEmptyArray(Schema.Struct({
     heading: Text,
-    body: Text,
-    table: Schema.optionalKey(Schema.Struct({
-      columns: Schema.NonEmptyArray(Text),
-      rows: Schema.NonEmptyArray(Schema.NonEmptyArray(Text)),
-    })),
+    body: FocusedText,
+    blocks: Schema.optionalKey(Schema.NonEmptyArray(ReferenceBlock)),
   })),
 })
 
@@ -113,6 +182,7 @@ export type Vocab = typeof Vocab.Type
 export type Exercise = typeof Exercise.Type
 export type Lesson = typeof Lesson.Type
 export type Reference = typeof Reference.Type
+export type ReferenceBlock = typeof ReferenceBlock.Type
 
 export interface Content {
   readonly vocab: readonly Vocab[]

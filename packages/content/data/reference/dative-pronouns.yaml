@@ -5,21 +5,53 @@ title: Dative pronouns
 summary: Use mir, dir and Ihnen to say how someone feels, what hurts and who something is for.
 sections:
   - heading: The forms
-    body: The dative often answers the question "to whom?" or "for whom?".
-    table:
-      columns: [Nominative, Dative, English]
-      rows:
-        - [ich, mir, to me]
-        - [du, dir, to you]
-        - [er / es, ihm, to him / to it]
-        - [sie, ihr, to her]
-        - [wir, uns, to us]
-        - [ihr, euch, to you (several people)]
-        - [sie, ihnen, to them]
-        - [Sie, Ihnen, to you (formal)]
+    body: The dative often answers the question *to whom?* or *for whom?*
+    blocks:
+      - kind: table
+        columns: [Nominative, Dative, English]
+        rows:
+          - [ich, '*mir*', to me]
+          - [du, '*dir*', to you]
+          - [er / es, '*ihm*', to him / to it]
+          - [sie, '*ihr*', to her]
+          - [wir, '*uns*', to us]
+          - [ihr, '*euch*', to you (several people)]
+          - [sie, '*ihnen*', to them]
+          - [Sie, '*Ihnen*', to you (formal)]
   - heading: How you feel
-    body: 'Many feelings use the dative instead of ich: Mir ist kalt. Mir ist schlecht. Wie geht es Ihnen? Ich bin kalt sounds as if you were a cold-hearted person.'
+    body: Many feelings use *mir* where English uses "I".
+    blocks:
+      - kind: examples
+        examples:
+          - german: '*Mir* ist kalt.'
+            english: I'm cold.
+          - german: '*[Mir](mir-ist-schwindelig)* [ist schwindelig](mir-ist-schwindelig).'
+            english: I feel dizzy.
+          - german: Wie geht es *Ihnen*?
+            english: How are you?
+      - kind: callout
+        tone: warning
+        text: '*Ich bin kalt* sounds as if you were a cold-hearted person.'
   - heading: What hurts
-    body: 'With wehtun, the body part is the subject and the person is in the dative. The verb matches the body part: Mir tut der Kopf weh. Mir tun die Beine weh. German uses der, die or das here, where English uses "my".'
-  - heading: Other verbs with the dative
-    body: 'Some common verbs always take the dative: Können Sie mir helfen? Das passt mir gut. Das Wort fällt mir nicht ein.'
+    body: The body part is the subject, so the *verb* matches it. The person is in the dative.
+    blocks:
+      - kind: examples
+        examples:
+          - german: Mir *[tut](wehtun)* der Kopf *[weh](wehtun)*.
+            english: My head hurts.
+          - german: Mir *[tun](wehtun)* die Beine *[weh](wehtun)*.
+            english: My legs hurt.
+      - kind: callout
+        tone: tip
+        text: German says *der*, *die* or *das* here, where English says "my".
+  - heading: Verbs that need the dative
+    body: Some common verbs always take it, such as *helfen*, *passen* and *einfallen*.
+    blocks:
+      - kind: examples
+        examples:
+          - german: Können Sie *mir* helfen?
+            english: Can you help me?
+          - german: Das passt *mir* gut.
+            english: That suits me well.
+          - german: '*[Mir](mir-faellt-das-wort-nicht-ein)* [fällt das Wort nicht ein](mir-faellt-das-wort-nicht-ein).'
+            english: I can't think of the word.

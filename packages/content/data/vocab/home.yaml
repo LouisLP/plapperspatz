@@ -39,6 +39,13 @@
   level: B1
   status: draft
   german: vorbeikommen
+  present:
+    ich: komme vorbei
+    du: kommst vorbei
+    er: kommt vorbei
+    wir: kommen vorbei
+    ihr: kommt vorbei
+    sie: kommen vorbei
   perfect: ist vorbeigekommen
   english: to come by, to drop in
   example:
@@ -50,6 +57,13 @@
   level: B1
   status: draft
   german: sich kümmern um
+  present:
+    ich: kümmere mich
+    du: kümmerst dich
+    er: kümmert sich
+    wir: kümmern uns
+    ihr: kümmert euch
+    sie: kümmern sich
   perfect: hat sich gekümmert
   english: to take care of (+ accusative)
   example:

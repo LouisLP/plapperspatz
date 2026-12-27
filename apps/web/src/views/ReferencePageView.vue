@@ -5,8 +5,8 @@ import { RouterLink, useRoute } from 'vue-router'
 import BackLink from '@/components/BackLink.vue'
 import EntryTags from '@/components/EntryTags.vue'
 import PageStack from '@/components/PageStack.vue'
+import ReferenceSection from '@/components/ReferenceSection.vue'
 import UiButton from '@/components/ui/UiButton.vue'
-import UiTable from '@/components/ui/UiTable.vue'
 
 const { id } = defineProps<{ id: string }>()
 
@@ -22,11 +22,7 @@ const lesson = computed(() => content.lessons.find(entry => entry.id === route.q
       Back to lesson
     </BackLink>
     <EntryTags :entry="page" />
-    <section v-for="{ heading, body, table } in page.sections" :key="heading" class="section">
-      <h2>{{ heading }}</h2>
-      <p>{{ body }}</p>
-      <UiTable v-if="table" :label="heading" :columns="table.columns" :rows="table.rows" />
-    </section>
+    <ReferenceSection v-for="section in page.sections" :key="section.heading" :section="section" />
   </PageStack>
   <PageStack
     v-else
@@ -42,12 +38,3 @@ const lesson = computed(() => content.lessons.find(entry => entry.id === route.q
     </div>
   </PageStack>
 </template>
-
-<style scoped>
-.section {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--gap-inline);
-  margin-top: var(--gap-stack);
-}
-</style>

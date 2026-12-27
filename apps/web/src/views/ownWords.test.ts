@@ -51,11 +51,14 @@ function waitForPage(text: string): Promise<void> {
 }
 
 async function press(label: string): Promise<void> {
-  const button = new DOMWrapper(document.body)
-    .findAll('main button, main a, [role=alertdialog] button')
-    .find(element => element.text().replace(/\s+/g, ' ') === label)
-  expect(button, label).toBeDefined()
-  await button!.trigger('click')
+  const button = await vi.waitFor(() => {
+    const match = new DOMWrapper(document.body)
+      .findAll('main button, main a, [role=alertdialog] button')
+      .find(element => element.text().replace(/\s+/g, ' ') === label)
+    expect(match, label).toBeDefined()
+    return match!
+  })
+  await button.trigger('click')
   await flushPromises()
 }
 

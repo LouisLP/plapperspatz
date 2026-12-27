@@ -119,7 +119,12 @@ onBeforeUnmount(cancelTimer)
           @pointerleave="onPointerLeave"
           @pointerdown="keepOpen"
         >
-          <slot />
+          <div class="body">
+            <slot />
+          </div>
+          <div v-if="$slots.footer" class="footer">
+            <slot name="footer" />
+          </div>
         </div>
       </PopoverContent>
     </PopoverPortal>
@@ -149,17 +154,30 @@ onBeforeUnmount(cancelTimer)
 }
 
 .card {
-  display: grid;
-  justify-items: start;
-  gap: var(--gap-inline);
   width: max-content;
   max-width: min(var(--width-hover-card), var(--reka-popover-content-available-width));
   max-height: var(--reka-popover-content-available-height);
-  padding: var(--inset-card);
   overflow: auto;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-floating);
+}
+
+.body {
+  display: grid;
+  justify-items: start;
+  gap: var(--gap-inline);
+  padding: var(--inset-card);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-stack);
+  padding: var(--inset-control);
+  background: var(--color-surface-muted);
+  border-top: 1px solid var(--color-border);
 }
 </style>

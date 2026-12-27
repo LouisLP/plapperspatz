@@ -25,6 +25,33 @@ export function parseGerman(source: string): German {
   ].filter(part => part !== '')
 }
 
+export interface Segment {
+  readonly text: string
+  readonly focused: boolean
+}
+
+export interface GermanSegment {
+  readonly german: German
+  readonly focused: boolean
+}
+
+export function hasOnlyCompleteFocus(source: string): boolean {
+  return source.split('*').length % 2 === 1
+}
+
+export function parseFocused(source: string): readonly Segment[] {
+  return source.split('*')
+    .map((text, index) => ({ text, focused: index % 2 === 1 }))
+    .filter(({ text }) => text !== '')
+}
+
+export function parseFocusedGerman(source: string): readonly GermanSegment[] {
+  return parseFocused(source).map(({ text, focused }) => ({
+    german: parseGerman(text),
+    focused,
+  }))
+}
+
 export function markedVocab(german: German): readonly string[] {
   return german.flatMap(part => typeof part === 'string'
     ? []

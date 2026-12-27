@@ -4,16 +4,58 @@ status: draft
 title: Polite requests
 summary: Use könnte, würde and hätte to ask for things without sounding blunt.
 sections:
+  - heading: Why it matters
+    body: One small change turns a demand into a friendly request.
+    blocks:
+      - kind: comparison
+        sides:
+          - title: Blunt
+            examples:
+              - german: Ich *will* einen Kaffee.
+                english: I want a coffee.
+          - title: Polite
+            examples:
+              - german: Ich *hätte gern* einen Kaffee.
+                english: I'd like a coffee.
   - heading: The three forms you need
-    body: These are Konjunktiv II forms. They work like "could", "would" and "would have" in English.
-    table:
-      columns: [Person, können, werden, haben]
-      rows:
-        - [ich, könnte, würde, hätte]
-        - [du, könntest, würdest, hättest]
-        - [er / sie / es, könnte, würde, hätte]
-        - [wir, könnten, würden, hätten]
-        - [ihr, könntet, würdet, hättet]
-        - [sie / Sie, könnten, würden, hätten]
-  - heading: Word order
-    body: 'With könnte and würde, the main verb goes to the end in the infinitive: Könnten Sie mir bitte helfen? Hätte takes a noun directly: Ich hätte gern einen Kaffee.'
+    body: These are Konjunktiv II forms. They work like *could*, *would* and *would have* in English.
+    blocks:
+      - kind: table
+        columns: [Person, können, werden, haben]
+        rows:
+          - [ich, könnte, würde, hätte]
+          - [du, könntest, würdest, hättest]
+          - [er / sie / es, könnte, würde, hätte]
+          - [wir, könnten, würden, hätten]
+          - [ihr, könntet, würdet, hättet]
+          - [sie / Sie, könnten, würden, hätten]
+      - kind: callout
+        tone: warning
+        text: Say the umlaut clearly. *Konnte* and *hatte* mean "was able to" and "had".
+  - heading: Asking someone to do something
+    body: Start with *könnte* or *würde*. The main verb goes to the end in the *infinitive*.
+    blocks:
+      - kind: word-order
+        columns:
+          - label: Verb
+            verb: true
+          - label: Person
+          - label: Middle
+          - label: Infinitive
+            verb: true
+        sentences:
+          - german: [Könnten, Sie, mir bitte, helfen?]
+            english: Could you help me, please?
+          - german: [Könntest, du, morgen, anrufen?]
+            english: Could you call tomorrow?
+          - german: [Würden, Sie, bitte kurz, warten?]
+            english: Would you wait a moment, please?
+  - heading: Asking for something
+    body: '*Hätte gern* takes a noun directly, with no second verb.'
+    blocks:
+      - kind: examples
+        examples:
+          - german: Ich *hätte gern* einen [Termin](termin).
+            english: I'd like an appointment.
+          - german: Wir *hätten gern* die Rechnung.
+            english: We'd like the bill.

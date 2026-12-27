@@ -1,4 +1,4 @@
-import type { Content } from './schema.ts'
+import type { Content, ReferenceBlock } from './schema.ts'
 import type { German } from './sentence.ts'
 import { markedVocab } from './sentence.ts'
 
@@ -6,6 +6,31 @@ function duplicates(ids: readonly string[]): readonly string[] {
   return [
     ...new Set(ids.filter((id, index) => ids.indexOf(id) !== index)),
   ]
+}
+
+function isUneven(block: ReferenceBlock): boolean {
+  switch (block.kind) {
+    case 'table':
+      return block.rows.some(row => row.length !== block.columns.length)
+    case 'word-order':
+      return block.sentences.some(({ german }) => german.length !== block.columns.length)
+    default:
+      return false
+  }
+}
+
+function germanIn(block: ReferenceBlock): readonly German[] {
+  switch (block.kind) {
+    case 'examples':
+      return block.examples.flatMap(({ german }) => german.map(segment => segment.german))
+    case 'comparison':
+      return block.sides.flatMap(({ examples }) => examples)
+        .flatMap(({ german }) => german.map(segment => segment.german))
+    case 'word-order':
+      return block.sentences.flatMap(({ german }) => german)
+    default:
+      return []
+  }
 }
 
 export function findProblems({ vocab, lessons, references }: Content): readonly string[] {
@@ -28,7 +53,11 @@ export function findProblems({ vocab, lessons, references }: Content): readonly 
       .filter(({ grammar }) => !referenceIds.has(grammar.reference))
       .map(({ id, grammar }) => `lesson "${id}" links to unknown reference "${grammar.reference}"`),
     ...references.flatMap(({ id, sections }) => sections
-      .filter(({ table }) => table?.rows.some(row => row.length !== table.columns.length))
-      .map(({ heading }) => `reference "${id}" has an uneven table in "${heading}"`)),
+      .filter(({ blocks = [] }) => blocks.some(isUneven))
+      .map(({ heading }) => `reference "${id}" has uneven columns in "${heading}"`)),
+    ...references.flatMap(({ id, sections }) => sections
+      .flatMap(({ blocks = [] }) => blocks.flatMap(germanIn))
+      .flatMap(unknownMarks)
+      .map(marked => `an example in reference "${id}" marks unknown vocab "${marked}"`)),
   ]
 }

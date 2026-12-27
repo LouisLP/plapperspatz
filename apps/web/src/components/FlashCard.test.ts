@@ -29,6 +29,14 @@ const move: Vocab = {
   id: 'umziehen',
   kind: 'verb',
   german: 'umziehen',
+  present: {
+    ich: 'ziehe um',
+    du: 'ziehst um',
+    er: 'zieht um',
+    wir: 'ziehen um',
+    ihr: 'zieht um',
+    sie: 'ziehen um',
+  },
   perfect: 'ist umgezogen',
   english: 'to move house',
 }

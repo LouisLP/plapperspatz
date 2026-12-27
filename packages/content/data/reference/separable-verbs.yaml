@@ -5,17 +5,80 @@ title: Separable verbs
 summary: Verbs like anmelden and ausfüllen split in two, and the first part moves to the end.
 sections:
   - heading: When they split
-    body: 'In a simple sentence, the prefix goes to the end: Ich fülle das Formular aus. The same happens in questions and in polite instructions: Füllen Sie das bitte aus.'
-  - heading: When they stay together
-    body: 'After a verb like müssen, können or möchte, the whole verb stands at the end in one piece: Ich muss das Formular ausfüllen. It also stays together at the end of a clause with weil, wenn or dass: Ich rufe an, wenn ich ankomme.'
-  - heading: The past participle
-    body: The ge goes between the prefix and the rest of the verb.
-    table:
-      columns: [Verb, Present, Perfect, English]
-      rows:
-        - [anmelden, ich melde mich an, ich habe mich angemeldet, to register]
-        - [ausfüllen, ich fülle aus, ich habe ausgefüllt, to fill in]
-        - [mitbringen, ich bringe mit, ich habe mitgebracht, to bring along]
-        - [vorbeikommen, ich komme vorbei, ich bin vorbeigekommen, to come by]
-  - heading: How to tell
-    body: 'Listen for the stress. Separable verbs are stressed on the prefix: ANmelden, AUSfüllen. Verbs stressed on the stem do not split and take no ge: unterSCHREIben, ich unterschreibe, ich habe unterschrieben. The prefixes be, ent, er, ge, ver and zer never split.'
+    body: In a simple sentence, the *verb* comes second and its *prefix* goes to the end.
+    blocks:
+      - kind: word-order
+        columns:
+          - label: Start
+          - label: Verb
+            verb: true
+          - label: Middle
+          - label: Prefix
+            verb: true
+        sentences:
+          - german: [Ich, '[fülle](ausfuellen)', 'das [Formular](formular)', '[aus](ausfuellen).']
+            english: I'm filling in the form.
+          - german: [Wir, '[kommen](vorbeikommen)', morgen, '[vorbei](vorbeikommen).']
+            english: We're coming by tomorrow.
+          - german: [Morgen, '[bringe](mitbringen)', ich Kuchen, '[mit](mitbringen).']
+            english: I'm bringing cake tomorrow.
+  - heading: Questions and requests
+    body: The verb can also come first. The *prefix* still goes to the end.
+    blocks:
+      - kind: examples
+        examples:
+          - german: '*[Bringst](mitbringen)* du was zu trinken *[mit](mitbringen)*?'
+            english: Are you bringing something to drink?
+          - german: '*[Füllen](ausfuellen)* Sie das bitte *[aus](ausfuellen)*.'
+            english: Please fill this in.
+  - heading: After müssen, können and möchte
+    body: These verbs take second place, so the separable verb waits at the end *in one piece*.
+    blocks:
+      - kind: word-order
+        columns:
+          - label: Start
+          - label: Verb
+            verb: true
+          - label: Middle
+          - label: Whole verb
+            verb: true
+        sentences:
+          - german: [Ich, muss, 'das [Formular](formular)', '[ausfüllen](ausfuellen).']
+            english: I have to fill in the form.
+          - german: [Ich, möchte, '[mich](sich-anmelden)', '[anmelden](sich-anmelden).']
+            english: I would like to register.
+  - heading: After weil, wenn and dass
+    body: The verb goes to the end of the clause and *joins up* with its prefix again.
+    blocks:
+      - kind: examples
+        examples:
+          - german: Ich rufe an, wenn ich *ankomme*.
+            english: I'll call when I arrive.
+          - german: Schön, dass du *[vorbeikommst](vorbeikommen)*!
+            english: It's nice that you're coming by!
+  - heading: Talking about the past
+    body: The *ge* goes between the prefix and the rest of the verb.
+    blocks:
+      - kind: table
+        columns: [Verb, Perfect, English]
+        rows:
+          - [anmelden, hat an*ge*meldet, to register]
+          - [ausfüllen, hat aus*ge*füllt, to fill in]
+          - [mitbringen, hat mit*ge*bracht, to bring along]
+          - [vorbeikommen, ist vorbei*ge*kommen, to come by]
+  - heading: Does it split?
+    body: Say the verb out loud and listen for the *stress*.
+    blocks:
+      - kind: comparison
+        sides:
+          - title: ANmelden splits
+            examples:
+              - german: Ich *[melde mich](sich-anmelden)* heute *[an](sich-anmelden)*.
+                english: I'm registering today.
+          - title: unterSCHREIben stays whole
+            examples:
+              - german: Ich *[unterschreibe](unterschreiben)* das heute.
+                english: I'm signing this today.
+      - kind: callout
+        tone: tip
+        text: Verbs that start with *be*, *ent*, *er*, *ge*, *ver* or *zer* never split.

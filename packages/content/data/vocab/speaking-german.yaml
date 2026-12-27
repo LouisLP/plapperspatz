@@ -15,6 +15,13 @@
   level: A1
   status: draft
   german: üben
+  present:
+    ich: übe
+    du: übst
+    er: übt
+    wir: üben
+    ihr: übt
+    sie: üben
   perfect: hat geübt
   english: to practise
   example:
@@ -26,6 +33,13 @@
   level: B1
   status: draft
   german: verbessern
+  present:
+    ich: verbessere
+    du: verbesserst
+    er: verbessert
+    wir: verbessern
+    ihr: verbessert
+    sie: verbessern
   perfect: hat verbessert
   english: to correct; to improve
   example:

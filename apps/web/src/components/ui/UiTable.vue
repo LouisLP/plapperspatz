@@ -1,9 +1,11 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="Cell">
 const { label, columns, rows } = defineProps<{
   label: string
   columns: readonly string[]
-  rows: ReadonlyArray<readonly string[]>
+  rows: ReadonlyArray<readonly Cell[]>
 }>()
+
+defineSlots<{ cell: (props: { cell: Cell }) => unknown }>()
 </script>
 
 <template>
@@ -19,10 +21,10 @@ const { label, columns, rows } = defineProps<{
       <tbody>
         <tr v-for="([heading, ...cells], rowIndex) in rows" :key="rowIndex">
           <th scope="row">
-            {{ heading }}
+            <slot v-if="heading !== undefined" name="cell" :cell="heading" />
           </th>
           <td v-for="(cell, index) in cells" :key="index">
-            {{ cell }}
+            <slot name="cell" :cell="cell" />
           </td>
         </tr>
       </tbody>
