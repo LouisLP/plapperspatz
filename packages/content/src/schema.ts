@@ -1,5 +1,6 @@
 import { GENDERS, LEVELS } from '@plapperspatz/core'
-import { Schema } from 'effect'
+import { Schema, SchemaGetter } from 'effect'
+import { hasOnlyCompleteMarks, parseGerman } from './sentence.ts'
 
 const Id = Schema.String.pipe(Schema.check(Schema.isPattern(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)))
 const Text = Schema.NonEmptyString
@@ -7,6 +8,23 @@ const Gender = Schema.Literals(GENDERS)
 const Status = Schema.Literals(['draft', 'reviewed'])
 
 const Translated = Schema.Struct({ german: Text, english: Text })
+
+const German = Text.pipe(
+  Schema.check(Schema.makeFilter(source => hasOnlyCompleteMarks(source)
+    || 'a vocab mark must look like [kümmere mich](sich-kuemmern-um)')),
+  Schema.decodeTo(
+    Schema.Array(Schema.Union([
+      Schema.String,
+      Schema.Struct({ text: Text, vocab: Id }),
+    ])),
+    {
+      decode: SchemaGetter.transform(parseGerman),
+      encode: SchemaGetter.forbidden(() => 'content is only ever read'),
+    },
+  ),
+)
+
+const Sentence = Schema.Struct({ german: German, english: Text })
 
 const entry = {
   id: Id,
@@ -18,7 +36,7 @@ const word = {
   ...entry,
   german: Text,
   english: Text,
-  example: Translated,
+  example: Sentence,
 }
 
 const Noun = Schema.Struct({
@@ -66,9 +84,8 @@ export const Lesson = Schema.Struct({
   title: Translated,
   situation: Text,
   dialogue: Schema.NonEmptyArray(Schema.Struct({
+    ...Sentence.fields,
     speaker: Text,
-    german: Text,
-    english: Text,
   })),
   vocab: Schema.NonEmptyArray(Id),
   grammar: Schema.Struct({ explanation: Text, reference: Id }),

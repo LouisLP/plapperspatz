@@ -1,5 +1,6 @@
 import type { Exercise, Lesson, Vocab } from '@plapperspatz/content'
 import type { LessonStep } from '@/lesson/steps.ts'
+import { plainText } from '@plapperspatz/content'
 import { STEP_LABELS } from '@/lesson/steps.ts'
 import { spokenVocab } from '@/vocab/spokenVocab.ts'
 
@@ -24,7 +25,7 @@ export function flagVocabUrl(vocab: Vocab): string {
       ? ['Plural: no plural']
       : []),
     `English: ${vocab.english}`,
-    `Example: ${vocab.example.german}`,
+    `Example: ${plainText(vocab.example.german)}`,
     `Example in English: ${vocab.example.english}`,
   ])
 }
@@ -40,7 +41,7 @@ function stepText(lesson: Lesson, step: FlaggableStep): readonly string[] {
     case 'situation':
       return [lesson.situation]
     case 'dialogue':
-      return lesson.dialogue.map(({ speaker, german, english }) => `${speaker}: ${german} (${english})`)
+      return lesson.dialogue.map(({ speaker, german, english }) => `${speaker}: ${plainText(german)} (${english})`)
     case 'grammar':
       return [lesson.grammar.explanation]
     case 'exercises':

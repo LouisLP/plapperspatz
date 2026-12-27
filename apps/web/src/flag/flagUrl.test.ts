@@ -1,3 +1,4 @@
+import { plainText } from '@plapperspatz/content'
 import content from 'virtual:content'
 import { describe, expect, it } from 'vitest'
 import { LESSON_STEPS } from '@/lesson/steps.ts'
@@ -20,7 +21,7 @@ describe('flagging', () => {
     for (const text of [
       vocab.german,
       vocab.english,
-      vocab.example.german,
+      plainText(vocab.example.german),
       vocab.example.english,
     ])
       expect(flagged.get('flagged-text')).toContain(text)
@@ -37,7 +38,10 @@ describe('flagging', () => {
       gender: 'der',
       plural: null,
       english: 'hunger',
-      example: { german: 'Ich habe Hunger.', english: 'I am hungry.' },
+      example: {
+        german: ['Ich habe Hunger.'],
+        english: 'I am hungry.',
+      },
     }))
 
     expect(flagged.get('title')).toBe('Odd German: der Hunger')
@@ -58,7 +62,7 @@ describe('flagging', () => {
     expect(text('situation')).toContain(lesson.situation)
     expect(text('grammar')).toContain(lesson.grammar.explanation)
     for (const { german, english } of lesson.dialogue) {
-      expect(text('dialogue')).toContain(german)
+      expect(text('dialogue')).toContain(plainText(german))
       expect(text('dialogue')).toContain(english)
     }
     for (const exercise of lesson.exercises) {

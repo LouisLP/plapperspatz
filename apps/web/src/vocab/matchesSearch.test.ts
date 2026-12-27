@@ -6,7 +6,10 @@ const shared = {
   id: 'test',
   level: 'B1',
   status: 'draft',
-  example: { german: 'Beispiel', english: 'example' },
+  example: {
+    german: ['Beispiel'],
+    english: 'example',
+  },
 } as const
 
 const inspection: Vocab = {

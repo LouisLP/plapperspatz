@@ -6,6 +6,7 @@ import { ownWordId } from '@plapperspatz/core'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { findProblems } from './check.ts'
 import { loadContent } from './load.ts'
+import { markedVocab } from './sentence.ts'
 
 describe('published content', () => {
   let content: Content
@@ -27,6 +28,8 @@ describe('published content', () => {
       lessons: [lesson],
       references: [],
     })).toEqual([
+      ...lesson.dialogue.flatMap(({ german }) => markedVocab(german))
+        .map(id => `the dialogue of lesson "${lesson.id}" marks unknown vocab "${id}"`),
       ...lesson.vocab.map(id => `lesson "${lesson.id}" uses unknown vocab "${id}"`),
       `lesson "${lesson.id}" links to unknown reference "${lesson.grammar.reference}"`,
     ])
@@ -69,6 +72,24 @@ describe('invalid files', () => {
     expect(error).toMatch(/home\.yaml/)
     expect(error).toMatch(/gender/)
     expect(error).toMatch(/plural/)
+  })
+
+  it.each([
+    { german: 'Na ja, [es geht](gehen) so.', problem: 'the example of vocab "na-ja" marks unknown vocab "gehen"' },
+    { german: 'Na ja, [es geht] so.', problem: 'a vocab mark must look like' },
+  ])('rejects the mark in "$german"', async ({ german, problem }) => {
+    await writeFile(join(dataDir, 'vocab', 'home.yaml'), `
+- id: na-ja
+  kind: phrase
+  level: A2
+  status: draft
+  german: na ja
+  english: oh well
+  example:
+    german: ${german}
+    english: Oh well, it's all right.
+`)
+    await expect(loadContent(dataDir)).rejects.toThrow(problem)
   })
 
   it('rejects an id that could belong to an own word', async () => {

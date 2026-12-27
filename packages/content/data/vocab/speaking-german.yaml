@@ -7,7 +7,7 @@
   plural: Fehler
   english: mistake
   example:
-    german: Sag mir ruhig, wenn ich einen Fehler mache.
+    german: Sag mir ruhig, wenn ich einen [Fehler](fehler) mache.
     english: Feel free to tell me when I make a mistake.
 
 - id: ueben
@@ -18,7 +18,7 @@
   perfect: hat geübt
   english: to practise
   example:
-    german: Ich übe jeden Tag ein bisschen.
+    german: Ich [übe](ueben) jeden Tag ein bisschen.
     english: I practise a little every day.
 
 - id: verbessern
@@ -29,7 +29,7 @@
   perfect: hat verbessert
   english: to correct; to improve
   example:
-    german: Du kannst mich gern verbessern.
+    german: Du kannst mich gern [verbessern](verbessern).
     english: You're welcome to correct me.
 
 - id: weil
@@ -39,7 +39,7 @@
   german: weil
   english: because (verb goes to the end)
   example:
-    german: Ich lerne Deutsch, weil ich hier wohne.
+    german: Ich lerne Deutsch, [weil](weil) ich hier wohne.
     english: I'm learning German because I live here.
 
 - id: koennen-wir-deutsch-sprechen
@@ -49,7 +49,7 @@
   german: Können wir Deutsch sprechen?
   english: Can we speak German?
   example:
-    german: Können wir Deutsch sprechen? Ich möchte es lernen.
+    german: '[Können wir Deutsch sprechen](koennen-wir-deutsch-sprechen)? Ich möchte es lernen.'
     english: Can we speak German? I want to learn it.
 
 - id: koennen-sie-das-noch-mal-sagen
@@ -59,7 +59,7 @@
   german: Können Sie das noch mal sagen?
   english: Can you say that again? (formal)
   example:
-    german: Entschuldigung, können Sie das noch mal sagen?
+    german: Entschuldigung, [können Sie das noch mal sagen](koennen-sie-das-noch-mal-sagen)?
     english: Sorry, can you say that again?
 
 - id: etwas-langsamer-bitte
@@ -69,7 +69,7 @@
   german: Etwas langsamer, bitte.
   english: A bit slower, please.
   example:
-    german: Etwas langsamer, bitte. Ich lerne noch.
+    german: '[Etwas langsamer, bitte](etwas-langsamer-bitte). Ich lerne noch.'
     english: A bit slower, please. I'm still learning.
 
 - id: das-habe-ich-nicht-verstanden
@@ -79,7 +79,7 @@
   german: Das habe ich nicht verstanden.
   english: I didn't understand that.
   example:
-    german: Tut mir leid, das habe ich nicht verstanden.
+    german: Tut mir leid, [das habe ich nicht verstanden](das-habe-ich-nicht-verstanden).
     english: I'm sorry, I didn't understand that.
 
 - id: wie-sagt-man-das-auf-deutsch
@@ -89,7 +89,7 @@
   german: Wie sagt man das auf Deutsch?
   english: How do you say that in German?
   example:
-    german: Ich brauche so ein Ding hier. Wie sagt man das auf Deutsch?
+    german: Ich brauche so ein Ding hier. [Wie sagt man das auf Deutsch](wie-sagt-man-das-auf-deutsch)?
     english: I need one of these things here. How do you say that in German?
 
 - id: mir-faellt-das-wort-nicht-ein
@@ -99,5 +99,5 @@
   german: Mir fällt das Wort nicht ein.
   english: I can't think of the word.
   example:
-    german: Moment, mir fällt das Wort nicht ein.
+    german: Moment, [mir fällt das Wort nicht ein](mir-faellt-das-wort-nicht-ein).
     english: Hang on, I can't think of the word.

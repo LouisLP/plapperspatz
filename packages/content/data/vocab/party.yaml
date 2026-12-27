@@ -7,7 +7,7 @@
   plural: WGs
   english: shared flat, flatshare
   example:
-    german: Wir haben früher zusammen in einer WG gewohnt.
+    german: Wir haben früher zusammen in einer [WG](wg) gewohnt.
     english: We used to live together in a shared flat.
 
 - id: kennenlernen
@@ -18,7 +18,7 @@
   perfect: hat kennengelernt
   english: to meet (for the first time), to get to know
   example:
-    german: Wir haben uns im Urlaub kennengelernt.
+    german: Wir haben uns im Urlaub [kennengelernt](kennenlernen).
     english: We met on holiday.
 
 - id: sich-unterhalten
@@ -29,7 +29,7 @@
   perfect: hat sich unterhalten
   english: to chat, to have a conversation
   example:
-    german: Wir haben uns den ganzen Abend unterhalten.
+    german: Wir haben [uns](sich-unterhalten) den ganzen Abend [unterhalten](sich-unterhalten).
     english: We chatted all evening.
 
 - id: umziehen
@@ -40,7 +40,7 @@
   perfect: ist umgezogen
   english: to move (house)
   example:
-    german: Ich bin vor zwei Monaten umgezogen.
+    german: Ich bin vor zwei Monaten [umgezogen](umziehen).
     english: I moved two months ago.
 
 - id: gemuetlich
@@ -50,7 +50,7 @@
   german: gemütlich
   english: cosy, comfortable
   example:
-    german: Eure Wohnung ist echt gemütlich.
+    german: Eure Wohnung ist echt [gemütlich](gemuetlich).
     english: Your flat is really cosy.
 
 - id: uebrigens
@@ -60,7 +60,7 @@
   german: übrigens
   english: by the way
   example:
-    german: Der Kuchen ist übrigens selbst gebacken.
+    german: Der Kuchen ist [übrigens](uebrigens) selbst gebacken.
     english: The cake is homemade, by the way.
 
 - id: woher-kennt-ihr-euch
@@ -70,7 +70,7 @@
   german: Woher kennt ihr euch?
   english: How do you know each other?
   example:
-    german: Und woher kennt ihr euch? Von der Arbeit?
+    german: Und [woher kennt ihr euch](woher-kennt-ihr-euch)? Von der Arbeit?
     english: And how do you know each other? From work?
 
 - id: was-machst-du-so
@@ -80,7 +80,7 @@
   german: Was machst du so?
   english: What do you do? (casual)
   example:
-    german: Und was machst du so, wenn du nicht arbeitest?
+    german: Und [was machst du so](was-machst-du-so), wenn du nicht arbeitest?
     english: And what do you do when you're not working?
 
 - id: und-selbst
@@ -90,7 +90,7 @@
   german: Und selbst?
   english: And you? (returning a question)
   example:
-    german: Mir geht's super, danke. Und selbst?
+    german: Mir geht's super, danke. [Und selbst](und-selbst)?
     english: I'm great, thanks. And you?
 
 - id: ich-hol-mir-was-zu-trinken
@@ -100,7 +100,7 @@
   german: Ich hol mir mal was zu trinken.
   english: I'm just going to get myself a drink.
   example:
-    german: Ich hol mir mal was zu trinken. Willst du auch was?
+    german: '[Ich hol mir mal was zu trinken](ich-hol-mir-was-zu-trinken). Willst du auch was?'
     english: I'm just going to get myself a drink. Do you want something too?
 
 - id: schoen-dich-kennenzulernen
@@ -110,5 +110,5 @@
   german: Schön, dich kennenzulernen.
   english: Nice to meet you. (informal)
   example:
-    german: Ich bin Jonas. Schön, dich kennenzulernen.
+    german: Ich bin Jonas. [Schön, dich kennenzulernen](schoen-dich-kennenzulernen).
     english: I'm Jonas. Nice to meet you.

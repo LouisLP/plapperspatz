@@ -12,7 +12,11 @@ import VocabExample from './VocabExample.vue'
 import VocabForms from './VocabForms.vue'
 import VocabTerm from './VocabTerm.vue'
 
-const { vocab, direction } = defineProps<{ vocab: AnyVocab, direction: Direction }>()
+const { vocab, direction } = defineProps<{
+  vocab: AnyVocab
+  direction: Direction
+  concealed: readonly string[]
+}>()
 
 const emit = defineEmits<{ rate: [rating: Rating] }>()
 
@@ -98,7 +102,7 @@ onMounted(focusMainAction)
               <VocabForms :vocab="vocab" />
             </template>
           </div>
-          <VocabExample :vocab="vocab" />
+          <VocabExample :vocab="vocab" :concealed="concealed" />
         </template>
       </div>
       <FlagLink v-if="step !== 'question' && vocab.status !== 'own'" :href="flagVocabUrl(vocab)" />

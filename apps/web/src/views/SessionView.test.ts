@@ -1,5 +1,6 @@
 import type { Content } from '@plapperspatz/content'
 import type { VueWrapper } from '@vue/test-utils'
+import { plainText } from '@plapperspatz/content'
 import { flushPromises, mount } from '@vue/test-utils'
 import { IDBFactory } from 'fake-indexeddb'
 import content from 'virtual:content'
@@ -15,14 +16,28 @@ vi.mock('virtual:content', () => {
         id: 'seit-gestern',
         german: 'seit gestern',
         english: 'since yesterday',
-        example: { german: 'Es regnet seit gestern.', english: 'It has been raining since yesterday.' },
+        example: {
+          german: [
+            'Es regnet seit gestern, ',
+            { text: 'bis bald', vocab: 'bis-bald' },
+            '!',
+          ],
+          english: 'It has been raining since yesterday.',
+        },
       },
       {
         ...shared,
         id: 'bis-bald',
         german: 'bis bald',
         english: 'see you soon',
-        example: { german: 'Tschüss, bis bald!', english: 'Bye, see you soon!' },
+        example: {
+          german: [
+            'Tschüss, bis bald! Es regnet ',
+            { text: 'seit gestern', vocab: 'seit-gestern' },
+            '.',
+          ],
+          english: 'Bye, see you soon!',
+        },
       },
     ],
     lessons: [
@@ -33,7 +48,11 @@ vi.mock('virtual:content', () => {
         title: { german: 'Bis bald', english: 'See you soon' },
         situation: 'You leave a party and say goodbye.',
         dialogue: [
-          { speaker: 'Du', german: 'Bis bald!', english: 'See you soon!' },
+          {
+            speaker: 'Du',
+            german: ['Bis bald!'],
+            english: 'See you soon!',
+          },
         ],
         vocab: ['bis-bald'],
         grammar: { explanation: 'Bald means soon.', reference: 'none' },
@@ -107,8 +126,25 @@ describe('a session', () => {
 
     await press(' ')
     expect(app.text()).toContain(first!.english)
-    expect(app.text()).toContain(first!.example.german)
+    expect(app.text()).toContain(plainText(first!.example.german))
     expect(await storedReviews()).toEqual([])
+  })
+
+  it('only previews vocab in an example once its card is done', async () => {
+    const marks = () => app.findAll('.answer [role=button]').map(mark => mark.text())
+
+    await openApp('/session')
+    await waitForText(first!.german)
+    await press(' ')
+    expect(app.get('.answer').text()).toContain('bis bald')
+    expect(marks()).toEqual([])
+
+    await press('4')
+    await waitForText(second!.german)
+    expect(marks()).toEqual([])
+    await vi.waitFor(() => expect(app.get('.answer').text()).toBe(''))
+    await press(' ')
+    expect(marks()).toEqual(['seit gestern'])
   })
 
   it('stores one review per answer and picks up where it was left', async () => {

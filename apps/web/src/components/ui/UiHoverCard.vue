@@ -2,6 +2,8 @@
 import { PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger } from 'reka-ui'
 import { onBeforeUnmount, ref, useTemplateRef } from 'vue'
 
+const { inline = false } = defineProps<{ inline?: boolean }>()
+
 const HOVER_DELAY = 300
 
 const open = ref(false)
@@ -62,6 +64,14 @@ function onTriggerClick(event: MouseEvent): void {
   card.value?.focus()
 }
 
+function onTriggerKeydown(event: KeyboardEvent): void {
+  if (!inline || !['Enter', ' '].includes(event.key))
+    return
+  event.preventDefault()
+  if (!event.repeat && event.currentTarget instanceof HTMLElement)
+    event.currentTarget.click()
+}
+
 function onOpenAutoFocus(event: Event): void {
   event.preventDefault()
   if (openedBy.value === 'press')
@@ -78,17 +88,21 @@ onBeforeUnmount(cancelTimer)
 
 <template>
   <PopoverRoot :open="open" @update:open="setOpen">
-    <PopoverTrigger as-child>
-      <button
+    <PopoverTrigger as-child :as="inline ? 'span' : 'button'">
+      <component
+        :is="inline ? 'span' : 'button'"
         class="trigger"
-        type="button"
+        :class="{ inline }"
+        :role="inline ? 'button' : undefined"
+        :tabindex="inline ? 0 : undefined"
+        @keydown="onTriggerKeydown"
         @click.capture="onTriggerClick"
         @pointerenter="onPointerEnter"
         @pointermove="onPointerMove"
         @pointerleave="onPointerLeave"
       >
         <slot name="trigger" />
-      </button>
+      </component>
     </PopoverTrigger>
     <PopoverPortal>
       <PopoverContent
@@ -122,6 +136,11 @@ onBeforeUnmount(cancelTimer)
   text-align: start;
   text-decoration: underline dotted;
   text-underline-offset: 0.25em;
+}
+
+.trigger.inline {
+  display: inline;
+  cursor: pointer;
 }
 
 .trigger:hover,

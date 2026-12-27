@@ -13,6 +13,7 @@ import PageStack from '@/components/PageStack.vue'
 import SpokenGerman from '@/components/SpokenGerman.vue'
 import UiButton from '@/components/ui/UiButton.vue'
 import UiIcon from '@/components/ui/UiIcon.vue'
+import VocabExample from '@/components/VocabExample.vue'
 import VocabForms from '@/components/VocabForms.vue'
 import VocabTerm from '@/components/VocabTerm.vue'
 import { flagLessonUrl, flagVocabUrl } from '@/flag/flagUrl.ts'
@@ -67,14 +68,7 @@ watch(() => step, () => heading.value?.focus({ preventScroll: true }), { flush: 
           </SpokenGerman>
           <VocabForms :vocab="entry" />
           <p>{{ entry.english }}</p>
-          <SpokenGerman class="example" :german="entry.example.german">
-            <p lang="de">
-              {{ entry.example.german }}
-            </p>
-          </SpokenGerman>
-          <p class="muted">
-            {{ entry.example.english }}
-          </p>
+          <VocabExample class="example" :vocab="entry" />
           <FlagLink :href="flagVocabUrl(entry)" />
         </EntryCard>
       </template>

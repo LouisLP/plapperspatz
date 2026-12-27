@@ -7,13 +7,13 @@ title:
 situation: Your heating has stopped working and you call the property management to get it fixed.
 dialogue:
   - speaker: Hausverwaltung
-    german: Hausverwaltung Krause, guten Tag. Was kann ich für Sie tun?
+    german: '[Hausverwaltung](hausverwaltung) Krause, guten Tag. Was kann ich für Sie tun?'
     english: Krause property management, hello. What can I do for you?
   - speaker: Du
-    german: Guten Tag. Meine Heizung wird seit gestern nicht mehr warm.
+    german: Guten Tag. Meine [Heizung](heizung) wird [seit gestern](seit-gestern) nicht mehr warm.
     english: Hello. My heating hasn't been getting warm since yesterday.
   - speaker: Hausverwaltung
-    german: Das tut mir leid. Ich kümmere mich darum.
+    german: Das tut mir leid. Ich [kümmere mich darum](sich-kuemmern-um).
     english: I'm sorry to hear that. I'll take care of it.
   - speaker: Du
     german: Danke. Könnten Sie heute noch jemanden vorbeischicken?

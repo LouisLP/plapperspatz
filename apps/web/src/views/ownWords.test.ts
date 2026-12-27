@@ -15,7 +15,10 @@ vi.mock('virtual:content', () => {
         status: 'draft',
         german: 'bis bald',
         english: 'see you soon',
-        example: { german: 'Tschüss, bis bald!', english: 'Bye, see you soon!' },
+        example: {
+          german: ['Tschüss, bis bald!'],
+          english: 'Bye, see you soon!',
+        },
       },
     ],
     lessons: [],

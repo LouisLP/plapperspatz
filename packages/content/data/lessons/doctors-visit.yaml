@@ -10,22 +10,22 @@ dialogue:
     german: Guten Tag. Was fehlt Ihnen denn?
     english: Hello. What seems to be the matter?
   - speaker: Du
-    german: Mir geht's nicht gut. Ich habe Halsschmerzen und Husten.
+    german: "[Mir geht's nicht gut](mir-gehts-nicht-gut). [Ich habe Halsschmerzen](ich-habe-halsschmerzen) und [Husten](husten)."
     english: I'm not feeling well. I have a sore throat and a cough.
   - speaker: Ärztin
     german: Seit wann haben Sie das?
     english: How long have you had that?
   - speaker: Du
-    german: Seit drei Tagen. Mir tut auch der Kopf weh, und manchmal ist mir schwindelig.
+    german: Seit drei Tagen. Mir [tut](wehtun) auch der Kopf [weh](wehtun), und manchmal [ist mir schwindelig](mir-ist-schwindelig).
     english: For three days. My head hurts too, and sometimes I feel dizzy.
   - speaker: Ärztin
-    german: Haben Sie auch Fieber?
+    german: Haben Sie auch [Fieber](fieber)?
     english: Do you have a temperature as well?
   - speaker: Du
-    german: Gestern Abend hatte ich 38,5. Können Sie mich krankschreiben?
+    german: Gestern Abend hatte ich 38,5. Können Sie mich [krankschreiben](krankschreiben)?
     english: Last night it was 38.5. Can you sign me off sick?
   - speaker: Ärztin
-    german: Ja, bis Freitag. Ruhen Sie sich aus und trinken Sie viel. Gute Besserung!
+    german: Ja, bis Freitag. [Ruhen](sich-ausruhen) Sie [sich aus](sich-ausruhen) und trinken Sie viel. [Gute Besserung](gute-besserung)!
     english: Yes, until Friday. Rest and drink plenty. Get well soon!
   - speaker: Du
     german: Vielen Dank. Auf Wiedersehen!

@@ -13,9 +13,11 @@ const { vocab } = defineProps<{ vocab: AnyVocab }>()
 </script>
 
 <template>
-  <UiHoverCard>
+  <UiHoverCard :inline="Boolean($slots.default)">
     <template #trigger>
-      <VocabTerm :vocab="vocab" />
+      <slot>
+        <VocabTerm :vocab="vocab" />
+      </slot>
     </template>
     <div class="labels">
       <WordType :kind="vocab.kind" />

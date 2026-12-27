@@ -12,7 +12,10 @@ const milk = {
   gender: 'die',
   plural: null,
   english: 'milk',
-  example: { german: 'Die Milch ist leer.', english: 'We are out of milk.' },
+  example: {
+    german: ['Die Milch ist leer.'],
+    english: 'We are out of milk.',
+  },
 } as const satisfies Vocab
 
 describe('vocabForms', () => {
