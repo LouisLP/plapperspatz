@@ -25,11 +25,11 @@ dialogue:
     german: Sehr gut. Dann [unterschreiben](unterschreiben) Sie bitte hier unten.
     english: Very good. Then please sign down here.
   - speaker: Du
-    german: Gern. Brauchen Sie sonst noch etwas?
-    english: Sure. Do you need anything else?
+    german: Okay. Brauchen Sie sonst noch etwas?
+    english: Okay. Do you need anything else?
   - speaker: Mitarbeiterin
     german: Nein, [das war's schon](das-wars-schon). Schönen Tag noch!
-    english: No, that's it already. Have a nice day!
+    english: No, that's it. Have a nice day!
 vocab:
   - buergeramt
   - anmeldung

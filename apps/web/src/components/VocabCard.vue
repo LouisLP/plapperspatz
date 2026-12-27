@@ -15,7 +15,9 @@ const { vocab } = defineProps<{ vocab: AnyVocab }>()
       </VocabMeaning>
       <VocabExample v-if="vocab.example" class="example" :vocab="vocab" />
     </div>
-    <VocabFooter :vocab="vocab" />
+    <VocabFooter :vocab="vocab">
+      <slot name="note" />
+    </VocabFooter>
   </article>
 </template>
 

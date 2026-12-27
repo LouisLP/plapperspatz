@@ -41,7 +41,8 @@ The CEFR band (A1 to C1) a piece of content is usually associated with. It descr
 _Avoid_: Learner level, rank
 
 **Draft**:
-Content that is usable but has not been checked by a person.
+Content an AI has checked, but no person has. This is the normal state of content.
+_Avoid_: Unchecked, unfinished
 
 **Reviewed**:
 Content a person has checked and accepted. Only a person can mark content as reviewed.

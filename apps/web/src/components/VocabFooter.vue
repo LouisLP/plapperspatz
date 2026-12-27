@@ -11,7 +11,9 @@ const { vocab } = defineProps<{ vocab: AnyVocab }>()
 <template>
   <div class="footer">
     <WordType :kind="vocab.kind" />
-    <EntryTags :entry="vocab" />
+    <EntryTags :entry="vocab">
+      <slot />
+    </EntryTags>
     <FlagLink v-if="vocab.status !== 'own'" class="flag" compact :href="flagVocabUrl(vocab)" />
   </div>
 </template>

@@ -18,7 +18,7 @@ const groups = LEVELS
   <PageStack title="Lessons">
     <section v-for="{ level, lessons } in groups" :key="level" class="group">
       <LevelHeading :level="level" />
-      <EntryCard v-for="lesson in lessons" :key="lesson.id" :entry="lesson" hide-level>
+      <EntryCard v-for="lesson in lessons" :key="lesson.id">
         <h3 lang="de">
           <RouterLink class="link" :to="{ name: 'lesson', params: { id: lesson.id } }">
             {{ lesson.title.german }}

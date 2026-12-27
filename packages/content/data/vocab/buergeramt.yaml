@@ -155,7 +155,7 @@
   level: B1
   status: draft
   german: Das war's schon.
-  english: That's it already, that's all.
+  english: That's it, that's all.
   example:
     german: Noch eine Unterschrift, und [das war's schon](das-wars-schon).
     english: One more signature and that's it.

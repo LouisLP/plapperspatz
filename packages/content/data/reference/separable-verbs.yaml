@@ -81,4 +81,4 @@ sections:
                 english: I'm signing this today.
       - kind: callout
         tone: tip
-        text: Verbs that start with *be*, *ent*, *er*, *ge*, *ver* or *zer* never split.
+        text: Verbs with the prefix *be*, *ent*, *er*, *ge*, *ver* or *zer* never split.

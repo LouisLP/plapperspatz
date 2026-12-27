@@ -190,10 +190,9 @@ describe('a vocab entry', () => {
     expect(main()).toContain('The perfect uses sein')
   })
 
-  it('warns about a draft and offers to flag it', async () => {
+  it('says that a draft was checked by AI and offers to flag it', async () => {
     const { app } = await open('/vocab/tuer')
-    const callout = app.get('[role=note]')
-    expect(callout.text()).toContain('may contain mistakes')
+    expect(app.find('[aria-label^="Checked by AI"]').exists()).toBe(true)
     expect(app.get('main article a[target=_blank]').attributes('href')).toContain('flagged-id=tuer')
   })
 
