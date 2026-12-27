@@ -1,0 +1,126 @@
+@import '../../../apps/web/src/styles/index.css';
+
+body {
+  accent-color: var(--color-accent);
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 26rem);
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  height: 100dvh;
+  padding: var(--inset-page);
+}
+
+canvas {
+  width: min(100%, 85dvh);
+  aspect-ratio: 1;
+  cursor: grab;
+  touch-action: none;
+}
+
+canvas:active {
+  cursor: grabbing;
+}
+
+.hint {
+  color: var(--color-text-muted);
+}
+
+form {
+  display: grid;
+  align-content: start;
+  gap: var(--gap-stack);
+  min-height: 100dvh;
+  padding: var(--inset-page);
+  background: var(--color-surface);
+}
+
+#groups {
+  display: grid;
+  gap: var(--gap-stack);
+}
+
+fieldset {
+  display: grid;
+  gap: var(--gap-text);
+  min-width: 0;
+  border: 0;
+}
+
+legend {
+  font-family: var(--font-heading);
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr) 3rem;
+  gap: var(--gap-inline);
+  align-items: center;
+}
+
+.field select,
+.field input[type='text'] {
+  grid-column: 2 / -1;
+  min-height: var(--control-height);
+  padding: var(--inset-control);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+}
+
+.field input[type='checkbox'] {
+  justify-self: start;
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+output {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+pre {
+  overflow-x: auto;
+  padding: var(--inset-card);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-muted);
+  font-size: var(--text-small);
+}
+
+.actions {
+  display: flex;
+  gap: var(--gap-inline);
+  align-items: center;
+}
+
+#copy {
+  min-height: var(--control-height);
+  padding: var(--inset-control);
+  border-radius: var(--radius-control);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+@media (max-width: 50rem) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stage {
+    z-index: 1;
+    height: auto;
+    background: var(--color-page);
+  }
+
+  canvas {
+    width: min(100%, 40dvh);
+  }
+}

@@ -35,13 +35,18 @@ function render(wanted) {
   const job = {
     size: 1024,
     passes: 160,
-    sparrow: source('sparrow.glsl'),
-    trace: source('trace.glsl'),
-    develop: source('develop.glsl'),
+    shaders: {
+      sparrow: source('sparrow.glsl'),
+      trace: source('trace.glsl'),
+      develop: source('develop.glsl'),
+    },
     poses: wanted,
   }
+  const imports = {
+    './tracer.js': `data:text/javascript,${encodeURIComponent(source('tracer.js'))}`,
+  }
   const page = join(folder, 'page.html')
-  writeFileSync(page, `<body><script>globalThis.job = ${JSON.stringify(job)}</script><script type="module">${source('page.js')}</script>`)
+  writeFileSync(page, `<body><script type="importmap">${JSON.stringify({ imports })}</script><script>globalThis.job = ${JSON.stringify(job)}</script><script type="module">${source('page.js')}</script>`)
   const html = execFileSync(chrome, [
     '--headless=new',
     `--user-data-dir=${join(folder, 'profile')}`,
