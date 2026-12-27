@@ -51,6 +51,16 @@ vi.mock('virtual:content', () => {
         perfect: 'ist gegangen',
         english: 'to go',
       },
+      {
+        ...shared,
+        id: 'aerger',
+        kind: 'noun',
+        level: 'A1',
+        german: 'Ärger',
+        gender: 'der',
+        plural: null,
+        english: 'trouble',
+      },
     ],
     lessons: [
       {
@@ -116,7 +126,12 @@ describe('finding vocab', () => {
 
   it('keeps the search in the URL', async () => {
     const { app, terms } = await open('/vocab')
-    expect(terms()).toEqual(['die Tür', 'gehen', 'das Obst'])
+    expect(terms()).toEqual([
+      'der Ärger',
+      'die Tür',
+      'gehen',
+      'das Obst',
+    ])
     await app.get('input').setValue('tuer')
     await flushPromises()
     expect(terms()).toEqual(['die Tür'])
@@ -128,14 +143,19 @@ describe('finding vocab', () => {
     expect(app.findAll('main h2').map(heading => heading.text())).toEqual(['A1', 'A2'])
   })
 
+  it('sorts a level by type, then alphabetically', async () => {
+    const { terms } = await open('/vocab?level=A1')
+    expect(terms()).toEqual(['der Ärger', 'die Tür', 'gehen'])
+  })
+
   it('combines levels and types', async () => {
     const { press, terms } = await open('/vocab')
     await press('A1')
-    expect(terms()).toEqual(['die Tür', 'gehen'])
+    expect(terms()).toEqual(['der Ärger', 'die Tür', 'gehen'])
     await press('Noun')
-    expect(terms()).toEqual(['die Tür'])
+    expect(terms()).toEqual(['der Ärger', 'die Tür'])
     await press('A2')
-    expect(terms()).toEqual(['die Tür', 'das Obst'])
+    expect(terms()).toEqual(['der Ärger', 'die Tür', 'das Obst'])
     expect(router.currentRoute.value.fullPath).toBe('/vocab?level=A1&level=A2&type=noun')
   })
 
@@ -148,7 +168,7 @@ describe('finding vocab', () => {
     const { main, press, terms } = await open('/vocab?search=door&type=verb')
     expect(main()).toContain('No vocab matches')
     await press('Clear search and filters')
-    expect(terms()).toHaveLength(3)
+    expect(terms()).toHaveLength(4)
     expect(router.currentRoute.value.fullPath).toBe('/vocab')
   })
 })

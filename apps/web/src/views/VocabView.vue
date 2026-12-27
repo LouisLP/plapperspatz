@@ -34,7 +34,8 @@ const vocabs = computed(() => [
 const results = computed(() => vocabs.value.filter(vocab =>
   (levels.value.length === 0 || (vocab.status !== 'own' && levels.value.includes(vocab.level)))
   && (kinds.value.length === 0 || kinds.value.includes(vocab.kind))
-  && matchesSearch(vocab, search.value)))
+  && matchesSearch(vocab, search.value))
+  .sort((a, b) => KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind) || a.german.localeCompare(b.german, 'de')))
 
 const groups = computed(() => [
   {

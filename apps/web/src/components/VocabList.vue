@@ -35,6 +35,7 @@ const { vocab } = defineProps<{ vocab: readonly AnyVocab[] }>()
   align-content: center;
   gap: var(--gap-text);
   padding: var(--inset-row);
+  padding-inline-start: calc(var(--icon-size-backdrop) * 0.65 + var(--gap-inline));
   overflow: clip;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -76,7 +77,7 @@ const { vocab } = defineProps<{ vocab: readonly AnyVocab[] }>()
 
   position: absolute;
   inset-block: 0;
-  inset-inline-end: calc(var(--icon-size) / -2);
+  inset-inline-start: calc(var(--icon-size) * -0.35);
   opacity: 0.25;
 }
 </style>
