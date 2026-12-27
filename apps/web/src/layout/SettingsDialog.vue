@@ -2,9 +2,12 @@
 import UiButton from '@/components/ui/UiButton.vue'
 import UiDialog from '@/components/ui/UiDialog.vue'
 import UiSegmented from '@/components/ui/UiSegmented.vue'
+import UiSlider from '@/components/ui/UiSlider.vue'
+import { LIMIT_RANGES, useLimits } from '@/composables/useLimits.ts'
 import { useTheme } from '@/composables/useTheme.ts'
 
 const { theme } = useTheme()
+const { limits } = useLimits()
 
 const themes = [
   { value: 'system', label: 'System' },
@@ -21,5 +24,17 @@ const themes = [
       </UiButton>
     </template>
     <UiSegmented v-model="theme" label="Theme" :options="themes" />
+    <UiSlider
+      :model-value="limits.reviews"
+      label="Reviews per session"
+      v-bind="LIMIT_RANGES.reviews"
+      @update:model-value="limits = { ...limits, reviews: $event }"
+    />
+    <UiSlider
+      :model-value="limits.newCards"
+      label="New cards per session"
+      v-bind="LIMIT_RANGES.newCards"
+      @update:model-value="limits = { ...limits, newCards: $event }"
+    />
   </UiDialog>
 </template>

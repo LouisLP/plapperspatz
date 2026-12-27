@@ -1,7 +1,12 @@
 import type { Card, Review } from './review.ts'
 import type { SessionLimits } from './session.ts'
 import { scheduleCards } from './schedule.ts'
-import { DEFAULT_LIMITS, planSession } from './session.ts'
+import { planSession } from './session.ts'
+
+export interface TodayPlan {
+  readonly cards: readonly Card[]
+  readonly postponed: number
+}
 
 function startOfDay(now: Date, daysLater = 0): number {
   return new Date(now.getFullYear(), now.getMonth(), now.getDate() + daysLater).getTime()
@@ -16,12 +21,12 @@ function onePerVocab<C extends Card>(cards: readonly C[]): readonly C[] {
   return cards.filter(({ vocabId, direction }) => direction === 'produce' || !produced.has(vocabId))
 }
 
-export function cardsForToday(
+export function planToday(
   log: readonly Review[],
   vocabIds: readonly string[],
   now: Date,
-  limits: SessionLimits = DEFAULT_LIMITS,
-): readonly Card[] {
+  limits: SessionLimits,
+): TodayPlan {
   const today = startOfDay(now)
   const tomorrow = startOfDay(now, 1)
   const known = new Set(vocabIds)
@@ -42,7 +47,7 @@ export function cardsForToday(
     ...onePerVocab(dueToday.filter(card => practised.includes(card))),
   ].sort((a, b) => Date.parse(a.dueAt) - Date.parse(b.dueAt))
 
-  const { reviews, newCards } = planSession(
+  const { reviews, newCards, postponed } = planSession(
     onePerVocab(dueToday.filter(({ vocabId }) => !practisedVocab.has(vocabId))),
     [
       ...recognised
@@ -58,10 +63,12 @@ export function cardsForToday(
     },
   )
 
-  return [
+  const cards = [
     ...reviews,
     ...repeats.filter(({ dueAt }) => Date.parse(dueAt) <= now.getTime()),
     ...newCards,
     ...repeats.filter(({ dueAt }) => Date.parse(dueAt) > now.getTime()),
   ].map(({ vocabId, direction }) => ({ vocabId, direction }))
+
+  return { cards, postponed }
 }

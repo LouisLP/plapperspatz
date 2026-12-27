@@ -30,7 +30,7 @@ watch(state, (current) => {
         </RouterLink>
       </div>
       <FlashCard
-        :key="state.log.length"
+        :key="`${state.log.length}:${state.queue[0].direction}:${state.queue[0].vocab.id}`"
         :vocab="state.queue[0].vocab"
         :direction="state.queue[0].direction"
         @rate="rate(state.queue[0], $event)"
