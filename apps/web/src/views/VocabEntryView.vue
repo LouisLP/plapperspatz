@@ -4,11 +4,13 @@ import { isOwnWordId } from '@plapperspatz/core'
 import content from 'virtual:content'
 import { computed, ref } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
+import BackLink from '@/components/BackLink.vue'
 import EntryCard from '@/components/EntryCard.vue'
 import SpokenGerman from '@/components/SpokenGerman.vue'
 import StorageProblem from '@/components/StorageProblem.vue'
 import UiButton from '@/components/ui/UiButton.vue'
 import UiConfirm from '@/components/ui/UiConfirm.vue'
+import UiIcon from '@/components/ui/UiIcon.vue'
 import VocabExample from '@/components/VocabExample.vue'
 import VocabTerm from '@/components/VocabTerm.vue'
 import { useOwnWords } from '@/composables/useOwnWords.ts'
@@ -38,9 +40,9 @@ async function remove(ownId: OwnWordId): Promise<void> {
 
 <template>
   <section class="page">
-    <RouterLink :to="{ name: 'vocab', query: $route.query }">
+    <BackLink :to="{ name: 'vocab', query: $route.query }">
       Back to vocab
-    </RouterLink>
+    </BackLink>
     <EntryCard v-if="vocab" :entry="vocab">
       <SpokenGerman :german="spokenVocab(vocab)">
         <h1><VocabTerm :vocab="vocab" /></h1>
@@ -92,6 +94,7 @@ async function remove(ownId: OwnWordId): Promise<void> {
     <div v-if="ownVocab" class="actions">
       <UiButton as-child>
         <RouterLink :to="{ name: 'edit-word', params: { id }, query: $route.query }">
+          <UiIcon name="pencil" />
           Edit
         </RouterLink>
       </UiButton>
@@ -102,6 +105,7 @@ async function remove(ownId: OwnWordId): Promise<void> {
         @confirm="remove(ownVocab.id)"
       >
         <UiButton variant="quiet">
+          <UiIcon name="trash" />
           Delete
         </UiButton>
       </UiConfirm>

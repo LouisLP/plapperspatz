@@ -7,6 +7,7 @@ import EntryCard from '@/components/EntryCard.vue'
 import PageStack from '@/components/PageStack.vue'
 import StorageProblem from '@/components/StorageProblem.vue'
 import UiButton from '@/components/ui/UiButton.vue'
+import UiIcon from '@/components/ui/UiIcon.vue'
 import UiSearchField from '@/components/ui/UiSearchField.vue'
 import UiToggleGroup from '@/components/ui/UiToggleGroup.vue'
 import VocabTerm from '@/components/VocabTerm.vue'
@@ -40,6 +41,7 @@ const results = computed(() => vocabs.value.filter(vocab =>
   <PageStack title="Vocab" intro="Words and phrases, including your own.">
     <UiButton as-child class="start">
       <RouterLink :to="{ name: 'add-word' }">
+        <UiIcon name="plus" />
         Add a word
       </RouterLink>
     </UiButton>

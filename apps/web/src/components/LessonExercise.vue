@@ -6,6 +6,7 @@ import { computed, shallowRef, useId, useTemplateRef, watch } from 'vue'
 import GermanField from './GermanField.vue'
 import SpokenGerman from './SpokenGerman.vue'
 import UiButton from './ui/UiButton.vue'
+import UiIcon from './ui/UiIcon.vue'
 
 const { exercise } = defineProps<{ exercise: Exercise }>()
 const emit = defineEmits<{ checked: [] }>()
@@ -55,7 +56,7 @@ function retry(): void {
     <div role="status">
       <template v-if="result?.correct">
         <SpokenGerman :german="solution">
-          <p><strong>Correct!</strong> <span lang="de">{{ expected }}</span></p>
+          <p><UiIcon name="check-circle" /> <strong>Correct!</strong> <span lang="de">{{ expected }}</span></p>
         </SpokenGerman>
         <p v-if="result.miscapitalised.length > 0">
           Watch the capitalisation: <span lang="de">{{ result.miscapitalised.join(', ') }}</span>
@@ -63,7 +64,7 @@ function retry(): void {
       </template>
       <template v-else-if="result">
         <SpokenGerman :german="solution">
-          <p><strong>Not quite.</strong> Expected: <span lang="de">{{ expected }}</span></p>
+          <p><UiIcon name="x-circle" /> <strong>Not quite.</strong> Expected: <span lang="de">{{ expected }}</span></p>
         </SpokenGerman>
         <p>
           Your answer, corrected:

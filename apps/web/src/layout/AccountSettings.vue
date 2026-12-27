@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import type { IconName } from '@/components/ui/icons.ts'
 import type { LogInResult, SyncProblem } from '@/sync/useSync.ts'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import UiButton from '@/components/ui/UiButton.vue'
+import UiIcon from '@/components/ui/UiIcon.vue'
 import UiTextField from '@/components/ui/UiTextField.vue'
 import { useSync } from '@/sync/useSync.ts'
 
@@ -19,6 +21,14 @@ const LOG_IN_PROBLEMS = {
 } as const satisfies Record<Exclude<LogInResult, 'logged-in'>, string>
 
 const { state, logIn, logOut } = useSync()
+
+const statusIcon = computed<IconName>(() => {
+  if (state.value.status === 'problem')
+    return 'cloud-warning'
+  return state.value.status === 'synced'
+    ? 'cloud-check'
+    : 'arrows-clockwise'
+})
 
 const email = ref('')
 const password = ref('')
@@ -63,17 +73,20 @@ async function submit(): Promise<void> {
       </UiButton>
     </form>
     <template v-else>
-      <p role="status">
-        <template v-if="state.status === 'problem'">
-          {{ PROBLEMS[state.problem] }} Your progress on this device is kept.
-        </template>
-        <template v-else-if="state.status === 'synced'">
-          Your progress is synced.
-        </template>
-        <template v-else>
-          Syncing…
-        </template>
-      </p>
+      <div class="status">
+        <UiIcon :name="statusIcon" />
+        <p role="status">
+          <template v-if="state.status === 'problem'">
+            {{ PROBLEMS[state.problem] }} Your progress on this device is kept.
+          </template>
+          <template v-else-if="state.status === 'synced'">
+            Your progress is synced.
+          </template>
+          <template v-else>
+            Syncing…
+          </template>
+        </p>
+      </div>
       <UiButton v-if="state.status !== 'checking'" variant="quiet" @click="logOut">
         Log out
       </UiButton>
@@ -85,5 +98,11 @@ async function submit(): Promise<void> {
 .account {
   display: grid;
   gap: var(--gap-stack);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-inline);
 }
 </style>

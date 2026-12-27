@@ -1,19 +1,21 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
+import UiIcon from '@/components/ui/UiIcon.vue'
 
 const links = [
-  { name: 'today', label: 'Today' },
-  { name: 'lessons', label: 'Lessons' },
-  { name: 'vocab', label: 'Vocab' },
-  { name: 'reference', label: 'Reference' },
+  { name: 'today', label: 'Today', icon: 'house' },
+  { name: 'lessons', label: 'Lessons', icon: 'graduation-cap' },
+  { name: 'vocab', label: 'Vocab', icon: 'cards' },
+  { name: 'reference', label: 'Reference', icon: 'book-open' },
 ] as const
 </script>
 
 <template>
   <nav class="nav" aria-label="Main">
     <ul class="list">
-      <li v-for="{ name, label } in links" :key="name">
+      <li v-for="{ name, label, icon } in links" :key="name">
         <RouterLink class="link" :to="{ name }">
+          <UiIcon :name="icon" />
           {{ label }}
         </RouterLink>
       </li>
@@ -43,6 +45,7 @@ const links = [
   display: grid;
   place-items: center;
   min-height: var(--control-height);
+  padding-block: var(--inset-group);
   border-radius: var(--radius-control);
   color: var(--color-text-muted);
   font-size: var(--text-small);

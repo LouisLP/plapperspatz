@@ -61,7 +61,7 @@ async function learnElevenVocabLongAgo(): Promise<void> {
 }
 
 async function openSettings(): Promise<void> {
-  await app.findAll('button').find(button => button.text() === 'Settings')!.trigger('click')
+  await app.get('button[aria-label="Settings"]').trigger('click')
   await flushPromises()
 }
 

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import UiButton from '@/components/ui/UiButton.vue'
 import UiDialog from '@/components/ui/UiDialog.vue'
+import UiIcon from '@/components/ui/UiIcon.vue'
 import UiSegmented from '@/components/ui/UiSegmented.vue'
 import UiSlider from '@/components/ui/UiSlider.vue'
 import { LIMIT_RANGES, useLimits } from '@/composables/useLimits.ts'
@@ -11,17 +12,17 @@ const { theme } = useTheme()
 const { limits } = useLimits()
 
 const themes = [
-  { value: 'system', label: 'System' },
-  { value: 'light', label: 'Light' },
-  { value: 'dark', label: 'Dark' },
+  { value: 'system', label: 'System', icon: 'desktop' },
+  { value: 'light', label: 'Light', icon: 'sun' },
+  { value: 'dark', label: 'Dark', icon: 'moon' },
 ] as const
 </script>
 
 <template>
   <UiDialog title="Settings">
     <template #trigger>
-      <UiButton variant="quiet">
-        Settings
+      <UiButton class="cog" variant="quiet" aria-label="Settings">
+        <UiIcon name="gear" />
       </UiButton>
     </template>
     <UiSegmented v-model="theme" label="Theme" :options="themes" />
@@ -40,3 +41,9 @@ const themes = [
     <AccountSettings />
   </UiDialog>
 </template>
+
+<style scoped>
+.cog {
+  width: var(--control-height);
+}
+</style>

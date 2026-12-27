@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@fontsource-variable/nunito": "catalog:",
+    "@phosphor-icons/core": "catalog:",
     "@plapperspatz/content": "workspace:*",
     "@plapperspatz/core": "workspace:*",
     "@supabase/supabase-js": "catalog:",
