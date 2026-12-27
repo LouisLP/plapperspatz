@@ -26,6 +26,7 @@
     "@types/node": "catalog:",
     "eslint": "catalog:",
     "eslint-plugin-format": "catalog:",
+    "supabase": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:",
     "vue-eslint-parser": "catalog:"
