@@ -49,4 +49,15 @@ describe('a produce card', () => {
     for (const german of answer)
       expect(card.get('.answer').text()).toContain(german)
   })
+
+  it('can be flagged in a new tab once flipped', async () => {
+    const card = mount(FlashCard, {
+      props: { vocab: appointment, direction: 'produce' },
+    })
+    expect(card.find('a').exists()).toBe(false)
+
+    await card.get('button').trigger('click')
+    expect(card.get('a').attributes('target')).toBe('_blank')
+    expect(card.get('a').attributes('href')).toContain('flagged-id=termin')
+  })
 })

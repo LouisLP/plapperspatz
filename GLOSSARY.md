@@ -39,6 +39,10 @@ Content that is usable but has not been checked by a person.
 Content a person has checked and accepted. Only a person can mark content as reviewed.
 _Avoid_: Approved, verified
 
+**Flag**:
+A learner's report of a mistake or odd German in a piece of content. It becomes a public issue, sent by the learner.
+_Avoid_: Complaint, ticket
+
 ## Practice
 
 **Card**:
