@@ -1,8 +1,12 @@
-import type { Direction, Rating, Review } from './review.ts'
+import type { Card, Direction, Rating, Review } from './review.ts'
 import { describe, expect, it } from 'vitest'
-import { cardsForToday } from './today.ts'
+import { planToday } from './today.ts'
 
 const limits = { reviews: 2, newCards: 2 }
+
+function cardsForToday(...plan: Parameters<typeof planToday>): readonly Card[] {
+  return planToday(...plan).cards
+}
 
 function at(day: number, hour: number, minute = 0): Date {
   return new Date(2026, 0, day, hour, minute)
@@ -29,7 +33,7 @@ function idsOn(moment: Date, log: readonly Review[], vocabIds: readonly string[]
   return cardsForToday(log, vocabIds, moment, limits).map(({ vocabId }) => vocabId)
 }
 
-describe('cardsForToday', () => {
+describe('planToday', () => {
   it('starts with new cards when nothing has been learned', () => {
     expect(cardsForToday([], ['a', 'b', 'c'], at(1, 8), limits)).toEqual([
       { vocabId: 'a', direction: 'recognise' },
@@ -92,6 +96,26 @@ describe('cardsForToday', () => {
       review('b', 'good', at(20, 12)),
     ]
     expect(idsOn(at(20, 13), finished, ['a', 'b', 'c'])).toEqual([])
+  })
+
+  it('counts the same postponed cards all day and holds back new ones', () => {
+    const backlog = ['a', 'b', 'c'].flatMap((id, index) => learned(id, index + 1))
+    const finished = [
+      ...backlog,
+      review('a', 'good', at(20, 8)),
+      review('b', 'good', at(20, 8)),
+    ]
+    const vocabIds = ['a', 'b', 'c', 'neu']
+    expect(planToday(backlog, vocabIds, at(20, 8), limits).postponed).toBe(1)
+    expect(planToday(finished, vocabIds, at(20, 9), limits)).toEqual({ cards: [], postponed: 1 })
+    expect(planToday(finished, vocabIds, at(21, 8), limits)).toEqual({
+      cards: [
+        { vocabId: 'c', direction: 'recognise' },
+        { vocabId: 'a', direction: 'produce' },
+        { vocabId: 'b', direction: 'produce' },
+      ],
+      postponed: 0,
+    })
   })
 
   it('still repeats a forgotten card when the limit is reached', () => {

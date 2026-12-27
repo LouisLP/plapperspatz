@@ -1,9 +1,10 @@
 import type { Vocab } from '@plapperspatz/content'
 import type { Direction, Rating, Review } from '@plapperspatz/core'
-import { cardsForToday } from '@plapperspatz/core'
+import { planToday } from '@plapperspatz/core'
 import content from 'virtual:content'
-import { readonly, shallowRef } from 'vue'
+import { readonly, shallowRef, watch } from 'vue'
 import { addReview, readReviews } from '@/storage.ts'
+import { useLimits } from './useLimits.ts'
 
 interface SessionCard {
   readonly vocab: Vocab
@@ -12,19 +13,29 @@ interface SessionCard {
 
 type SessionState
   = | { readonly status: 'loading' | 'failed' }
-    | { readonly status: 'ready', readonly log: readonly Review[], readonly queue: readonly SessionCard[] }
+    | {
+      readonly status: 'ready'
+      readonly log: readonly Review[]
+      readonly queue: readonly SessionCard[]
+      readonly postponed: number
+    }
 
 const vocabById = new Map(content.vocab.map(vocab => [vocab.id, vocab]))
+
+const { limits } = useLimits()
 
 const state = shallowRef<SessionState>({ status: 'loading' })
 
 function show(log: readonly Review[]): void {
+  const { cards, postponed } = planToday(log, [
+    ...vocabById.keys(),
+  ], new Date(), limits.value)
+
   state.value = {
     status: 'ready',
     log,
-    queue: cardsForToday(log, [
-      ...vocabById.keys(),
-    ], new Date())
+    postponed,
+    queue: cards
       .flatMap(({ vocabId, direction }) => {
         const vocab = vocabById.get(vocabId)
         return vocab
@@ -35,6 +46,11 @@ function show(log: readonly Review[]): void {
       }),
   }
 }
+
+watch(limits, () => {
+  if (state.value.status === 'ready')
+    show(state.value.log)
+})
 
 async function load(): Promise<void> {
   try {

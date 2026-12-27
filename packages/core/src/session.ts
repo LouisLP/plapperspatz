@@ -15,8 +15,6 @@ export interface SessionPlan<Due, Fresh> {
   readonly postponed: number
 }
 
-export const DEFAULT_LIMITS: SessionLimits = { reviews: 60, newCards: 10 }
-
 function produceFirst(a: DueCard, b: DueCard): number {
   return Number(b.direction === 'produce') - Number(a.direction === 'produce')
 }
@@ -28,7 +26,7 @@ function oldestFirst(a: DueCard, b: DueCard): number {
 export function planSession<Due extends DueCard, Fresh>(
   due: readonly Due[],
   fresh: readonly Fresh[],
-  limits: SessionLimits = DEFAULT_LIMITS,
+  limits: SessionLimits,
 ): SessionPlan<Due, Fresh> {
   const overLimit = due.length > limits.reviews
   const reviews = [...due]

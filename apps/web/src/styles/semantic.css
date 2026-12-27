@@ -32,6 +32,8 @@
   --inset-card: var(--space-4);
   --inset-page: var(--space-4);
   --control-height: 2.75rem;
+  --slider-track: 0.75rem;
+  --slider-thumb: 1.5rem;
 
   --radius-control: var(--radius-full);
   --radius-card: var(--radius-m);

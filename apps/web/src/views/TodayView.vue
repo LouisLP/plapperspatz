@@ -40,6 +40,10 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', loadWhenV
         <h2>That's it for today</h2>
         <p>Your cards will be back when it's time to see them again. Bis bald!</p>
       </template>
+      <p v-if="state.status === 'ready' && state.postponed > 0">
+        {{ state.postponed }} more {{ state.postponed === 1 ? 'card is' : 'cards are' }} postponed and spread over your
+        next sessions, so there's nothing to catch up on. New cards join in again after that.
+      </p>
     </div>
   </PageStack>
 </template>
