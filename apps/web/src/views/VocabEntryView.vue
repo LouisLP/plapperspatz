@@ -1,17 +1,39 @@
 <script setup lang="ts">
+import type { OwnWordId } from '@plapperspatz/core'
+import { isOwnWordId } from '@plapperspatz/core'
 import content from 'virtual:content'
-import { computed } from 'vue'
-import { RouterLink } from 'vue-router'
+import { computed, ref } from 'vue'
+import { RouterLink, useRouter } from 'vue-router'
 import EntryCard from '@/components/EntryCard.vue'
 import SpokenGerman from '@/components/SpokenGerman.vue'
+import StorageProblem from '@/components/StorageProblem.vue'
+import UiButton from '@/components/ui/UiButton.vue'
+import UiConfirm from '@/components/ui/UiConfirm.vue'
+import VocabExample from '@/components/VocabExample.vue'
 import VocabTerm from '@/components/VocabTerm.vue'
+import { useOwnWords } from '@/composables/useOwnWords.ts'
 import { KIND_LABELS } from '@/vocab/kinds.ts'
 import { spokenVocab } from '@/vocab/spokenVocab.ts'
 
 const { id } = defineProps<{ id: string }>()
 
-const vocab = computed(() => content.vocab.find(entry => entry.id === id))
+const router = useRouter()
+const { state: ownWords, load, change } = useOwnWords()
+
+void load()
+
+const ownVocab = computed(() => ownWords.value.status === 'ready'
+  ? ownWords.value.vocab.find(entry => entry.id === id)
+  : undefined)
+const vocab = computed(() => ownVocab.value ?? content.vocab.find(entry => entry.id === id))
 const lessons = computed(() => content.lessons.filter(lesson => lesson.vocab.includes(id)))
+const deleteFailed = ref(false)
+
+async function remove(ownId: OwnWordId): Promise<void> {
+  deleteFailed.value = await change(ownId, null) === 'failed'
+  if (!deleteFailed.value)
+    await router.replace({ name: 'vocab' })
+}
 </script>
 
 <template>
@@ -19,10 +41,7 @@ const lessons = computed(() => content.lessons.filter(lesson => lesson.vocab.inc
     <RouterLink :to="{ name: 'vocab', query: $route.query }">
       Back to vocab
     </RouterLink>
-    <h1 v-if="!vocab">
-      This vocab does not exist
-    </h1>
-    <EntryCard v-else :level="vocab.level" :status="vocab.status">
+    <EntryCard v-if="vocab" :entry="vocab">
       <SpokenGerman :german="spokenVocab(vocab)">
         <h1><VocabTerm :vocab="vocab" /></h1>
       </SpokenGerman>
@@ -47,20 +66,13 @@ const lessons = computed(() => content.lessons.filter(lesson => lesson.vocab.inc
             {{ vocab.perfect }}
           </dd>
         </div>
-        <div>
+        <div v-if="vocab.example">
           <dt>Example</dt>
           <dd>
-            <SpokenGerman :german="vocab.example.german">
-              <p lang="de">
-                {{ vocab.example.german }}
-              </p>
-            </SpokenGerman>
-          </dd>
-          <dd class="translation">
-            {{ vocab.example.english }}
+            <VocabExample :vocab="vocab" />
           </dd>
         </div>
-        <div>
+        <div v-if="vocab.status !== 'own'">
           <dt>Lessons</dt>
           <dd v-for="lesson in lessons" :key="lesson.id">
             <RouterLink :to="{ name: 'lesson', params: { id: lesson.id } }" lang="de">
@@ -73,6 +85,30 @@ const lessons = computed(() => content.lessons.filter(lesson => lesson.vocab.inc
         </div>
       </dl>
     </EntryCard>
+    <h1 v-else-if="!isOwnWordId(id) || ownWords.status === 'ready'">
+      This vocab does not exist
+    </h1>
+    <StorageProblem v-else-if="ownWords.status === 'failed'" />
+    <div v-if="ownVocab" class="actions">
+      <UiButton as-child>
+        <RouterLink :to="{ name: 'edit-word', params: { id }, query: $route.query }">
+          Edit
+        </RouterLink>
+      </UiButton>
+      <UiConfirm
+        title="Delete this word?"
+        description="It disappears from Vocab and your sessions on all your devices."
+        action="Delete word"
+        @confirm="remove(ownVocab.id)"
+      >
+        <UiButton variant="quiet">
+          Delete
+        </UiButton>
+      </UiConfirm>
+    </div>
+    <p v-if="deleteFailed" role="alert">
+      This couldn't be deleted on this device. Please try again.
+    </p>
   </section>
 </template>
 
@@ -88,13 +124,17 @@ const lessons = computed(() => content.lessons.filter(lesson => lesson.vocab.inc
   overflow-wrap: anywhere;
 }
 
-dt,
-.translation {
+dt {
   color: var(--color-text-muted);
 }
 
 dt {
   font-size: var(--text-small);
   font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  gap: var(--gap-inline);
 }
 </style>

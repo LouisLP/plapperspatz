@@ -45,7 +45,7 @@ watch(() => step, () => heading.value?.focus({ preventScroll: true }), { flush: 
         {{ lesson.title.english }}
       </p>
     </header>
-    <EntryTags :level="lesson.level" :status="lesson.status" />
+    <EntryTags :entry="lesson" />
     <label class="progress">
       Step {{ position + 1 }} of {{ LESSON_STEPS.length }}
       <progress class="bar" :value="position + 1" :max="LESSON_STEPS.length" />
@@ -59,7 +59,7 @@ watch(() => step, () => heading.value?.focus({ preventScroll: true }), { flush: 
       </p>
       <LessonDialogue v-else-if="step === 'dialogue'" :key="lesson.id" :lines="lesson.dialogue" />
       <template v-else-if="step === 'vocab'">
-        <EntryCard v-for="entry in vocab" :key="entry.id" :level="entry.level" :status="entry.status">
+        <EntryCard v-for="entry in vocab" :key="entry.id" :entry="entry">
           <SpokenGerman :german="spokenVocab(entry)">
             <h3><VocabTerm :vocab="entry" /></h3>
           </SpokenGerman>

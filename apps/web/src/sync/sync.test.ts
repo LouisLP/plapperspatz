@@ -1,7 +1,7 @@
 import type { Content } from '@plapperspatz/content'
-import type { Review } from '@plapperspatz/core'
+import type { OwnWordId, Review } from '@plapperspatz/core'
 import type { VueWrapper } from '@vue/test-utils'
-import { mergeReviews } from '@plapperspatz/core'
+import { currentOwnVocab, mergeReviews, ownWordId } from '@plapperspatz/core'
 import { DOMWrapper, flushPromises, mount } from '@vue/test-utils'
 import { IDBFactory } from 'fake-indexeddb'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -158,6 +158,26 @@ async function review(vocabId: string, reviewedAt: string): Promise<void> {
   })
 }
 
+async function changeWord(vocabId: OwnWordId, german: string | null): Promise<void> {
+  const { useOwnWords } = await import('@/composables/useOwnWords.ts')
+  const word = german === null
+    ? null
+    : {
+        kind: 'noun' as const,
+        german,
+        gender: 'der' as const,
+        plural: null,
+        english: 'nonsense',
+        example: null,
+      }
+  expect(await useOwnWords().change(vocabId, word)).toBe('saved')
+}
+
+async function ownGerman(): Promise<readonly string[]> {
+  const { readOwnWordChanges } = await import('@/storage.ts')
+  return currentOwnVocab(await readOwnWordChanges()).map(({ german }) => german)
+}
+
 async function storedReviews(): Promise<readonly Review[]> {
   const { readReviews } = await import('@/storage.ts')
   return readReviews()
@@ -247,6 +267,34 @@ describe('sync', () => {
     await vi.waitFor(async () => expect(await storedReviews()).toHaveLength(3), 5000)
     expect(onLaptop).toHaveLength(3)
     expect(mergeReviews(await storedReviews())).toEqual(mergeReviews(onLaptop))
+  })
+
+  it('brings own words added, edited and deleted offline to the other device', async () => {
+    const quatsch = ownWordId(crypto.randomUUID())
+    const unsinn = ownWordId(crypto.randomUUID())
+    const phone = newDevice()
+    const laptop = newDevice()
+    await pickUp(phone)
+    await logIn()
+    await waitForSettings('Your progress is synced.')
+    server.mode = 'offline'
+    await changeWord(quatsch, 'Qatsch')
+    await changeWord(unsinn, 'Unsinn')
+    expect(await ownGerman()).toEqual(['Unsinn', 'Qatsch'])
+    expect(rowsIn('own_words')).toBe(0)
+    comeOnline()
+    await vi.waitFor(() => expect(rowsIn('own_words')).toBe(2), 5000)
+
+    await pickUp(laptop)
+    await logIn()
+    await waitForSettings('Your progress is synced.')
+    expect(await ownGerman()).toEqual(['Unsinn', 'Qatsch'])
+    await changeWord(quatsch, 'Quatsch')
+    await changeWord(unsinn, null)
+    await vi.waitFor(() => expect(rowsIn('own_words')).toBe(4), 5000)
+
+    await pickUp(phone)
+    await vi.waitFor(async () => expect(await ownGerman()).toEqual(['Quatsch']), 5000)
   })
 
   it('tries again by itself after a problem', async () => {

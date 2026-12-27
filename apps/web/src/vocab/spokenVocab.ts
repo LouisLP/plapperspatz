@@ -1,6 +1,6 @@
-import type { Vocab } from '@plapperspatz/content'
+import type { AnyVocab } from './anyVocab.ts'
 
-export function spokenVocab(vocab: Vocab): string {
+export function spokenVocab(vocab: AnyVocab): string {
   switch (vocab.kind) {
     case 'noun': {
       const singular = `${vocab.gender} ${vocab.german}`

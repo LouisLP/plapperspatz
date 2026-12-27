@@ -2,7 +2,7 @@
 const { label, name, type, autocomplete } = defineProps<{
   label: string
   name: string
-  type: 'email' | 'password'
+  type: 'email' | 'password' | 'text'
   autocomplete: string
 }>()
 

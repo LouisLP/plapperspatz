@@ -7,7 +7,7 @@ import PageStack from '@/components/PageStack.vue'
 
 <template>
   <PageStack title="Lessons" intro="One everyday situation at a time.">
-    <EntryCard v-for="lesson in content.lessons" :key="lesson.id" :level="lesson.level" :status="lesson.status">
+    <EntryCard v-for="lesson in content.lessons" :key="lesson.id" :entry="lesson">
       <h2 lang="de">
         <RouterLink class="link" :to="{ name: 'lesson', params: { id: lesson.id } }">
           {{ lesson.title.german }}

@@ -1,17 +1,21 @@
 <script setup lang="ts">
-import type { Status } from '@plapperspatz/content'
-import type { Level } from '@plapperspatz/core'
+import type { TaggedEntry } from '@/vocab/anyVocab.ts'
 import UiTag from './ui/UiTag.vue'
 
-const { level, status } = defineProps<{ level: Level, status: Status }>()
+const { entry } = defineProps<{ entry: TaggedEntry }>()
 </script>
 
 <template>
   <div class="tags">
-    <UiTag v-if="status === 'draft'" title="Not reviewed yet, so it may contain mistakes">
-      Draft
+    <UiTag v-if="entry.status === 'own'" title="You added this, and only you can see it">
+      Yours
     </UiTag>
-    <UiTag>{{ level }}</UiTag>
+    <template v-else>
+      <UiTag v-if="entry.status === 'draft'" title="Not reviewed yet, so it may contain mistakes">
+        Draft
+      </UiTag>
+      <UiTag>{{ entry.level }}</UiTag>
+    </template>
   </div>
 </template>
 

@@ -1,4 +1,6 @@
 import type { Vocab } from '@plapperspatz/content'
+import type { OwnVocab } from '@plapperspatz/core'
+import { ownWordId } from '@plapperspatz/core'
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import FlashCard from './FlashCard.vue'
@@ -59,5 +61,24 @@ describe('a produce card', () => {
     await card.get('button').trigger('click')
     expect(card.get('a').attributes('target')).toBe('_blank')
     expect(card.get('a').attributes('href')).toContain('flagged-id=termin')
+  })
+
+  it('never offers to flag an own word in public', async () => {
+    const nonsense: OwnVocab = {
+      id: ownWordId('quatsch'),
+      status: 'own',
+      kind: 'noun',
+      german: 'Quatsch',
+      gender: 'der',
+      plural: null,
+      english: 'nonsense',
+      example: null,
+    }
+    const card = mount(FlashCard, {
+      props: { vocab: nonsense, direction: 'produce' },
+    })
+    await card.get('button').trigger('click')
+    expect(card.get('.answer').text()).toContain('der\u00A0Quatsch')
+    expect(card.find('a').exists()).toBe(false)
   })
 })

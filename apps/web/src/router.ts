@@ -43,6 +43,17 @@ export const router = createRouter({
       props: true,
     },
     {
+      path: '/vocab/:id/edit',
+      name: 'edit-word',
+      component: () => import('./views/EditWordView.vue'),
+      props: true,
+    },
+    {
+      path: '/add-word',
+      name: 'add-word',
+      component: () => import('./views/AddWordView.vue'),
+    },
+    {
       path: '/reference',
       name: 'reference',
       component: () => import('./views/ReferenceView.vue'),

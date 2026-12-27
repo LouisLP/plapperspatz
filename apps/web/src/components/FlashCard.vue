@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { Vocab } from '@plapperspatz/content'
 import type { Direction, Rating } from '@plapperspatz/core'
+import type { AnyVocab } from '@/vocab/anyVocab.ts'
 import { nextTick, onMounted, ref, useTemplateRef } from 'vue'
 import { flagVocabUrl } from '@/flag/flagUrl.ts'
 import { spokenVocab } from '@/vocab/spokenVocab.ts'
@@ -8,10 +8,11 @@ import EntryTags from './EntryTags.vue'
 import FlagLink from './FlagLink.vue'
 import SpokenGerman from './SpokenGerman.vue'
 import UiButton from './ui/UiButton.vue'
+import VocabExample from './VocabExample.vue'
 import VocabForms from './VocabForms.vue'
 import VocabTerm from './VocabTerm.vue'
 
-const { vocab, direction } = defineProps<{ vocab: Vocab, direction: Direction }>()
+const { vocab, direction } = defineProps<{ vocab: AnyVocab, direction: Direction }>()
 
 const emit = defineEmits<{ rate: [rating: Rating] }>()
 
@@ -68,7 +69,7 @@ onMounted(focusMainAction)
 <template>
   <div ref="root" class="flashcard" tabindex="-1" @keydown="onKeydown">
     <article class="card">
-      <EntryTags :level="vocab.level" :status="vocab.status" />
+      <EntryTags :entry="vocab" />
       <div class="question">
         <template v-if="direction === 'recognise'">
           <SpokenGerman :german="spokenVocab(vocab)">
@@ -97,17 +98,10 @@ onMounted(focusMainAction)
               <VocabForms :vocab="vocab" />
             </template>
           </div>
-          <SpokenGerman :german="vocab.example.german">
-            <p lang="de">
-              {{ vocab.example.german }}
-            </p>
-          </SpokenGerman>
-          <p class="translation">
-            {{ vocab.example.english }}
-          </p>
+          <VocabExample :vocab="vocab" />
         </template>
       </div>
-      <FlagLink v-if="step !== 'question'" :href="flagVocabUrl(vocab)" />
+      <FlagLink v-if="step !== 'question' && vocab.status !== 'own'" :href="flagVocabUrl(vocab)" />
     </article>
     <div class="actions">
       <UiButton v-if="step === 'question'" class="flip" data-main-action @click="flip">
@@ -168,10 +162,6 @@ onMounted(focusMainAction)
 .meaning {
   font-size: var(--text-heading);
   font-weight: 700;
-}
-
-.translation {
-  color: var(--color-text-muted);
 }
 
 .actions {

@@ -2,6 +2,7 @@ import type { Content } from './schema.ts'
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { ownWordId } from '@plapperspatz/core'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { findProblems } from './check.ts'
 import { loadContent } from './load.ts'
@@ -68,5 +69,20 @@ describe('invalid files', () => {
     expect(error).toMatch(/home\.yaml/)
     expect(error).toMatch(/gender/)
     expect(error).toMatch(/plural/)
+  })
+
+  it('rejects an id that could belong to an own word', async () => {
+    await writeFile(join(dataDir, 'vocab', 'home.yaml'), `
+- id: ${ownWordId('na-ja')}
+  kind: phrase
+  level: A2
+  status: draft
+  german: na ja
+  english: oh well
+  example:
+    german: Na ja, es geht so.
+    english: Oh well, it's all right.
+`)
+    await expect(loadContent(dataDir)).rejects.toThrow('id')
   })
 })

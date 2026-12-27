@@ -1,17 +1,20 @@
-import type { FinishedLesson, Review } from '@plapperspatz/core'
+import type { FinishedLesson, OwnWordChange, Review } from '@plapperspatz/core'
 import type { DBSchema, IDBPDatabase, StoreValue } from 'idb'
 import { openDB } from 'idb'
 
-export type Log = 'reviews' | 'finishedLessons'
+const LOGS = ['reviews', 'finishedLessons', 'ownWords'] as const
+
+export type Log = typeof LOGS[number]
 
 interface Account {
   readonly userId: string
-  readonly positions: Readonly<Record<Log, number>>
+  readonly positions: Readonly<Partial<Record<Log, number>>>
 }
 
 interface Schema extends DBSchema {
   reviews: { key: string, value: Review }
   finishedLessons: { key: string, value: FinishedLesson }
+  ownWords: { key: string, value: OwnWordChange }
   unsynced: { key: string, value: { readonly id: string, readonly log: Log } }
   account: { key: 'current', value: Account }
 }
@@ -21,7 +24,7 @@ export type Entry<L extends Log> = StoreValue<Schema, L>
 let connection: Promise<IDBPDatabase<Schema>> | undefined
 
 function database(): Promise<IDBPDatabase<Schema>> {
-  connection ??= openDB<Schema>('plapperspatz', 3, {
+  connection ??= openDB<Schema>('plapperspatz', 4, {
     upgrade: (db, oldVersion) => {
       if (oldVersion < 1)
         db.createObjectStore('reviews', { keyPath: 'id' })
@@ -31,6 +34,8 @@ function database(): Promise<IDBPDatabase<Schema>> {
         db.createObjectStore('unsynced', { keyPath: 'id' })
         db.createObjectStore('account')
       }
+      if (oldVersion < 4)
+        db.createObjectStore('ownWords', { keyPath: 'id' })
     },
   })
   return connection
@@ -61,24 +66,28 @@ export function addFinishedLesson(finished: FinishedLesson): Promise<void> {
   return add('finishedLessons', finished)
 }
 
+export async function readOwnWordChanges(): Promise<readonly OwnWordChange[]> {
+  return (await database()).getAll('ownWords')
+}
+
+export function addOwnWordChange(change: OwnWordChange): Promise<void> {
+  return add('ownWords', change)
+}
+
 export async function switchAccount(userId: string): Promise<void> {
   const tx = (await database()).transaction([
-    'reviews',
-    'finishedLessons',
+    ...LOGS,
     'unsynced',
     'account',
   ], 'readwrite')
   const current = await tx.objectStore('account').get('current')
   if (current?.userId !== userId) {
     const unsynced = tx.objectStore('unsynced')
-    for (const log of ['reviews', 'finishedLessons'] as const) {
+    for (const log of LOGS) {
       for (const id of await tx.objectStore(log).getAllKeys())
         await unsynced.put({ id, log })
     }
-    await tx.objectStore('account').put({
-      userId,
-      positions: { reviews: 0, finishedLessons: 0 },
-    }, 'current')
+    await tx.objectStore('account').put({ userId, positions: {} }, 'current')
   }
   await tx.done
 }

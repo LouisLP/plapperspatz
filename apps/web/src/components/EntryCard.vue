@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import type { Status } from '@plapperspatz/content'
-import type { Level } from '@plapperspatz/core'
+import type { TaggedEntry } from '@/vocab/anyVocab.ts'
 import EntryTags from './EntryTags.vue'
 
-const { level, status } = defineProps<{ level: Level, status: Status }>()
+const { entry } = defineProps<{ entry: TaggedEntry }>()
 </script>
 
 <template>
@@ -11,7 +10,7 @@ const { level, status } = defineProps<{ level: Level, status: Status }>()
     <div class="body">
       <slot />
     </div>
-    <EntryTags :level="level" :status="status" />
+    <EntryTags :entry="entry" />
   </article>
 </template>
 

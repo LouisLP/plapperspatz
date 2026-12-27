@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { Vocab } from '@plapperspatz/content'
+import type { AnyVocab } from '@/vocab/anyVocab.ts'
 
-const { vocab } = defineProps<{ vocab: Vocab }>()
+const { vocab } = defineProps<{ vocab: AnyVocab }>()
 </script>
 
 <template>

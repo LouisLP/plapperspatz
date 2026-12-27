@@ -20,7 +20,7 @@ const SUPABASE = `
   insert into auth.users values ('${LOUD}'), ('${QUIET}');
 `
 
-const TABLES = ['reviews', 'finished_lessons'] as const
+const TABLES = ['reviews', 'finished_lessons', 'own_words'] as const
 
 const INSERTS = {
   reviews: `insert into reviews (id, vocab_id, direction, rating, reviewed_at)
@@ -28,6 +28,9 @@ const INSERTS = {
     on conflict (user_id, id) do nothing`,
   finished_lessons: `insert into finished_lessons (id, lesson_id, finished_at)
     values ('${REVIEW}', 'heating', '2026-01-01T08:00:00Z')
+    on conflict (user_id, id) do nothing`,
+  own_words: `insert into own_words (id, vocab_id, word, changed_at)
+    values ('${REVIEW}', 'own:${REVIEW}', '{"kind": "other"}', '2026-01-01T08:00:00Z')
     on conflict (user_id, id) do nothing`,
 } as const satisfies Record<typeof TABLES[number], string>
 
@@ -64,6 +67,11 @@ describe('progress tables', () => {
   it('refuses a review in somebody else\'s name', async () => {
     await expect(run('authenticated', QUIET, `insert into reviews (user_id, id, vocab_id, direction, rating, reviewed_at)
       values ('${LOUD}', gen_random_uuid(), 'heizung', 'recognise', 'good', now())`)).rejects.toThrow('row-level security')
+  })
+
+  it('refuses an own word that could clash with published vocab', async () => {
+    await expect(run('authenticated', LOUD, `insert into own_words (id, vocab_id, word, changed_at)
+      values (gen_random_uuid(), 'heizung', null, now())`)).rejects.toThrow('check constraint')
   })
 
   it.each(TABLES)('never changes or removes %s', async (table) => {
