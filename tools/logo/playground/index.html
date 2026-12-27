@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sparrow playground</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./playground.css">
+    <script type="module" src="./playground.js"></script>
+  </head>
+  <body>
+    <main>
+      <section class="stage" aria-label="Preview">
+        <canvas id="sparrow" role="img" aria-label="The sparrow in the current pose"></canvas>
+        <p class="hint">Drag the sparrow to look around it.</p>
+      </section>
+
+      <form id="controls">
+        <h1>Sparrow playground</h1>
+        <label class="field">
+          Start from
+          <select id="preset"></select>
+        </label>
+        <div id="groups"></div>
+        <label class="field">
+          Name
+          <input id="name" type="text" pattern="[a-z][a-zA-Z0-9]*" spellcheck="false" autocomplete="off">
+        </label>
+        <pre><code id="code"></code></pre>
+        <div class="actions">
+          <button id="copy" type="button">Copy pose</button>
+          <span id="copied" role="status"></span>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>

@@ -20,7 +20,7 @@ Lessons, vocab and reference pages are YAML files in [`packages/content/data`](p
 
 Login and sync are optional and stay hidden until a Supabase project is configured, see [`docs/supabase.md`](docs/supabase.md).
 
-The sparrow is a 3D model in [`tools/logo`](tools/logo). `pnpm sparrow` renders the logo, the icons and the poses the app uses again, and `pnpm sparrow hello lost` renders the named poses from `poses.js` into `tools/logo/out`. Both need Chrome.
+The sparrow is a 3D model in [`tools/logo`](tools/logo). `pnpm sparrow` renders the logo, the icons and the poses the app uses again, and `pnpm sparrow hello lost` renders the named poses from `poses.js` into `tools/logo/out`. Both need Chrome. `pnpm sparrow:play` opens a page to pose the sparrow with sliders and copy the result into `poses.js`.
 
 ## Roadmap
 

@@ -1,4 +1,4 @@
-const resting = {
+export const resting = {
   uCamera: [1.3, 0.1],
   uFrame: [-0.05, 0.25, 1.75],
   uHead: [0, 0, 0.26],

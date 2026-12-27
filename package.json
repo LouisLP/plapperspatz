@@ -18,6 +18,7 @@
     "typecheck": "pnpm -r --parallel typecheck",
     "check": "pnpm run \"/^(lint|test|typecheck|build)$/\"",
     "sparrow": "node tools/logo/render.js",
+    "sparrow:play": "pnpm --filter @plapperspatz/web exec vite ../../tools/logo/playground --open",
     "changeset": "changeset",
     "version": "changeset version"
   },
