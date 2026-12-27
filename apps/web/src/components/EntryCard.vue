@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Status } from '@plapperspatz/content'
 import type { Level } from '@plapperspatz/core'
-import UiTag from './ui/UiTag.vue'
+import EntryTags from './EntryTags.vue'
 
 const { level, status } = defineProps<{ level: Level, status: Status }>()
 </script>
@@ -11,17 +11,13 @@ const { level, status } = defineProps<{ level: Level, status: Status }>()
     <div class="body">
       <slot />
     </div>
-    <div class="tags">
-      <UiTag v-if="status === 'draft'" title="Not reviewed yet, so it may contain mistakes">
-        Draft
-      </UiTag>
-      <UiTag>{{ level }}</UiTag>
-    </div>
+    <EntryTags :level="level" :status="status" />
   </article>
 </template>
 
 <style scoped>
 .card {
+  position: relative;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -34,10 +30,5 @@ const { level, status } = defineProps<{ level: Level, status: Status }>()
 
 .body {
   min-width: 0;
-}
-
-.tags {
-  display: flex;
-  gap: var(--gap-inline);
 }
 </style>
