@@ -133,6 +133,14 @@ describe('a vocab entry', () => {
     const { main } = await open('/vocab/gehen')
     expect(main()).toContain('ist gegangen')
     expect(main()).toContain('Not used in a lesson yet')
+    expect(main()).toContain('The perfect uses sein')
+  })
+
+  it('warns about a draft and offers to flag it', async () => {
+    const { app } = await open('/vocab/tuer')
+    const callout = app.get('[role=note]')
+    expect(callout.text()).toContain('may contain mistakes')
+    expect(callout.get('a').attributes('href')).toContain('flagged-id=tuer')
   })
 
   it('says when a noun has no plural', async () => {

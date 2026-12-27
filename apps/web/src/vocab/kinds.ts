@@ -1,4 +1,5 @@
 import type { AnyVocab } from './anyVocab.ts'
+import type { IconName } from '@/components/ui/icons.ts'
 
 export const KINDS = [
   'noun',
@@ -18,4 +19,14 @@ export const KIND_LABELS: Readonly<Record<typeof KINDS[number], string>> = {
   connector: 'Connector',
   phrase: 'Phrase',
   other: 'Other',
+}
+
+export const KIND_ICONS: Readonly<Record<typeof KINDS[number], IconName>> = {
+  noun: 'cube',
+  verb: 'running',
+  adjective: 'palette',
+  adverb: 'gauge',
+  connector: 'link',
+  phrase: 'chat',
+  other: 'dots-three-circle',
 }
