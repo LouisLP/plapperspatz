@@ -3,8 +3,10 @@ import content from 'virtual:content'
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import EntryCard from '@/components/EntryCard.vue'
+import SpokenGerman from '@/components/SpokenGerman.vue'
 import VocabTerm from '@/components/VocabTerm.vue'
 import { KIND_LABELS } from '@/vocab/kinds.ts'
+import { spokenVocab } from '@/vocab/spokenVocab.ts'
 
 const { id } = defineProps<{ id: string }>()
 
@@ -21,7 +23,9 @@ const lessons = computed(() => content.lessons.filter(lesson => lesson.vocab.inc
       This vocab does not exist
     </h1>
     <EntryCard v-else :level="vocab.level" :status="vocab.status">
-      <h1><VocabTerm :vocab="vocab" /></h1>
+      <SpokenGerman :german="spokenVocab(vocab)">
+        <h1><VocabTerm :vocab="vocab" /></h1>
+      </SpokenGerman>
       <p>{{ vocab.english }}</p>
       <dl class="details">
         <div>
@@ -45,8 +49,12 @@ const lessons = computed(() => content.lessons.filter(lesson => lesson.vocab.inc
         </div>
         <div>
           <dt>Example</dt>
-          <dd lang="de">
-            {{ vocab.example.german }}
+          <dd>
+            <SpokenGerman :german="vocab.example.german">
+              <p lang="de">
+                {{ vocab.example.german }}
+              </p>
+            </SpokenGerman>
           </dd>
           <dd class="translation">
             {{ vocab.example.english }}

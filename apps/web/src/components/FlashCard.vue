@@ -2,7 +2,9 @@
 import type { Vocab } from '@plapperspatz/content'
 import type { Direction, Rating } from '@plapperspatz/core'
 import { nextTick, onMounted, ref, useTemplateRef } from 'vue'
+import { spokenVocab } from '@/vocab/spokenVocab.ts'
 import EntryTags from './EntryTags.vue'
+import SpokenGerman from './SpokenGerman.vue'
 import UiButton from './ui/UiButton.vue'
 import VocabForms from './VocabForms.vue'
 import VocabTerm from './VocabTerm.vue'
@@ -66,13 +68,17 @@ onMounted(focusMainAction)
     <article class="card">
       <EntryTags :level="vocab.level" :status="vocab.status" />
       <div class="question">
-        <p class="prompt">
-          <VocabTerm v-if="direction === 'recognise'" :vocab="vocab" />
-          <template v-else>
-            {{ vocab.english }}
-          </template>
+        <template v-if="direction === 'recognise'">
+          <SpokenGerman :german="spokenVocab(vocab)">
+            <p class="prompt">
+              <VocabTerm :vocab="vocab" />
+            </p>
+          </SpokenGerman>
+          <VocabForms :vocab="vocab" />
+        </template>
+        <p v-else class="prompt">
+          {{ vocab.english }}
         </p>
-        <VocabForms v-if="direction === 'recognise'" :vocab="vocab" />
       </div>
       <div class="answer" aria-live="polite">
         <template v-if="step !== 'question'">
@@ -81,15 +87,19 @@ onMounted(focusMainAction)
               {{ vocab.english }}
             </p>
             <template v-else>
-              <p class="meaning">
-                <VocabTerm :vocab="vocab" />
-              </p>
+              <SpokenGerman :german="spokenVocab(vocab)">
+                <p class="meaning">
+                  <VocabTerm :vocab="vocab" />
+                </p>
+              </SpokenGerman>
               <VocabForms :vocab="vocab" />
             </template>
           </div>
-          <p lang="de">
-            {{ vocab.example.german }}
-          </p>
+          <SpokenGerman :german="vocab.example.german">
+            <p lang="de">
+              {{ vocab.example.german }}
+            </p>
+          </SpokenGerman>
           <p class="translation">
             {{ vocab.example.english }}
           </p>

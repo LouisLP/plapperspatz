@@ -4,6 +4,7 @@ import type { AnswerCheck } from '@plapperspatz/core'
 import { checkAnswer } from '@plapperspatz/core'
 import { computed, shallowRef, useId, useTemplateRef, watch } from 'vue'
 import GermanField from './GermanField.vue'
+import SpokenGerman from './SpokenGerman.vue'
 import UiButton from './ui/UiButton.vue'
 
 const { exercise } = defineProps<{ exercise: Exercise }>()
@@ -17,6 +18,10 @@ const field = useTemplateRef('field')
 const expected = computed(() => exercise.kind === 'build'
   ? exercise.german
   : exercise.answer)
+
+const solution = computed(() => exercise.kind === 'build'
+  ? exercise.german
+  : exercise.sentence.replace('___', () => exercise.answer))
 
 watch(typed, () => result.value = undefined, { flush: 'sync' })
 
@@ -49,13 +54,17 @@ function retry(): void {
     <GermanField :id="id" ref="field" v-model="typed" :sentence="exercise.kind === 'build'" />
     <div role="status">
       <template v-if="result?.correct">
-        <p><strong>Correct!</strong> <span lang="de">{{ expected }}</span></p>
+        <SpokenGerman :german="solution">
+          <p><strong>Correct!</strong> <span lang="de">{{ expected }}</span></p>
+        </SpokenGerman>
         <p v-if="result.miscapitalised.length > 0">
           Watch the capitalisation: <span lang="de">{{ result.miscapitalised.join(', ') }}</span>
         </p>
       </template>
       <template v-else-if="result">
-        <p><strong>Not quite.</strong> Expected: <span lang="de">{{ expected }}</span></p>
+        <SpokenGerman :german="solution">
+          <p><strong>Not quite.</strong> Expected: <span lang="de">{{ expected }}</span></p>
+        </SpokenGerman>
         <p>
           Your answer, corrected:
           <span lang="de">
