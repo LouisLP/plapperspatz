@@ -17,6 +17,17 @@
   --color-die: light-dark(var(--red-700), var(--red-300));
   --color-das: light-dark(var(--green-700), var(--green-300));
 
+  --color-noun: var(--color-text);
+  --color-verb: light-dark(var(--violet-700), var(--violet-300));
+  --color-adjective: light-dark(var(--pink-700), var(--pink-300));
+  --color-adverb: light-dark(var(--teal-700), var(--teal-300));
+  --color-connector: light-dark(var(--amber-700), var(--amber-300));
+  --color-phrase: light-dark(var(--olive-700), var(--olive-300));
+  --color-other: var(--color-text-muted);
+
+  --color-tip: light-dark(var(--teal-700), var(--teal-300));
+  --color-warning: light-dark(var(--amber-700), var(--amber-300));
+
   --font-heading: 'DynaPuff Variable', ui-rounded, system-ui, sans-serif;
   --font-body: 'Fredoka Variable', ui-rounded, system-ui, sans-serif;
   --text-small: var(--size-sm);
@@ -41,7 +52,10 @@
   --radius-card: var(--radius-m);
   --radius-dialog: var(--radius-l);
 
+  --shadow-floating: 0 0.5rem 1.5rem rgb(31 24 19 / 20%);
+
   --width-content: 44rem;
+  --width-hover-card: 20rem;
 }
 
 :root[data-theme='light'] {
