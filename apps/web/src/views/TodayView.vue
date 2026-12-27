@@ -6,7 +6,7 @@ import StorageProblem from '@/components/StorageProblem.vue'
 import UiButton from '@/components/ui/UiButton.vue'
 import { useSession } from '@/composables/useSession.ts'
 
-const sparrow = `${import.meta.env.BASE_URL}sparrow.svg`
+const sparrow = `${import.meta.env.BASE_URL}sparrow.webp`
 
 const { state, load } = useSession()
 
@@ -26,7 +26,7 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', loadWhenV
 <template>
   <PageStack title="Hallo!" intro="A few cards a day keep your German chattering.">
     <div class="hero">
-      <img :src="sparrow" alt="A small brown sparrow, chattering" width="176" height="176">
+      <img :src="sparrow" alt="A round little brown sparrow" width="176" height="176">
       <StorageProblem v-if="state.status === 'failed'" />
       <template v-else-if="state.status === 'ready' && state.queue.length > 0">
         <h2>{{ state.queue.length }} {{ state.queue.length === 1 ? 'card is' : 'cards are' }} waiting</h2>

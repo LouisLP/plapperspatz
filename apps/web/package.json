@@ -11,7 +11,8 @@
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
-    "@fontsource-variable/nunito": "catalog:",
+    "@fontsource-variable/dynapuff": "catalog:",
+    "@fontsource-variable/fredoka": "catalog:",
     "@phosphor-icons/core": "catalog:",
     "@plapperspatz/content": "workspace:*",
     "@plapperspatz/core": "workspace:*",
@@ -24,7 +25,6 @@
   },
   "devDependencies": {
     "@electric-sql/pglite": "catalog:",
-    "@vite-pwa/assets-generator": "catalog:",
     "@vitejs/plugin-vue": "catalog:",
     "@vue/test-utils": "catalog:",
     "@vue/tsconfig": "catalog:",
