@@ -2,6 +2,8 @@ import arrowLeft from '@phosphor-icons/core/bold/arrow-left-bold.svg?raw'
 import arrowRight from '@phosphor-icons/core/bold/arrow-right-bold.svg?raw'
 import arrowsClockwise from '@phosphor-icons/core/bold/arrows-clockwise-bold.svg?raw'
 import bookOpen from '@phosphor-icons/core/bold/book-open-bold.svg?raw'
+import bread from '@phosphor-icons/core/bold/bread-bold.svg?raw'
+import calendar from '@phosphor-icons/core/bold/calendar-dots-bold.svg?raw'
 import cards from '@phosphor-icons/core/bold/cards-bold.svg?raw'
 import chat from '@phosphor-icons/core/bold/chat-circle-text-bold.svg?raw'
 import checkCircle from '@phosphor-icons/core/bold/check-circle-bold.svg?raw'
@@ -38,6 +40,7 @@ import speaker from '@phosphor-icons/core/bold/speaker-high-bold.svg?raw'
 import stethoscope from '@phosphor-icons/core/bold/stethoscope-bold.svg?raw'
 import sun from '@phosphor-icons/core/bold/sun-bold.svg?raw'
 import thermometer from '@phosphor-icons/core/bold/thermometer-bold.svg?raw'
+import train from '@phosphor-icons/core/bold/train-bold.svg?raw'
 import trash from '@phosphor-icons/core/bold/trash-bold.svg?raw'
 import warning from '@phosphor-icons/core/bold/warning-bold.svg?raw'
 import xCircle from '@phosphor-icons/core/bold/x-circle-bold.svg?raw'
@@ -47,6 +50,8 @@ export const ICONS = {
   'arrow-right': arrowRight,
   'arrows-clockwise': arrowsClockwise,
   'book-open': bookOpen,
+  bread,
+  calendar,
   cards,
   chat,
   'check-circle': checkCircle,
@@ -83,6 +88,7 @@ export const ICONS = {
   sun,
   tap,
   thermometer,
+  train,
   trash,
   warning,
   'x-circle': xCircle,

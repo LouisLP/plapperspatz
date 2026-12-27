@@ -1,0 +1,143 @@
+- id: wochenende
+  kind: noun
+  level: A1
+  status: draft
+  german: Wochenende
+  gender: das
+  plural: Wochenenden
+  english: weekend
+  example:
+    german: Was machst du am [Wochenende](wochenende)?
+    english: What are you doing at the weekend?
+
+- id: sich-verabreden
+  kind: verb
+  level: B1
+  status: draft
+  german: sich verabreden
+  present:
+    ich: verabrede mich
+    du: verabredest dich
+    er: verabredet sich
+    wir: verabreden uns
+    ihr: verabredet euch
+    sie: verabreden sich
+  perfect: hat sich verabredet
+  english: to arrange to meet
+  example:
+    german: Ich habe [mich](sich-verabreden) für heute Abend mit Lena [verabredet](sich-verabreden).
+    english: I've arranged to meet Lena this evening.
+
+- id: absagen
+  kind: verb
+  level: B1
+  status: draft
+  german: absagen
+  present:
+    ich: sage ab
+    du: sagst ab
+    er: sagt ab
+    wir: sagen ab
+    ihr: sagt ab
+    sie: sagen ab
+  perfect: hat abgesagt
+  english: to cancel, to call off
+  example:
+    german: Ich muss für heute Abend leider [absagen](absagen).
+    english: I'm afraid I have to cancel for this evening.
+
+- id: bescheid-sagen
+  kind: verb
+  level: B1
+  status: draft
+  german: Bescheid sagen
+  present:
+    ich: sage Bescheid
+    du: sagst Bescheid
+    er: sagt Bescheid
+    wir: sagen Bescheid
+    ihr: sagt Bescheid
+    sie: sagen Bescheid
+  perfect: hat Bescheid gesagt
+  english: to let someone know (+ dative)
+  example:
+    german: '[Sag](bescheid-sagen) mir bitte [Bescheid](bescheid-sagen), wenn du da bist.'
+    english: Please let me know when you're here.
+
+- id: dazwischenkommen
+  kind: verb
+  level: B1
+  status: draft
+  german: dazwischenkommen
+  present:
+    ich: komme dazwischen
+    du: kommst dazwischen
+    er: kommt dazwischen
+    wir: kommen dazwischen
+    ihr: kommt dazwischen
+    sie: kommen dazwischen
+  perfect: ist dazwischengekommen
+  english: to come up unexpectedly (+ dative)
+  example:
+    german: Tut mir leid, mir ist was [dazwischengekommen](dazwischenkommen).
+    english: I'm sorry, something has come up.
+
+- id: hast-du-am-samstag-schon-was-vor
+  kind: phrase
+  level: A2
+  status: draft
+  german: Hast du am Samstag schon was vor?
+  english: Do you have any plans on Saturday?
+  example:
+    german: '[Hast du am Samstag schon was vor](hast-du-am-samstag-schon-was-vor)? Wir grillen im Park.'
+    english: Do you have any plans on Saturday? We're having a barbecue in the park.
+
+- id: ich-hab-noch-nichts-vor
+  kind: phrase
+  level: A2
+  status: draft
+  german: Ich hab noch nichts vor.
+  english: I don't have any plans yet. (casual)
+  example:
+    german: Morgen Abend? [Ich hab noch nichts vor](ich-hab-noch-nichts-vor).
+    english: Tomorrow evening? I don't have any plans yet.
+
+- id: wollen-wir-zusammen-fruehstuecken
+  kind: phrase
+  level: A2
+  status: draft
+  german: Wollen wir zusammen frühstücken?
+  english: Shall we have breakfast together?
+  example:
+    german: Ich hab [Brötchen](broetchen) geholt. [Wollen wir zusammen frühstücken](wollen-wir-zusammen-fruehstuecken)?
+    english: I've got some bread rolls. Shall we have breakfast together?
+
+- id: wie-waers-um-zehn
+  kind: phrase
+  level: A2
+  status: draft
+  german: Wie wär's um zehn?
+  english: How about ten o'clock?
+  example:
+    german: Acht ist mir zu früh. [Wie wär's um zehn](wie-waers-um-zehn)?
+    english: Eight is too early for me. How about ten o'clock?
+
+- id: da-kann-ich-leider-nicht
+  kind: phrase
+  level: A2
+  status: draft
+  german: Da kann ich leider nicht.
+  english: I can't make it then, unfortunately.
+  example:
+    german: Am Freitag? [Da kann ich leider nicht](da-kann-ich-leider-nicht).
+    english: On Friday? I can't make it then, unfortunately.
+
+- id: ich-freu-mich
+  kind: phrase
+  level: A2
+  status: draft
+  german: Ich freu mich!
+  english: I'm looking forward to it! (casual)
+  example:
+    german: Dann bis morgen, [ich freu mich](ich-freu-mich)!
+    english: See you tomorrow then, I'm looking forward to it!

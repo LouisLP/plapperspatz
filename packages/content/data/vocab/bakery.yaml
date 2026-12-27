@@ -1,0 +1,115 @@
+- id: broetchen
+  kind: noun
+  level: A1
+  status: draft
+  german: Brötchen
+  gender: das
+  plural: Brötchen
+  english: bread roll
+  example:
+    german: Ich hole uns schnell ein paar [Brötchen](broetchen).
+    english: I'll quickly get us a few bread rolls.
+
+- id: vollkornbrot
+  kind: noun
+  level: A2
+  status: draft
+  german: Vollkornbrot
+  gender: das
+  plural: Vollkornbrote
+  english: wholemeal bread
+  example:
+    german: Haben Sie noch [Vollkornbrot](vollkornbrot)?
+    english: Do you have any wholemeal bread left?
+
+- id: tuete
+  kind: noun
+  level: A2
+  status: draft
+  german: Tüte
+  gender: die
+  plural: Tüten
+  english: bag (paper or plastic)
+  example:
+    german: Ich brauche keine [Tüte](tuete), danke.
+    english: I don't need a bag, thanks.
+
+- id: geschnitten
+  kind: adjective
+  level: A2
+  status: draft
+  german: geschnitten
+  english: sliced, cut
+  example:
+    german: Möchten Sie das Brot [geschnitten](geschnitten)?
+    english: Would you like the bread sliced?
+
+- id: am-stueck
+  kind: phrase
+  level: B1
+  status: draft
+  german: am Stück
+  english: unsliced, in one piece
+  example:
+    german: Den Käse bitte [am Stück](am-stueck).
+    english: The cheese in one piece, please.
+
+- id: zum-mitnehmen
+  kind: phrase
+  level: A2
+  status: draft
+  german: zum Mitnehmen
+  english: to take away
+  example:
+    german: Zwei Kaffee [zum Mitnehmen](zum-mitnehmen), bitte.
+    english: Two coffees to take away, please.
+
+- id: was-darfs-sein
+  kind: phrase
+  level: A2
+  status: draft
+  german: Was darf's sein?
+  english: What can I get you?
+  example:
+    german: Hallo, [was darf's sein](was-darfs-sein)?
+    english: Hello, what can I get you?
+
+- id: ich-haette-gern-drei-broetchen
+  kind: phrase
+  level: A1
+  status: draft
+  german: Ich hätte gern drei Brötchen.
+  english: I'd like three bread rolls.
+  example:
+    german: Guten Morgen, [ich hätte gern drei Brötchen](ich-haette-gern-drei-broetchen).
+    english: Good morning, I'd like three bread rolls.
+
+- id: das-ist-alles
+  kind: phrase
+  level: A1
+  status: draft
+  german: Das ist alles.
+  english: That's all.
+  example:
+    german: Danke, [das ist alles](das-ist-alles) für heute.
+    english: Thanks, that's all for today.
+
+- id: kann-ich-mit-karte-zahlen
+  kind: phrase
+  level: A1
+  status: draft
+  german: Kann ich mit Karte zahlen?
+  english: Can I pay by card?
+  example:
+    german: Ich habe kein Bargeld dabei. [Kann ich mit Karte zahlen](kann-ich-mit-karte-zahlen)?
+    english: I don't have any cash on me. Can I pay by card?
+
+- id: danke-gleichfalls
+  kind: phrase
+  level: A2
+  status: draft
+  german: Danke, gleichfalls!
+  english: Thanks, you too!
+  example:
+    german: Schönes [Wochenende](wochenende)! – [Danke, gleichfalls](danke-gleichfalls)!
+    english: Have a nice weekend! – Thanks, you too!

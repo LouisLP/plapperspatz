@@ -1,0 +1,151 @@
+- id: gleis
+  kind: noun
+  level: A2
+  status: draft
+  german: Gleis
+  gender: das
+  plural: Gleise
+  english: platform, track
+  example:
+    german: Der Zug fährt heute von [Gleis](gleis) drei.
+    english: The train is leaving from platform three today.
+
+- id: verspaetung
+  kind: noun
+  level: A2
+  status: draft
+  german: Verspätung
+  gender: die
+  plural: Verspätungen
+  english: delay
+  example:
+    german: Mein Zug hat zwanzig Minuten [Verspätung](verspaetung).
+    english: My train is twenty minutes late.
+
+- id: anschluss
+  kind: noun
+  level: B1
+  status: draft
+  german: Anschluss
+  gender: der
+  plural: Anschlüsse
+  english: connection, connecting train
+  example:
+    german: Ich habe in Hannover meinen [Anschluss](anschluss) [verpasst](verpassen).
+    english: I missed my connection in Hanover.
+
+- id: zugbindung
+  kind: noun
+  level: B2
+  status: draft
+  german: Zugbindung
+  gender: die
+  plural: Zugbindungen
+  english: restriction of a ticket to one specific train
+  example:
+    german: Ist die [Zugbindung](zugbindung) jetzt aufgehoben?
+    english: Has the restriction to one train been lifted now?
+
+- id: ausfallen
+  kind: verb
+  level: B1
+  status: draft
+  german: ausfallen
+  present:
+    ich: falle aus
+    du: fällst aus
+    er: fällt aus
+    wir: fallen aus
+    ihr: fallt aus
+    sie: fallen aus
+  perfect: ist ausgefallen
+  english: to be cancelled
+  example:
+    german: Der Deutschkurs [fällt](ausfallen) heute [aus](ausfallen).
+    english: The German class is cancelled today.
+
+- id: umsteigen
+  kind: verb
+  level: A2
+  status: draft
+  german: umsteigen
+  present:
+    ich: steige um
+    du: steigst um
+    er: steigt um
+    wir: steigen um
+    ihr: steigt um
+    sie: steigen um
+  perfect: ist umgestiegen
+  english: to change (trains, buses)
+  example:
+    german: Muss ich [umsteigen](umsteigen), oder fährt der Bus durch?
+    english: Do I have to change, or does the bus go all the way?
+
+- id: verpassen
+  kind: verb
+  level: A2
+  status: draft
+  german: verpassen
+  present:
+    ich: verpasse
+    du: verpasst
+    er: verpasst
+    wir: verpassen
+    ihr: verpasst
+    sie: verpassen
+  perfect: hat verpasst
+  english: to miss (a train, a chance)
+  example:
+    german: Beeil dich, sonst [verpassen](verpassen) wir den Bus!
+    english: Hurry up, or we'll miss the bus!
+
+- id: erst
+  kind: adverb
+  level: A2
+  status: draft
+  german: erst
+  english: not until, only
+  example:
+    german: Ich komme heute [erst](erst) um acht nach Hause.
+    english: I won't get home until eight today.
+
+- id: koennen-sie-mir-sagen-wann-der-naechste-faehrt
+  kind: phrase
+  level: B1
+  status: draft
+  german: Können Sie mir sagen, wann der nächste fährt?
+  english: Can you tell me when the next one leaves? (train or bus)
+  example:
+    german: Ich habe den Bus [verpasst](verpassen). [Können Sie mir sagen, wann der nächste fährt](koennen-sie-mir-sagen-wann-der-naechste-faehrt)?
+    english: I missed the bus. Can you tell me when the next one leaves?
+
+- id: von-welchem-gleis-faehrt-der-zug
+  kind: phrase
+  level: A2
+  status: draft
+  german: Von welchem Gleis fährt der Zug?
+  english: Which platform does the train leave from?
+  example:
+    german: Entschuldigung, [von welchem Gleis fährt der Zug](von-welchem-gleis-faehrt-der-zug) nach Köln?
+    english: Excuse me, which platform does the train to Cologne leave from?
+
+- id: das-ist-knapp
+  kind: phrase
+  level: B1
+  status: draft
+  german: Das ist knapp.
+  english: That's tight, that's cutting it close.
+  example:
+    german: Nur fünf Minuten zum [Umsteigen](umsteigen)? [Das ist knapp](das-ist-knapp).
+    english: Only five minutes to change trains? That's tight.
+
+- id: gute-reise
+  kind: phrase
+  level: A2
+  status: draft
+  german: Gute Reise!
+  english: Have a good trip!
+  example:
+    german: Tschüss, [gute Reise](gute-reise)! Schreib mir, wenn du da bist.
+    english: Bye, have a good trip! Text me when you're there.

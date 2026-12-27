@@ -1,0 +1,88 @@
+id: bakery
+level: A1
+status: draft
+title:
+  german: In der Bäckerei
+  english: At the bakery
+icon: bread
+situation: You buy bread rolls and a coffee at the bakery round the corner.
+dialogue:
+  - speaker: Verkäuferin
+    german: Guten Morgen! [Was darf's sein](was-darfs-sein)?
+    english: Good morning! What can I get you?
+  - speaker: Du
+    german: Guten Morgen. [Ich hätte gern drei Brötchen](ich-haette-gern-drei-broetchen) und ein [Vollkornbrot](vollkornbrot).
+    english: Good morning. I'd like three bread rolls and a wholemeal loaf.
+  - speaker: Verkäuferin
+    german: Das Brot [geschnitten](geschnitten) oder [am Stück](am-stueck)?
+    english: Would you like the bread sliced or unsliced?
+  - speaker: Du
+    german: '[Geschnitten](geschnitten), bitte. Und einen Kaffee [zum Mitnehmen](zum-mitnehmen).'
+    english: Sliced, please. And a coffee to take away.
+  - speaker: Verkäuferin
+    german: Gern. Sonst noch etwas?
+    english: Sure. Anything else?
+  - speaker: Du
+    german: Nein danke, [das ist alles](das-ist-alles).
+    english: No thanks, that's all.
+  - speaker: Verkäuferin
+    german: Das macht neun Euro vierzig. Brauchen Sie eine [Tüte](tuete)?
+    english: That's nine euros forty. Do you need a bag?
+  - speaker: Du
+    german: Ja, bitte. [Kann ich mit Karte zahlen](kann-ich-mit-karte-zahlen)?
+    english: Yes, please. Can I pay by card?
+  - speaker: Verkäuferin
+    german: Ja, klar. Schönen Tag noch!
+    english: Yes, of course. Have a nice day!
+  - speaker: Du
+    german: '[Danke, gleichfalls](danke-gleichfalls)!'
+    english: Thanks, you too!
+vocab:
+  - broetchen
+  - vollkornbrot
+  - tuete
+  - geschnitten
+  - am-stueck
+  - zum-mitnehmen
+  - was-darfs-sein
+  - ich-haette-gern-drei-broetchen
+  - das-ist-alles
+  - kann-ich-mit-karte-zahlen
+  - danke-gleichfalls
+grammar:
+  explanation: What you order, take or need is in the accusative. Only *der* words change, so *ein* becomes *einen*.
+  blocks:
+    - kind: comparison
+      sides:
+        - title: der Kaffee
+          examples:
+            - german: Ich nehme *einen* Kaffee.
+              english: I'll have a coffee.
+        - title: die Tüte
+          examples:
+            - german: Ich brauche *eine* [Tüte](tuete).
+              english: I need a bag.
+        - title: das Brötchen
+          examples:
+            - german: Ich hätte gern *ein* [Brötchen](broetchen).
+              english: I'd like a bread roll.
+  reference: accusative
+exercises:
+  - kind: gap
+    sentence: Ich nehme ___ Kaffee zum Mitnehmen.
+    answer: einen
+    hint: ein, matching der Kaffee
+  - kind: build
+    english: Can I pay by card?
+    german: Kann ich mit Karte zahlen?
+  - kind: gap
+    sentence: Ich brauche ___ Tüte.
+    answer: eine
+    hint: ein, matching die Tüte
+  - kind: build
+    english: I'd like three bread rolls.
+    german: Ich hätte gern drei Brötchen.
+  - kind: gap
+    sentence: Schönen Tag noch! – Danke, ___!
+    answer: gleichfalls
+    hint: you too
