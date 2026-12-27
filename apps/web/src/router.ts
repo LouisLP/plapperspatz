@@ -66,7 +66,8 @@ export const router = createRouter({
     },
     {
       path: '/:path(.*)*',
-      redirect: { name: 'today' },
+      name: 'not-found',
+      component: () => import('./views/NotFoundView.vue'),
     },
   ],
 })

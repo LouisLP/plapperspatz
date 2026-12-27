@@ -33,9 +33,10 @@ export const poses = {
   },
   wrong: {
     ...resting,
-    uHead: [0, -0.1, 0.32],
-    uWings: [0.25, 0.25],
-    uBrows: 0.4,
+    uHead: [0, 0, 0.32],
+    uWings: [0.6, 0.6],
+    uBeak: 0.45,
+    uBrows: 0.2,
   },
   lost: {
     ...resting,
