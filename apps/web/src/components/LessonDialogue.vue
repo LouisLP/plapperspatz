@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Lesson } from '@plapperspatz/content'
 import { ref } from 'vue'
+import SpokenGerman from './SpokenGerman.vue'
 import UiButton from './ui/UiButton.vue'
 
 const { lines } = defineProps<{ lines: Lesson['dialogue'] }>()
@@ -20,9 +21,11 @@ const translated = ref(false)
         <p class="speaker" lang="de">
           {{ speaker }}
         </p>
-        <p lang="de">
-          {{ german }}
-        </p>
+        <SpokenGerman :german="german">
+          <p lang="de">
+            {{ german }}
+          </p>
+        </SpokenGerman>
         <p v-if="translated" class="translation">
           {{ english }}
         </p>

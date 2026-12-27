@@ -8,10 +8,12 @@ import EntryTags from '@/components/EntryTags.vue'
 import LessonDialogue from '@/components/LessonDialogue.vue'
 import LessonExercises from '@/components/LessonExercises.vue'
 import PageStack from '@/components/PageStack.vue'
+import SpokenGerman from '@/components/SpokenGerman.vue'
 import UiButton from '@/components/ui/UiButton.vue'
 import VocabForms from '@/components/VocabForms.vue'
 import VocabTerm from '@/components/VocabTerm.vue'
 import { LESSON_STEPS, STEP_LABELS } from '@/lesson/steps.ts'
+import { spokenVocab } from '@/vocab/spokenVocab.ts'
 
 const { id, step } = defineProps<{ id: string, step: LessonStep }>()
 
@@ -56,12 +58,16 @@ watch(() => step, () => heading.value?.focus({ preventScroll: true }), { flush: 
       <LessonDialogue v-else-if="step === 'dialogue'" :key="lesson.id" :lines="lesson.dialogue" />
       <template v-else-if="step === 'vocab'">
         <EntryCard v-for="entry in vocab" :key="entry.id" :level="entry.level" :status="entry.status">
-          <h3><VocabTerm :vocab="entry" /></h3>
+          <SpokenGerman :german="spokenVocab(entry)">
+            <h3><VocabTerm :vocab="entry" /></h3>
+          </SpokenGerman>
           <VocabForms :vocab="entry" />
           <p>{{ entry.english }}</p>
-          <p class="example" lang="de">
-            {{ entry.example.german }}
-          </p>
+          <SpokenGerman class="example" :german="entry.example.german">
+            <p lang="de">
+              {{ entry.example.german }}
+            </p>
+          </SpokenGerman>
           <p class="muted">
             {{ entry.example.english }}
           </p>
