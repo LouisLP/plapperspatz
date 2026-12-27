@@ -1,0 +1,35 @@
+name: Odd German
+description: Flag a mistake or something nobody would say in a card or lesson
+title: 'Odd German: '
+labels: [content]
+body:
+  - type: markdown
+    attributes:
+      value: This issue will be public. The app fills in everything except what is wrong.
+  - type: input
+    id: flagged-content
+    attributes:
+      label: Content
+      placeholder: 'Vocab: der Termin, die Termine'
+    validations:
+      required: true
+  - type: input
+    id: flagged-id
+    attributes:
+      label: ID
+      placeholder: termin
+    validations:
+      required: true
+  - type: textarea
+    id: flagged-text
+    attributes:
+      label: Current text
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is odd about it?
+      description: If you know a better way to say it, add that too.
+    validations:
+      required: true

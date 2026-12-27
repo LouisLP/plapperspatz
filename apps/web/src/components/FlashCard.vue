@@ -2,8 +2,10 @@
 import type { Vocab } from '@plapperspatz/content'
 import type { Direction, Rating } from '@plapperspatz/core'
 import { nextTick, onMounted, ref, useTemplateRef } from 'vue'
+import { flagVocabUrl } from '@/flag/flagUrl.ts'
 import { spokenVocab } from '@/vocab/spokenVocab.ts'
 import EntryTags from './EntryTags.vue'
+import FlagLink from './FlagLink.vue'
 import SpokenGerman from './SpokenGerman.vue'
 import UiButton from './ui/UiButton.vue'
 import VocabForms from './VocabForms.vue'
@@ -105,6 +107,7 @@ onMounted(focusMainAction)
           </p>
         </template>
       </div>
+      <FlagLink v-if="step !== 'question'" :href="flagVocabUrl(vocab)" />
     </article>
     <div class="actions">
       <UiButton v-if="step === 'question'" class="flip" data-main-action @click="flip">

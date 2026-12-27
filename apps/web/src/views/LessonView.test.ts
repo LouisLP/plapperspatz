@@ -88,6 +88,17 @@ describe('lessons', () => {
     expect(wrapper.findAll('h3')).toHaveLength(lesson.vocab.length)
   })
 
+  it('flags the open step, or each vocab on its own', async () => {
+    const flaggedIds = () => wrapper.findAll('a[target="_blank"]')
+      .map(link => new URL(link.attributes('href')!).searchParams.get('flagged-id'))
+
+    await open(`/lessons/${lesson.id}/dialogue`)
+    expect(flaggedIds()).toEqual([lesson.id])
+
+    await follow('Next: Vocab')
+    expect(flaggedIds()).toEqual(lesson.vocab)
+  })
+
   it('returns to the grammar step from the Reference page', async () => {
     const reference = content.references.find(({ id }) => id === lesson.grammar.reference)!
     await open(`/lessons/${lesson.id}/grammar`)

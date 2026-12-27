@@ -5,6 +5,7 @@ import { computed, useTemplateRef, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import EntryCard from '@/components/EntryCard.vue'
 import EntryTags from '@/components/EntryTags.vue'
+import FlagLink from '@/components/FlagLink.vue'
 import LessonDialogue from '@/components/LessonDialogue.vue'
 import LessonExercises from '@/components/LessonExercises.vue'
 import PageStack from '@/components/PageStack.vue'
@@ -12,6 +13,7 @@ import SpokenGerman from '@/components/SpokenGerman.vue'
 import UiButton from '@/components/ui/UiButton.vue'
 import VocabForms from '@/components/VocabForms.vue'
 import VocabTerm from '@/components/VocabTerm.vue'
+import { flagLessonUrl, flagVocabUrl } from '@/flag/flagUrl.ts'
 import { LESSON_STEPS, STEP_LABELS } from '@/lesson/steps.ts'
 import { spokenVocab } from '@/vocab/spokenVocab.ts'
 
@@ -71,6 +73,7 @@ watch(() => step, () => heading.value?.focus({ preventScroll: true }), { flush: 
           <p class="muted">
             {{ entry.example.english }}
           </p>
+          <FlagLink :href="flagVocabUrl(entry)" />
         </EntryCard>
       </template>
       <template v-else-if="step === 'grammar'">
@@ -86,6 +89,7 @@ watch(() => step, () => heading.value?.focus({ preventScroll: true }), { flush: 
         <LessonExercises v-if="step === 'exercises'" :key="lesson.id" :lesson="lesson" />
       </KeepAlive>
     </section>
+    <FlagLink v-if="step !== 'vocab'" :href="flagLessonUrl(lesson, step)" />
     <nav class="actions" aria-label="Lesson steps">
       <UiButton v-if="previous" as-child variant="quiet">
         <RouterLink :to="{ name: 'lesson-step', params: { id, step: previous } }">
