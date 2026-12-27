@@ -16,7 +16,7 @@
     "lint:fix": "eslint . --cache --fix",
     "test": "vitest run",
     "typecheck": "pnpm -r --parallel typecheck",
-    "check": "pnpm run --parallel \"/^(lint|test|typecheck|build)$/\"",
+    "check": "pnpm run \"/^(lint|test|typecheck|build)$/\"",
     "changeset": "changeset",
     "version": "changeset version"
   },
