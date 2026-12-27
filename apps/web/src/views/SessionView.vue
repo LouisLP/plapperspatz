@@ -3,6 +3,7 @@ import { watch } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import FlashCard from '@/components/FlashCard.vue'
 import StorageProblem from '@/components/StorageProblem.vue'
+import UiProgress from '@/components/ui/UiProgress.vue'
 import { useSession } from '@/composables/useSession.ts'
 
 const { state, load, rate } = useSession()
@@ -24,6 +25,12 @@ watch(state, (current) => {
     <StorageProblem v-if="state.status === 'failed'" />
     <template v-else-if="state.status === 'ready' && state.queue[0]">
       <div class="bar">
+        <UiProgress
+          class="progress"
+          label="Session progress"
+          :value="state.answered"
+          :max="state.answered + state.queue.length"
+        />
         <span>{{ state.queue.length }} to go</span>
         <RouterLink :to="{ name: 'today' }">
           Stop for now
@@ -59,7 +66,11 @@ watch(state, (current) => {
 .bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: var(--gap-stack);
   color: var(--color-text-muted);
+}
+
+.progress {
+  flex: 1;
 }
 </style>

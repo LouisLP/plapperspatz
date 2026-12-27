@@ -156,7 +156,7 @@ describe('a session', () => {
     await press('4')
     await waitForText(second!.german)
     expect(marks()).toEqual([])
-    await vi.waitFor(() => expect(app.get('.answer').text()).toBe(''))
+    await vi.waitFor(() => expect(app.find('.answer').exists()).toBe(false))
     await press(' ')
     expect(marks()).toEqual(['seit gestern'])
   })
@@ -175,6 +175,10 @@ describe('a session', () => {
     await openApp('/session')
     await waitForText(second!.german)
     expect(app.text()).toContain(`${content.vocab.length - 1} to go`)
+    expect(app.get('[role=progressbar]').attributes()).toMatchObject({
+      'aria-valuenow': '1',
+      'aria-valuemax': `${content.vocab.length}`,
+    })
   })
 
   it('ends on Today once every card is done', async () => {

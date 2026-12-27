@@ -121,8 +121,8 @@ describe('planToday', () => {
     ]
     const vocabIds = ['a', 'b', 'c', 'neu']
     expect(planToday(backlog, vocabIds, [], at(20, 8), limits).postponed).toBe(1)
-    expect(planToday(finished, vocabIds, [], at(20, 9), limits)).toEqual({ cards: [], postponed: 1 })
-    expect(planToday(finished, vocabIds, [], at(21, 8), limits)).toEqual({
+    expect(planToday(finished, vocabIds, [], at(20, 9), limits)).toMatchObject({ cards: [], postponed: 1 })
+    expect(planToday(finished, vocabIds, [], at(21, 8), limits)).toMatchObject({
       cards: [
         { vocabId: 'c', direction: 'recognise' },
         { vocabId: 'a', direction: 'produce' },
@@ -130,6 +130,16 @@ describe('planToday', () => {
       ],
       postponed: 0,
     })
+  })
+
+  it('counts every answer given today, repeats included', () => {
+    const log = [
+      review('a', 'good', at(1, 8)),
+      review('a', 'again', at(2, 8)),
+      review('a', 'good', at(2, 8, 10)),
+    ]
+    expect(planToday(log, ['a', 'b'], [], at(2, 9), limits).answered).toBe(2)
+    expect(planToday(log, ['a', 'b'], [], at(3, 9), limits).answered).toBe(0)
   })
 
   it('still repeats a forgotten card when the limit is reached', () => {

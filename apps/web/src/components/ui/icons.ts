@@ -16,6 +16,7 @@ import flag from '@phosphor-icons/core/bold/flag-bold.svg?raw'
 import gauge from '@phosphor-icons/core/bold/gauge-bold.svg?raw'
 import gear from '@phosphor-icons/core/bold/gear-bold.svg?raw'
 import graduationCap from '@phosphor-icons/core/bold/graduation-cap-bold.svg?raw'
+import tap from '@phosphor-icons/core/bold/hand-tap-bold.svg?raw'
 import house from '@phosphor-icons/core/bold/house-bold.svg?raw'
 import lightbulb from '@phosphor-icons/core/bold/lightbulb-bold.svg?raw'
 import link from '@phosphor-icons/core/bold/link-bold.svg?raw'
@@ -26,6 +27,9 @@ import palette from '@phosphor-icons/core/bold/palette-bold.svg?raw'
 import pencil from '@phosphor-icons/core/bold/pencil-simple-bold.svg?raw'
 import running from '@phosphor-icons/core/bold/person-simple-run-bold.svg?raw'
 import plus from '@phosphor-icons/core/bold/plus-bold.svg?raw'
+import smiley from '@phosphor-icons/core/bold/smiley-bold.svg?raw'
+import smileyMeh from '@phosphor-icons/core/bold/smiley-meh-bold.svg?raw'
+import smileyWink from '@phosphor-icons/core/bold/smiley-wink-bold.svg?raw'
 import speaker from '@phosphor-icons/core/bold/speaker-high-bold.svg?raw'
 import sun from '@phosphor-icons/core/bold/sun-bold.svg?raw'
 import trash from '@phosphor-icons/core/bold/trash-bold.svg?raw'
@@ -61,8 +65,12 @@ export const ICONS = {
   pencil,
   plus,
   running,
+  smiley,
+  'smiley-meh': smileyMeh,
+  'smiley-wink': smileyWink,
   speaker,
   sun,
+  tap,
   trash,
   warning,
   'x-circle': xCircle,

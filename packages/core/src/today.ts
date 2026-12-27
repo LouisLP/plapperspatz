@@ -5,6 +5,7 @@ import { planSession } from './session.ts'
 
 export interface TodayPlan {
   readonly cards: readonly Card[]
+  readonly answered: number
   readonly postponed: number
 }
 
@@ -77,5 +78,7 @@ export function planToday(
     ...repeats.filter(({ dueAt }) => Date.parse(dueAt) > now.getTime()),
   ].map(({ vocabId, direction }) => ({ vocabId, direction }))
 
-  return { cards, postponed }
+  const answered = log.filter(({ reviewedAt }) => Date.parse(reviewedAt) >= today).length
+
+  return { cards, answered, postponed }
 }

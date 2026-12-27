@@ -80,7 +80,7 @@ describe('hearing the German', () => {
     })
     expect(listenButtons()).toHaveLength(1)
 
-    await wrapper.get('[data-main-action]').trigger('click')
+    await wrapper.get('.flip').trigger('click')
     expect(device.speak).not.toHaveBeenCalled()
 
     await listenToAll()
@@ -93,7 +93,7 @@ describe('hearing the German', () => {
     })
     expect(listenButtons()).toHaveLength(0)
 
-    await wrapper.get('[data-main-action]').trigger('click')
+    await wrapper.get('.flip').trigger('click')
     await listenToAll()
     expect(spoken()).toEqual(['der Termin, die Termine', 'Ich habe einen Termin.'])
   })
