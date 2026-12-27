@@ -1,0 +1,67 @@
+- id: heizung
+  kind: noun
+  level: A2
+  status: draft
+  german: Heizung
+  gender: die
+  plural: Heizungen
+  english: heating, radiator
+  example:
+    german: Die Heizung wird nicht warm.
+    english: The heating isn't getting warm.
+
+- id: hausverwaltung
+  kind: noun
+  level: B1
+  status: draft
+  german: Hausverwaltung
+  gender: die
+  plural: Hausverwaltungen
+  english: property management
+  example:
+    german: Ich habe der Hausverwaltung schon zweimal geschrieben.
+    english: I've already written to the property management twice.
+
+- id: termin
+  kind: noun
+  level: A1
+  status: draft
+  german: Termin
+  gender: der
+  plural: Termine
+  english: appointment
+  example:
+    german: Wann hätten Sie einen Termin frei?
+    english: When would you have an appointment available?
+
+- id: vorbeikommen
+  kind: verb
+  level: B1
+  status: draft
+  german: vorbeikommen
+  perfect: ist vorbeigekommen
+  english: to come by, to drop in
+  example:
+    german: Der Techniker kommt morgen vorbei.
+    english: The technician is coming by tomorrow.
+
+- id: sich-kuemmern-um
+  kind: verb
+  level: B1
+  status: draft
+  german: sich kümmern um
+  perfect: hat sich gekümmert
+  english: to take care of (+ accusative)
+  example:
+    german: Ich kümmere mich sofort darum.
+    english: I'll take care of it right away.
+
+- id: seit-gestern
+  kind: phrase
+  level: A2
+  status: draft
+  german: seit gestern
+  english: since yesterday
+  example:
+    german: Seit gestern haben wir kein warmes Wasser.
+    english: We haven't had hot water since yesterday.

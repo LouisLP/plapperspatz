@@ -1,0 +1,19 @@
+id: polite-requests
+level: B1
+status: draft
+title: Polite requests
+summary: Use könnte, würde and hätte to ask for things without sounding blunt.
+sections:
+  - heading: The three forms you need
+    body: These are Konjunktiv II forms. They work like "could", "would" and "would have" in English.
+    table:
+      columns: [Person, können, werden, haben]
+      rows:
+        - [ich, könnte, würde, hätte]
+        - [du, könntest, würdest, hättest]
+        - [er / sie / es, könnte, würde, hätte]
+        - [wir, könnten, würden, hätten]
+        - [ihr, könntet, würdet, hättet]
+        - [sie / Sie, könnten, würden, hätten]
+  - heading: Word order
+    body: 'With könnte and würde, the main verb goes to the end in the infinitive: Könnten Sie mir bitte helfen? Hätte takes a noun directly: Ich hätte gern einen Kaffee.'

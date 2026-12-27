@@ -1,0 +1,72 @@
+import type { Content } from './schema.ts'
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { findProblems } from './check.ts'
+import { loadContent } from './load.ts'
+
+describe('published content', () => {
+  let content: Content
+
+  beforeEach(async () => {
+    content = await loadContent()
+  })
+
+  it('is valid', () => {
+    expect(content.vocab.length).toBeGreaterThan(0)
+    expect(content.lessons.length).toBeGreaterThan(0)
+    expect(content.references.length).toBeGreaterThan(0)
+  })
+
+  it('reports links to entries that do not exist', () => {
+    const lesson = content.lessons[0]!
+    expect(findProblems({
+      vocab: [],
+      lessons: [lesson],
+      references: [],
+    })).toEqual([
+      ...lesson.vocab.map(id => `lesson "${lesson.id}" uses unknown vocab "${id}"`),
+      `lesson "${lesson.id}" links to unknown reference "${lesson.grammar.reference}"`,
+    ])
+  })
+
+  it('reports duplicate ids', () => {
+    const entry = content.vocab[0]!
+    expect(findProblems({
+      vocab: [entry, entry],
+      lessons: [],
+      references: [],
+    }))
+      .toEqual([`vocab "${entry.id}" is defined more than once`])
+  })
+})
+
+describe('invalid files', () => {
+  let dataDir: string
+
+  beforeEach(async () => {
+    dataDir = await mkdtemp(join(tmpdir(), 'plapperspatz-'))
+    await Promise.all(['vocab', 'lessons', 'reference'].map(folder => mkdir(join(dataDir, folder))))
+  })
+
+  afterEach(() => rm(dataDir, { recursive: true }))
+
+  it('rejects a noun without its article and plural, naming the file', async () => {
+    await writeFile(join(dataDir, 'vocab', 'home.yaml'), `
+- id: heizung
+  kind: noun
+  level: A2
+  status: draft
+  german: Heizung
+  english: heating
+  example:
+    german: Die Heizung ist kalt.
+    english: The heating is cold.
+`)
+    const error = await loadContent(dataDir).catch((error: unknown) => String(error))
+    expect(error).toMatch(/home\.yaml/)
+    expect(error).toMatch(/gender/)
+    expect(error).toMatch(/plural/)
+  })
+})

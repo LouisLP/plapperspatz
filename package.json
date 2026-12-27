@@ -1,0 +1,33 @@
+{
+  "name": "plapperspatz",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@12.31.0",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @plapperspatz/web dev",
+    "build": "pnpm --filter @plapperspatz/web build",
+    "preview": "pnpm --filter @plapperspatz/web preview",
+    "lint": "eslint . --cache",
+    "lint:fix": "eslint . --cache --fix",
+    "test": "vitest run",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "check": "pnpm run --parallel \"/^(lint|test|typecheck|build)$/\"",
+    "changeset": "changeset",
+    "version": "changeset version"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "catalog:",
+    "@changesets/cli": "catalog:",
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "eslint-plugin-format": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "vue-eslint-parser": "catalog:"
+  }
+}

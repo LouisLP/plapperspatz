@@ -1,0 +1,48 @@
+:root {
+  color-scheme: light dark;
+
+  --color-page: light-dark(var(--sand-50), var(--brown-900));
+  --color-surface: light-dark(var(--sand-0), var(--brown-850));
+  --color-surface-muted: light-dark(var(--sand-100), var(--brown-800));
+  --color-border: light-dark(var(--sand-200), var(--brown-700));
+  --color-text: light-dark(var(--brown-800), var(--sand-100));
+  --color-text-muted: light-dark(var(--brown-600), var(--brown-400));
+  --color-accent: var(--amber-400);
+  --color-on-accent: var(--brown-900);
+  --color-accent-text: light-dark(var(--amber-700), var(--amber-300));
+  --color-focus: light-dark(var(--amber-700), var(--amber-300));
+  --color-overlay: rgb(31 24 19 / 55%);
+
+  --color-der: light-dark(var(--blue-700), var(--blue-300));
+  --color-die: light-dark(var(--red-700), var(--red-300));
+  --color-das: light-dark(var(--green-700), var(--green-300));
+
+  --font-body: 'Nunito Variable', ui-rounded, system-ui, sans-serif;
+  --text-small: var(--size-sm);
+  --text-body: var(--size-md);
+  --text-heading: var(--size-lg);
+  --text-title: var(--size-xl);
+
+  --gap-inline: var(--space-2);
+  --gap-stack: var(--space-4);
+  --gap-section: var(--space-8);
+  --inset-control: var(--space-2) var(--space-4);
+  --inset-group: var(--space-1);
+  --inset-card: var(--space-4);
+  --inset-page: var(--space-4);
+  --control-height: 2.75rem;
+
+  --radius-control: var(--radius-full);
+  --radius-card: var(--radius-m);
+  --radius-dialog: var(--radius-l);
+
+  --width-content: 44rem;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

@@ -1,0 +1,47 @@
+id: broken-heating
+level: B1
+status: draft
+title:
+  german: Die Heizung ist kaputt
+  english: The heating is broken
+situation: Your heating has stopped working and you call the property management to get it fixed.
+dialogue:
+  - speaker: Hausverwaltung
+    german: Hausverwaltung Krause, guten Tag. Was kann ich für Sie tun?
+    english: Krause property management, hello. What can I do for you?
+  - speaker: Du
+    german: Guten Tag. Meine Heizung wird seit gestern nicht mehr warm.
+    english: Hello. My heating hasn't been getting warm since yesterday.
+  - speaker: Hausverwaltung
+    german: Das tut mir leid. Ich kümmere mich darum.
+    english: I'm sorry to hear that. I'll take care of it.
+  - speaker: Du
+    german: Danke. Könnten Sie heute noch jemanden vorbeischicken?
+    english: Thanks. Could you send someone round today?
+  - speaker: Hausverwaltung
+    german: Heute leider nicht. Würde Ihnen morgen um neun passen?
+    english: Not today, unfortunately. Would tomorrow at nine suit you?
+  - speaker: Du
+    german: Ja, das passt mir gut. Vielen Dank!
+    english: Yes, that suits me well. Thank you very much!
+vocab:
+  - heizung
+  - hausverwaltung
+  - termin
+  - vorbeikommen
+  - sich-kuemmern-um
+  - seit-gestern
+grammar:
+  explanation: Könnten and würden soften a request. The second verb goes to the end in the infinitive, as in "Könnten Sie jemanden vorbeischicken?"
+  reference: polite-requests
+exercises:
+  - kind: build
+    english: Could you come by tomorrow?
+    german: Könnten Sie morgen vorbeikommen?
+  - kind: gap
+    sentence: Ich ___ gern einen Termin.
+    answer: hätte
+    hint: haben, polite form
+  - kind: build
+    english: The heating has been broken since yesterday.
+    german: Die Heizung ist seit gestern kaputt.

@@ -1,0 +1,40 @@
+:root {
+  --sand-0: #fffdf9;
+  --sand-50: #fbf6ee;
+  --sand-100: #f3e9da;
+  --sand-200: #e5d5bf;
+  --sand-300: #cbb497;
+  --brown-400: #b39a86;
+  --brown-600: #75594a;
+  --brown-700: #4b372b;
+  --brown-800: #30241c;
+  --brown-850: #281e17;
+  --brown-900: #1f1813;
+  --amber-300: #ffc470;
+  --amber-400: #f2a541;
+  --amber-700: #8f4a0b;
+  --blue-300: #93bdf5;
+  --blue-700: #2459a6;
+  --red-300: #f5a3a0;
+  --red-700: #ab2f35;
+  --green-300: #8fd0a2;
+  --green-700: #22693c;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
+  --radius-s: 0.5rem;
+  --radius-m: 1rem;
+  --radius-l: 1.5rem;
+  --radius-full: 999px;
+
+  --size-sm: 0.875rem;
+  --size-md: 1rem;
+  --size-lg: 1.25rem;
+  --size-xl: clamp(1.75rem, 1.5rem + 1.5vw, 2.25rem);
+}

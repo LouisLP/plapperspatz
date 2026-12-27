@@ -1,0 +1,25 @@
+{
+  "name": "@plapperspatz/content",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE.md",
+  "exports": {
+    ".": "./src/index.ts",
+    "./virtual": {
+      "types": "./virtual.d.ts"
+    },
+    "./vite": "./src/vite.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@plapperspatz/core": "workspace:*",
+    "effect": "catalog:",
+    "yaml": "catalog:"
+  },
+  "devDependencies": {
+    "vite": "catalog:"
+  }
+}

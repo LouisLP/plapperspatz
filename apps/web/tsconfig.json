@@ -1,0 +1,9 @@
+{
+  "extends": ["@vue/tsconfig/tsconfig.dom.json", "../../tsconfig.base.json"],
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "paths": { "@/*": ["./src/*"] },
+    "types": ["vite/client", "node", "@plapperspatz/content/virtual"]
+  },
+  "include": ["src", "vite.config.ts"]
+}
