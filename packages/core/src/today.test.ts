@@ -1,4 +1,4 @@
-import type { Rating, Review } from './review.ts'
+import type { Direction, Rating, Review } from './review.ts'
 import { describe, expect, it } from 'vitest'
 import { cardsForToday } from './today.ts'
 
@@ -8,20 +8,20 @@ function at(day: number, hour: number, minute = 0): Date {
   return new Date(2026, 0, day, hour, minute)
 }
 
-function review(vocabId: string, rating: Rating, moment: Date): Review {
+function review(vocabId: string, rating: Rating, moment: Date, direction: Direction = 'recognise'): Review {
   return {
-    id: `${vocabId}-${moment.toISOString()}`,
+    id: `${direction}-${vocabId}-${moment.toISOString()}`,
     vocabId,
-    direction: 'recognise',
+    direction,
     rating,
     reviewedAt: moment.toISOString(),
   }
 }
 
-function learned(vocabId: string, day: number, hour = 8): readonly Review[] {
+function learned(vocabId: string, day: number, hour = 8, direction: Direction = 'recognise'): readonly Review[] {
   return [
-    review(vocabId, 'good', at(day, hour)),
-    review(vocabId, 'good', at(day, hour, 10)),
+    review(vocabId, 'good', at(day, hour), direction),
+    review(vocabId, 'good', at(day, hour, 10), direction),
   ]
 }
 
@@ -47,9 +47,11 @@ describe('cardsForToday', () => {
 
   it('includes cards that fall due later the same day', () => {
     const log = learned('abends', 1, 20)
-    const dueDay = [2, 3, 4, 5, 6].find(day => idsOn(at(day, 8), log, ['abends']).length > 0)
+    const isDue = (moment: Date) => cardsForToday(log, ['abends'], moment, limits)
+      .some(({ direction }) => direction === 'recognise')
+    const dueDay = [2, 3, 4, 5, 6].find(day => isDue(at(day, 8)))
     expect(dueDay).toBeDefined()
-    expect(idsOn(at(dueDay! - 1, 23), log, ['abends'])).toEqual([])
+    expect(isDue(at(dueDay! - 1, 23))).toBe(false)
   })
 
   it('repeats a card still being learned after the new cards', () => {
@@ -69,10 +71,10 @@ describe('cardsForToday', () => {
   it('does not hand out more new cards when a session is resumed', () => {
     const log = [
       ...learned('a', 1),
-      ...learned('b', 1),
+      review('b', 'good', at(1, 8)),
     ]
-    expect(idsOn(at(1, 12), log, ['a', 'b', 'c'])).toEqual([])
-    expect(idsOn(at(2, 8), log, ['a', 'b', 'c'])).toContain('c')
+    expect(idsOn(at(1, 12), log, ['a', 'b', 'c'])).toEqual(['b'])
+    expect(idsOn(at(2, 8), log, ['a', 'b', 'c'])).toEqual(['b', 'a', 'c'])
   })
 
   it('does not hand out more reviews when a session is resumed', () => {
@@ -103,5 +105,55 @@ describe('cardsForToday', () => {
 
   it('ignores reviews of vocab that is no longer in the content', () => {
     expect(idsOn(at(20, 8), learned('weg', 1), ['neu'])).toEqual(['neu'])
+  })
+
+  describe('with produce cards', () => {
+    const produce = (vocabId: string) => ({ vocabId, direction: 'produce' })
+    const recognise = (vocabId: string) => ({ vocabId, direction: 'recognise' })
+
+    it('unlocks one the day after its recognise card is learned, ahead of new vocab', () => {
+      const log = learned('a', 1)
+      expect(cardsForToday(log, ['neu', 'a'], at(1, 12), limits)).toEqual([
+        recognise('neu'),
+      ])
+      expect(cardsForToday(log, ['neu', 'a'], at(2, 8), limits)).toEqual([
+        produce('a'),
+        recognise('neu'),
+      ])
+    })
+
+    it('keeps one locked while its recognise card is still being learned', () => {
+      const log = [
+        review('a', 'good', at(1, 8)),
+      ]
+      expect(cardsForToday(log, ['a'], at(2, 8), limits)).toEqual([
+        recognise('a'),
+      ])
+    })
+
+    it('holds a new one back while its recognise card is due', () => {
+      expect(cardsForToday(learned('a', 1), ['a'], at(20, 8), limits)).toEqual([
+        recognise('a'),
+      ])
+    })
+
+    it('shows only the produce card when both are due, for the whole day', () => {
+      const log = [
+        ...learned('a', 1),
+        ...learned('a', 2, 8, 'produce'),
+      ]
+      expect(cardsForToday(log, ['a'], at(20, 8), limits)).toEqual([
+        produce('a'),
+      ])
+
+      const answered = [
+        ...log,
+        review('a', 'good', at(20, 8), 'produce'),
+      ]
+      expect(cardsForToday(answered, ['a'], at(20, 12), limits)).toEqual([])
+      expect(cardsForToday(answered, ['a'], at(21, 8), limits)).toEqual([
+        recognise('a'),
+      ])
+    })
   })
 })

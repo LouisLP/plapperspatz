@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import type { Vocab } from '@plapperspatz/content'
-import type { Rating } from '@plapperspatz/core'
+import type { Direction, Rating } from '@plapperspatz/core'
 import { nextTick, onMounted, ref, useTemplateRef } from 'vue'
 import EntryTags from './EntryTags.vue'
 import UiButton from './ui/UiButton.vue'
 import VocabForms from './VocabForms.vue'
 import VocabTerm from './VocabTerm.vue'
 
-const { vocab } = defineProps<{ vocab: Vocab }>()
+const { vocab, direction } = defineProps<{ vocab: Vocab, direction: Direction }>()
 
 const emit = defineEmits<{ rate: [rating: Rating] }>()
 
@@ -67,15 +67,26 @@ onMounted(focusMainAction)
       <EntryTags :level="vocab.level" :status="vocab.status" />
       <div class="question">
         <p class="prompt">
-          <VocabTerm :vocab="vocab" />
+          <VocabTerm v-if="direction === 'recognise'" :vocab="vocab" />
+          <template v-else>
+            {{ vocab.english }}
+          </template>
         </p>
-        <VocabForms :vocab="vocab" />
+        <VocabForms v-if="direction === 'recognise'" :vocab="vocab" />
       </div>
       <div class="answer" aria-live="polite">
         <template v-if="step !== 'question'">
-          <p class="meaning">
-            {{ vocab.english }}
-          </p>
+          <div class="solution">
+            <p v-if="direction === 'recognise'" class="meaning">
+              {{ vocab.english }}
+            </p>
+            <template v-else>
+              <p class="meaning">
+                <VocabTerm :vocab="vocab" />
+              </p>
+              <VocabForms :vocab="vocab" />
+            </template>
+          </div>
           <p lang="de">
             {{ vocab.example.german }}
           </p>
@@ -129,6 +140,7 @@ onMounted(focusMainAction)
 
 .prompt {
   font-size: var(--text-title);
+  font-weight: 800;
   line-height: 1.2;
 }
 
@@ -136,8 +148,11 @@ onMounted(focusMainAction)
   margin-top: var(--gap-stack);
 }
 
-.meaning {
+.solution {
   margin-bottom: var(--gap-stack);
+}
+
+.meaning {
   font-size: var(--text-heading);
   font-weight: 700;
 }
