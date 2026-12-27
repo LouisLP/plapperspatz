@@ -18,12 +18,14 @@ pnpm check
 
 Lessons, vocab and reference pages are YAML files in [`packages/content/data`](packages/content/data). The build fails if one is incomplete or links to something that doesn't exist.
 
+Login and sync are optional and stay hidden until a Supabase project is configured, see [`docs/supabase.md`](docs/supabase.md).
+
 ## Roadmap
 
 - [x] Scaffold: app shell, design tokens, content pipeline
 - [ ] Learning loop: flashcards, daily session, lesson player
 - [ ] Starter content
-- [ ] Login and sync
+- [x] Login and sync
 - [ ] Your own words
 
 ## Licence

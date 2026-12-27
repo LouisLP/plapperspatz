@@ -5,6 +5,7 @@ import UiSegmented from '@/components/ui/UiSegmented.vue'
 import UiSlider from '@/components/ui/UiSlider.vue'
 import { LIMIT_RANGES, useLimits } from '@/composables/useLimits.ts'
 import { useTheme } from '@/composables/useTheme.ts'
+import AccountSettings from './AccountSettings.vue'
 
 const { theme } = useTheme()
 const { limits } = useLimits()
@@ -36,5 +37,6 @@ const themes = [
       v-bind="LIMIT_RANGES.newCards"
       @update:model-value="limits = { ...limits, newCards: $event }"
     />
+    <AccountSettings />
   </UiDialog>
 </template>

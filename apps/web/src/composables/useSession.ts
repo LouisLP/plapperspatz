@@ -1,9 +1,10 @@
 import type { Lesson, Vocab } from '@plapperspatz/content'
 import type { Direction, FinishedLesson, Rating, Review } from '@plapperspatz/core'
-import { nextLesson, planToday, vocabFromFinished } from '@plapperspatz/core'
+import { mergeReviews, nextLesson, planToday, vocabFromFinished } from '@plapperspatz/core'
 import content from 'virtual:content'
 import { readonly, shallowRef, watch } from 'vue'
 import { addReview, readFinishedLessons, readReviews } from '@/storage.ts'
+import { useSync } from '@/sync/useSync.ts'
 import { useLimits } from './useLimits.ts'
 
 interface SessionCard {
@@ -25,6 +26,7 @@ type SessionState
 const vocabById = new Map(content.vocab.map(vocab => [vocab.id, vocab]))
 
 const { limits } = useLimits()
+const { pulls, requestSync } = useSync()
 
 const state = shallowRef<SessionState>({ status: 'loading' })
 
@@ -56,23 +58,32 @@ watch(limits, () => {
     show(state.value.log, state.value.finished)
 })
 
+function shownLog(): readonly Review[] {
+  return state.value.status === 'ready'
+    ? state.value.log
+    : []
+}
+
 async function load(): Promise<void> {
   try {
-    show(...await Promise.all([
+    const [stored, finished] = await Promise.all([
       readReviews(),
       readFinishedLessons(),
-    ]))
+    ])
+    show(mergeReviews(stored, shownLog()), finished)
   }
   catch {
     state.value = { status: 'failed' }
   }
 }
 
+watch(pulls, load)
+
 async function rate({ vocab, direction }: SessionCard, rating: Rating): Promise<void> {
   if (state.value.status !== 'ready')
     return
 
-  const { log, finished } = state.value
+  const { finished } = state.value
   const review: Review = {
     id: crypto.randomUUID(),
     vocabId: vocab.id,
@@ -83,7 +94,8 @@ async function rate({ vocab, direction }: SessionCard, rating: Rating): Promise<
 
   try {
     await addReview(review)
-    show([...log, review], finished)
+    show(mergeReviews(shownLog(), [review]), finished)
+    requestSync()
   }
   catch {
     state.value = { status: 'failed' }

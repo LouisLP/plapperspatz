@@ -3,11 +3,14 @@ import type { Lesson } from '@plapperspatz/content'
 import { ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { addFinishedLesson, readFinishedLessons } from '@/storage.ts'
+import { useSync } from '@/sync/useSync.ts'
 import LessonExercise from './LessonExercise.vue'
 import StorageProblem from './StorageProblem.vue'
 import UiButton from './ui/UiButton.vue'
 
 const { lesson } = defineProps<{ lesson: Lesson }>()
+
+const { requestSync } = useSync()
 
 const status = ref<'loading' | 'open' | 'saving' | 'finished' | 'failed'>('loading')
 const tried = ref(new Set<number>())
@@ -36,6 +39,7 @@ async function finish(): Promise<void> {
       finishedAt: new Date().toISOString(),
     })
     status.value = 'finished'
+    requestSync()
   }
   catch {
     status.value = 'failed'

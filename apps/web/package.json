@@ -14,12 +14,15 @@
     "@fontsource-variable/nunito": "catalog:",
     "@plapperspatz/content": "workspace:*",
     "@plapperspatz/core": "workspace:*",
+    "@supabase/supabase-js": "catalog:",
+    "effect": "catalog:",
     "idb": "catalog:",
     "reka-ui": "catalog:",
     "vue": "catalog:",
     "vue-router": "catalog:"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "catalog:",
     "@vite-pwa/assets-generator": "catalog:",
     "@vitejs/plugin-vue": "catalog:",
     "@vue/test-utils": "catalog:",
