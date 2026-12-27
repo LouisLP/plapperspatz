@@ -1,13 +1,18 @@
 import type { Vocab } from '@plapperspatz/content'
-import type { Rating, Review } from '@plapperspatz/core'
+import type { Direction, Rating, Review } from '@plapperspatz/core'
 import { cardsForToday } from '@plapperspatz/core'
 import content from 'virtual:content'
 import { readonly, shallowRef } from 'vue'
 import { addReview, readReviews } from '@/storage.ts'
 
+interface SessionCard {
+  readonly vocab: Vocab
+  readonly direction: Direction
+}
+
 type SessionState
   = | { readonly status: 'loading' | 'failed' }
-    | { readonly status: 'ready', readonly log: readonly Review[], readonly queue: readonly Vocab[] }
+    | { readonly status: 'ready', readonly log: readonly Review[], readonly queue: readonly SessionCard[] }
 
 const vocabById = new Map(content.vocab.map(vocab => [vocab.id, vocab]))
 
@@ -20,7 +25,14 @@ function show(log: readonly Review[]): void {
     queue: cardsForToday(log, [
       ...vocabById.keys(),
     ], new Date())
-      .flatMap(({ vocabId }) => vocabById.get(vocabId) ?? []),
+      .flatMap(({ vocabId, direction }) => {
+        const vocab = vocabById.get(vocabId)
+        return vocab
+          ? [
+              { vocab, direction },
+            ]
+          : []
+      }),
   }
 }
 
@@ -33,7 +45,7 @@ async function load(): Promise<void> {
   }
 }
 
-async function rate(vocab: Vocab, rating: Rating): Promise<void> {
+async function rate({ vocab, direction }: SessionCard, rating: Rating): Promise<void> {
   if (state.value.status !== 'ready')
     return
 
@@ -41,7 +53,7 @@ async function rate(vocab: Vocab, rating: Rating): Promise<void> {
   const review: Review = {
     id: crypto.randomUUID(),
     vocabId: vocab.id,
-    direction: 'recognise',
+    direction,
     rating,
     reviewedAt: new Date().toISOString(),
   }

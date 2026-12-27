@@ -42,6 +42,15 @@ describe('scheduleCards', () => {
     expect(scheduleCards(log.toReversed())).toEqual(scheduleCards(log))
   })
 
+  it('counts a card as learned from the moment it first leaves the learning phase', () => {
+    const log = [
+      review('good', '2026-01-01T08:00:00.000Z'),
+      review('good', '2026-01-01T08:10:00.000Z'),
+      review('again', '2026-01-05T08:00:00.000Z'),
+    ]
+    expect([1, 2, 3].map(count => scheduleCards(log.slice(0, count))[0]!.learned)).toEqual([false, true, true])
+  })
+
   it('schedules each vocab on its own', () => {
     const reviewedAt = '2026-01-01T08:00:00.000Z'
     expect(scheduleCards([

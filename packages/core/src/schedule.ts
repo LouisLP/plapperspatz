@@ -1,12 +1,13 @@
 import type { Card as Memory } from 'ts-fsrs'
 import type { Card, Rating, Review } from './review.ts'
-import { createEmptyCard, fsrs, Rating as Grade } from 'ts-fsrs'
+import { createEmptyCard, fsrs, Rating as Grade, State } from 'ts-fsrs'
 import { mergeReviews } from './review.ts'
 
 export interface CardSchedule extends Card {
   readonly dueAt: string
   readonly firstReviewedAt: string
   readonly lastReviewedAt: string
+  readonly learned: boolean
 }
 
 interface Practised extends Omit<CardSchedule, 'dueAt'> {
@@ -28,12 +29,14 @@ export function scheduleCards(log: readonly Review[]): readonly CardSchedule[] {
   for (const { vocabId, direction, rating, reviewedAt } of mergeReviews(log)) {
     const key = `${direction}:${vocabId}`
     const previous = cards.get(key)
+    const memory = scheduler.next(previous?.memory ?? createEmptyCard(reviewedAt), reviewedAt, GRADES[rating]).card
     cards.set(key, {
       vocabId,
       direction,
       firstReviewedAt: previous?.firstReviewedAt ?? reviewedAt,
       lastReviewedAt: reviewedAt,
-      memory: scheduler.next(previous?.memory ?? createEmptyCard(reviewedAt), reviewedAt, GRADES[rating]).card,
+      learned: previous?.learned || memory.state === State.Review,
+      memory,
     })
   }
 

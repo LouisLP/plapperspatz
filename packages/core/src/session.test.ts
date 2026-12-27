@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { planSession } from './session.ts'
 
 const limits = { reviews: 2, newCards: 1 }
-const monday = { dueAt: '2026-01-05T00:00:00Z' }
-const tuesday = { dueAt: '2026-01-06T00:00:00Z' }
-const wednesday = { dueAt: '2026-01-07T00:00:00Z' }
+const monday = { direction: 'recognise', dueAt: '2026-01-05T00:00:00Z' } as const
+const tuesday = { direction: 'recognise', dueAt: '2026-01-06T00:00:00Z' } as const
+const wednesday = { direction: 'recognise', dueAt: '2026-01-07T00:00:00Z' } as const
 
 describe('planSession', () => {
   it('introduces new cards up to the limit when reviews fit', () => {
@@ -21,5 +21,11 @@ describe('planSession', () => {
       newCards: [],
       postponed: 1,
     })
+  })
+
+  it('puts produce cards first only when the limit is reached', () => {
+    const produce = { ...wednesday, direction: 'produce' } as const
+    expect(planSession([monday, produce], [], limits).reviews).toEqual([monday, produce])
+    expect(planSession([monday, tuesday, produce], [], limits).reviews).toEqual([produce, monday])
   })
 })

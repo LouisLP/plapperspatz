@@ -31,7 +31,8 @@ watch(state, (current) => {
       </div>
       <FlashCard
         :key="state.log.length"
-        :vocab="state.queue[0]"
+        :vocab="state.queue[0].vocab"
+        :direction="state.queue[0].direction"
         @rate="rate(state.queue[0], $event)"
       />
     </template>
