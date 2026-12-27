@@ -11,7 +11,7 @@ const { vocab } = defineProps<{ vocab: AnyVocab }>()
 
 <template>
   <div class="meaning">
-    <LanguageFlag class="flag" language="german" />
+    <LanguageFlag language="german" />
     <div>
       <SpokenGerman class="german" :german="spokenVocab(vocab)">
         <slot>
@@ -20,7 +20,7 @@ const { vocab } = defineProps<{ vocab: AnyVocab }>()
       </SpokenGerman>
       <VocabForms :vocab="vocab" />
     </div>
-    <LanguageFlag class="flag" language="english" />
+    <LanguageFlag language="english" />
     <p>{{ vocab.english }}</p>
   </div>
 </template>
@@ -29,11 +29,8 @@ const { vocab } = defineProps<{ vocab: AnyVocab }>()
 .meaning {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
   gap: var(--gap-inline);
-}
-
-.flag {
-  margin-top: calc((1lh - var(--flag-width) / 1.5) / 2);
 }
 
 .german {

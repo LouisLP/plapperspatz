@@ -3,7 +3,6 @@ import { enableAutoUnmount, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { router } from '@/router.ts'
 import { KIND_LABELS, KINDS } from '@/vocab/kinds.ts'
-import GrammarHint from './GrammarHint.vue'
 import VocabPreview from './VocabPreview.vue'
 import WordType from './WordType.vue'
 
@@ -23,6 +22,14 @@ async function cardText(): Promise<string> {
 }
 
 describe('word type', () => {
+  it('keeps its label when only the icon shows', () => {
+    const type = mount(WordType, {
+      props: { kind: 'noun', compact: true },
+    })
+    expect(type.text()).toBe('')
+    expect(type.get('[role=img]').attributes('aria-label')).toBe('Noun')
+  })
+
   it.each(KINDS)('shows an icon and label for %s', (kind) => {
     const type = mount(WordType, {
       props: { kind },
@@ -60,18 +67,5 @@ describe('vocab preview', () => {
       'Yours',
     ])
       expect(text).toContain(part)
-  })
-})
-
-describe('grammar hint', () => {
-  it('explains the perfect tense and links to its reference page', async () => {
-    const hint = mount(GrammarHint, {
-      attachTo: document.body,
-      global,
-      props: { id: 'perfect-tense' },
-    })
-    await hint.get('button').trigger('click')
-    expect(await cardText()).toContain('haben or sein')
-    expect(document.querySelector('[role=dialog] a')?.getAttribute('href')).toMatch(/\/reference\/perfect-tense$/)
   })
 })

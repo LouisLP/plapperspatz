@@ -129,7 +129,7 @@ describe('own words', () => {
     await addNoun()
     expect(page()).toContain('der Quatsch')
     expect(page()).not.toContain('der der')
-    expect(page()).toContain('Yours')
+    expect(page()).toContain('Your words')
     await press('Noun')
     expect(page()).toContain('1 of 2 shown')
     await app.get('input[type=search]').setValue('nonsense')

@@ -3,16 +3,16 @@ import { LEVELS } from '@plapperspatz/core'
 import content from 'virtual:content'
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
-import EntryCard from '@/components/EntryCard.vue'
 import PageStack from '@/components/PageStack.vue'
+import SparrowImage from '@/components/SparrowImage.vue'
 import StorageProblem from '@/components/StorageProblem.vue'
 import UiButton from '@/components/ui/UiButton.vue'
 import UiIcon from '@/components/ui/UiIcon.vue'
 import UiSearchField from '@/components/ui/UiSearchField.vue'
 import UiToggleGroup from '@/components/ui/UiToggleGroup.vue'
-import VocabTerm from '@/components/VocabTerm.vue'
+import VocabList from '@/components/VocabList.vue'
 import { useOwnWords } from '@/composables/useOwnWords.ts'
-import { KIND_LABELS, KINDS } from '@/vocab/kinds.ts'
+import { KIND_ICONS, KIND_LABELS, KINDS } from '@/vocab/kinds.ts'
 import { matchesSearch } from '@/vocab/matchesSearch.ts'
 import { useVocabFilters } from '@/vocab/useVocabFilters.ts'
 
@@ -22,7 +22,7 @@ const { state: ownWords, load } = useOwnWords()
 void load()
 
 const levelOptions = LEVELS.map(level => ({ value: level, label: level }))
-const kindOptions = KINDS.map(kind => ({ value: kind, label: KIND_LABELS[kind] }))
+const kindOptions = KINDS.map(kind => ({ value: kind, label: KIND_LABELS[kind], icon: KIND_ICONS[kind] }))
 
 const vocabs = computed(() => [
   ...(ownWords.value.status === 'ready'
@@ -35,6 +35,17 @@ const results = computed(() => vocabs.value.filter(vocab =>
   (levels.value.length === 0 || (vocab.status !== 'own' && levels.value.includes(vocab.level)))
   && (kinds.value.length === 0 || kinds.value.includes(vocab.kind))
   && matchesSearch(vocab, search.value)))
+
+const groups = computed(() => [
+  {
+    title: 'Your words',
+    vocab: results.value.filter(vocab => vocab.status === 'own'),
+  },
+  ...LEVELS.map(level => ({
+    title: level,
+    vocab: results.value.filter(vocab => vocab.status !== 'own' && vocab.level === level),
+  })),
+].filter(({ vocab }) => vocab.length > 0))
 </script>
 
 <template>
@@ -52,15 +63,16 @@ const results = computed(() => vocabs.value.filter(vocab =>
     <p class="count" role="status">
       {{ results.length === 0 ? 'No vocab matches your search and filters.' : `${results.length} of ${vocabs.length} shown` }}
     </p>
-    <UiButton v-if="results.length === 0" class="start" @click="clear">
-      Clear search and filters
-    </UiButton>
-    <EntryCard v-for="vocab in results" :key="vocab.id" class="entry" :entry="vocab">
-      <RouterLink class="link" :to="{ name: 'vocab-entry', params: { id: vocab.id }, query: $route.query }">
-        <VocabTerm :vocab="vocab" />
-      </RouterLink>
-      <p>{{ vocab.english }}</p>
-    </EntryCard>
+    <div v-if="results.length === 0" class="nothing">
+      <SparrowImage pose="lost" :size="176" />
+      <UiButton @click="clear">
+        Clear search and filters
+      </UiButton>
+    </div>
+    <section v-for="{ title, vocab } in groups" :key="title" class="results">
+      <h2>{{ title }}</h2>
+      <VocabList :vocab="vocab" />
+    </section>
   </PageStack>
 </template>
 
@@ -73,17 +85,18 @@ const results = computed(() => vocabs.value.filter(vocab =>
   justify-self: start;
 }
 
-.entry {
-  position: relative;
+.nothing {
+  display: grid;
+  justify-items: center;
+  gap: var(--gap-stack);
 }
 
-.link {
-  color: var(--color-text);
+.results {
+  display: grid;
+  gap: var(--gap-inline);
 }
 
-.link::after {
-  position: absolute;
-  inset: 0;
-  content: '';
+.results:not(:last-child) {
+  margin-bottom: var(--gap-stack);
 }
 </style>

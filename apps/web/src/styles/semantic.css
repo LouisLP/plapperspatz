@@ -44,6 +44,8 @@
   --inset-control: var(--space-2) var(--space-4);
   --inset-group: var(--space-1);
   --inset-cell: var(--space-2);
+  --inset-tile: var(--space-2) var(--space-1);
+  --inset-row: var(--space-2) var(--space-3);
   --inset-card: var(--space-4);
   --inset-callout: var(--space-4) var(--space-4) var(--space-4) var(--space-8);
   --inset-page: var(--space-4);
@@ -63,6 +65,7 @@
 
   --width-content: 44rem;
   --width-column: 16rem;
+  --width-tile: 4.75rem;
   --width-hover-card: 20rem;
 }
 

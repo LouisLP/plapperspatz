@@ -103,7 +103,7 @@ async function open(path: string) {
   return {
     app,
     main: () => app.get('main').text().replace(/\s+/g, ' '),
-    terms: () => app.findAll('main article a').map(link => link.text().replace(/\s+/g, ' ')),
+    terms: () => app.findAll('main li a').map(link => link.text().replace(/\s+/g, ' ')),
     async press(label: string) {
       await app.findAll('main button').find(button => button.text() === label)!.trigger('click')
       await flushPromises()
@@ -116,11 +116,16 @@ describe('finding vocab', () => {
 
   it('keeps the search in the URL', async () => {
     const { app, terms } = await open('/vocab')
-    expect(terms()).toEqual(['die Tür', 'das Obst', 'gehen'])
+    expect(terms()).toEqual(['die Tür', 'gehen', 'das Obst'])
     await app.get('input').setValue('tuer')
     await flushPromises()
     expect(terms()).toEqual(['die Tür'])
     expect(router.currentRoute.value.query).toEqual({ search: 'tuer' })
+  })
+
+  it('groups vocab by level', async () => {
+    const { app } = await open('/vocab')
+    expect(app.findAll('main h2').map(heading => heading.text())).toEqual(['A1', 'A2'])
   })
 
   it('combines levels and types', async () => {
@@ -161,7 +166,7 @@ describe('a vocab entry', () => {
   it('shows the perfect form of a verb', async () => {
     const { main } = await open('/vocab/gehen')
     expect(main()).toContain('ist gegangen')
-    expect(main()).toContain('Not used in a lesson yet')
+    expect(main()).not.toContain('In lessons')
     expect(main()).toContain('The perfect uses sein')
   })
 
@@ -169,7 +174,7 @@ describe('a vocab entry', () => {
     const { app } = await open('/vocab/tuer')
     const callout = app.get('[role=note]')
     expect(callout.text()).toContain('may contain mistakes')
-    expect(callout.get('a').attributes('href')).toContain('flagged-id=tuer')
+    expect(app.get('main article a[target=_blank]').attributes('href')).toContain('flagged-id=tuer')
   })
 
   it('says when a noun has no plural', async () => {

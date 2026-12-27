@@ -3,13 +3,22 @@ import type { AnyVocab } from '@/vocab/anyVocab.ts'
 import { KIND_ICONS, KIND_LABELS } from '@/vocab/kinds.ts'
 import UiIcon from './ui/UiIcon.vue'
 
-const { kind } = defineProps<{ kind: AnyVocab['kind'] }>()
+const { kind, compact = false } = defineProps<{ kind: AnyVocab['kind'], compact?: boolean }>()
 </script>
 
 <template>
-  <span class="type" :data-kind="kind">
+  <span
+    class="type"
+    :class="{ compact }"
+    :data-kind="kind"
+    :role="compact ? 'img' : undefined"
+    :aria-label="compact ? KIND_LABELS[kind] : undefined"
+    :title="compact ? KIND_LABELS[kind] : undefined"
+  >
     <UiIcon :name="KIND_ICONS[kind]" />
-    {{ KIND_LABELS[kind] }}
+    <template v-if="!compact">
+      {{ KIND_LABELS[kind] }}
+    </template>
   </span>
 </template>
 
@@ -23,6 +32,10 @@ const { kind } = defineProps<{ kind: AnyVocab['kind'] }>()
   border-radius: var(--radius-control);
   font-size: var(--text-small);
   font-weight: 700;
+}
+
+.compact {
+  padding: var(--gap-inline);
 }
 
 .type[data-kind='noun'] {
