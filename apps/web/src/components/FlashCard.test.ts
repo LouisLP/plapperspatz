@@ -41,6 +41,44 @@ const move: Vocab = {
   english: 'to move house',
 }
 
+describe('a card before it is flipped', () => {
+  it.each([
+    { direction: 'recognise', task: 'German to English', hidden: move.english },
+    { direction: 'produce', task: 'English to German', hidden: move.german },
+  ] as const)('shows the languages of $direction without giving anything away', async ({ direction, task, hidden }) => {
+    const card = mount(FlashCard, {
+      props: { vocab: move, direction, concealed: [] },
+    })
+    expect(card.get('[role=img]').attributes('aria-label')).toBe(task)
+    expect(card.text()).not.toContain(hidden)
+    expect(card.find('[data-kind]').exists()).toBe(false)
+
+    await card.get('button').trigger('click')
+    expect(card.get('[data-kind]').text()).toBe('Verb')
+  })
+})
+
+describe('a flipped card', () => {
+  it('can be flipped back and forth and still be rated once', async () => {
+    const card = mount(FlashCard, {
+      props: { vocab: move, direction: 'produce', concealed: [] },
+    })
+    await card.get('[aria-label="Show answer"]').trigger('click')
+    await card.get('[aria-label="Show question"]').trigger('click')
+    expect(card.find('.answer').exists()).toBe(false)
+    expect(card.get('[role=group]').text()).toContain('Good')
+
+    await card.get('[aria-label="Show answer"]').trigger('click')
+    expect(card.get('.answer').text()).toContain('umziehen')
+
+    await card.trigger('keydown', { key: '2' })
+    await card.trigger('keydown', { key: '3' })
+    expect(card.emitted('rate')).toEqual([
+      ['hard'],
+    ])
+  })
+})
+
 describe('a produce card', () => {
   it.each([
     {
@@ -56,7 +94,7 @@ describe('a produce card', () => {
       props: { vocab, direction: 'produce', concealed: [] },
     })
     expect(card.get('.question').text()).toBe(vocab.english)
-    expect(card.get('.answer').text()).toBe('')
+    expect(card.find('.answer').exists()).toBe(false)
 
     await card.get('button').trigger('click')
     for (const german of answer)

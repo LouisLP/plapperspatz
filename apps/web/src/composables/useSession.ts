@@ -22,6 +22,7 @@ interface Progress {
 interface ReadySession extends Progress {
   readonly status: 'ready'
   readonly queue: readonly SessionCard[]
+  readonly answered: number
   readonly postponed: number
   readonly lesson: Lesson | undefined
 }
@@ -38,7 +39,7 @@ function show({ log, finished, ownVocab }: Progress): void {
     ...ownVocab,
     ...content.vocab,
   ].map(vocab => [vocab.id, vocab]))
-  const { cards, postponed } = planToday(log, [
+  const { cards, answered, postponed } = planToday(log, [
     ...vocabById.keys(),
   ], [
     ...ownVocab.map(({ id }) => id),
@@ -50,6 +51,7 @@ function show({ log, finished, ownVocab }: Progress): void {
     log,
     finished,
     ownVocab,
+    answered,
     postponed,
     lesson: nextLesson(content.lessons, finished),
     queue: cards

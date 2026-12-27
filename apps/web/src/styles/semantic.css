@@ -63,12 +63,15 @@
   --radius-flag: var(--radius-xs);
   --radius-dialog: var(--radius-l);
 
+  --shadow-card: 0 0.25rem 0 var(--color-border);
   --shadow-floating: 0 0.5rem 1.5rem rgb(31 24 19 / 20%);
 
   --width-content: 44rem;
   --width-column: 16rem;
   --width-tile: 4.75rem;
   --width-hover-card: 20rem;
+  --height-flashcard: 20rem;
+  --height-rating: 3.75rem;
 }
 
 :root[data-theme='light'] {
