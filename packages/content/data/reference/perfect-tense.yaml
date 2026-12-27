@@ -3,6 +3,9 @@ level: A2
 status: draft
 title: The perfect tense
 summary: Use haben or sein with a past participle to talk about the past in conversation.
+example:
+  german: Ich *habe* heute *gearbeitet*.
+  english: I worked today.
 sections:
   - heading: How it works
     body: '*Haben* or *sein* comes second and the *participle* goes to the end.'

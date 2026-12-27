@@ -154,6 +154,13 @@ const GrammarBlock = Schema.Union([
 export const Lesson = Schema.Struct({
   ...entry,
   title: Translated,
+  icon: Schema.Literals([
+    'coffee',
+    'confetti',
+    'identification-card',
+    'stethoscope',
+    'thermometer',
+  ]),
   situation: Text,
   dialogue: Schema.NonEmptyArray(Schema.Struct({
     ...Sentence.fields,
@@ -172,6 +179,7 @@ export const Reference = Schema.Struct({
   ...entry,
   title: Text,
   summary: Text,
+  example: Schema.Struct({ german: FocusedText, english: Text }),
   sections: Schema.NonEmptyArray(Schema.Struct({
     heading: Text,
     body: FocusedText,

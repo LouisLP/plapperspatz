@@ -68,6 +68,7 @@ vi.mock('virtual:content', () => {
         level: 'A1',
         status: 'draft',
         title: { german: 'An der Tür', english: 'At the door' },
+        icon: 'confetti',
         situation: 'Someone rings.',
         dialogue: [
           {

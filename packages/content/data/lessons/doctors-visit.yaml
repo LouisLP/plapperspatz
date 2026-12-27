@@ -4,6 +4,7 @@ status: draft
 title:
   german: In der Arztpraxis
   english: At the doctor's
+icon: stethoscope
 situation: You have been ill for a few days and explain your symptoms to a doctor.
 dialogue:
   - speaker: Ärztin

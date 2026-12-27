@@ -4,6 +4,7 @@ status: draft
 title:
   german: Beim Bürgeramt
   english: At the citizens' office
+icon: identification-card
 situation: You have moved into a new flat and go to the Bürgeramt to register your address.
 dialogue:
   - speaker: Du

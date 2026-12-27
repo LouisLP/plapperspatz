@@ -3,6 +3,9 @@ level: B1
 status: draft
 title: Clauses with weil, wenn and dass
 summary: After words like weil, wenn and dass, the conjugated verb goes to the end.
+example:
+  german: Ich übe, *weil* ich hier *wohne*.
+  english: I'm practising because I live here.
 sections:
   - heading: The verb goes to the end
     body: The word after the comma opens a new clause and sends its *verb* to the end.

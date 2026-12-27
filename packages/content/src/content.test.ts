@@ -116,6 +116,7 @@ level: A2
 status: draft
 title: The past
 summary: Talk about the past.
+example: { german: Ich *war* da., english: I was there. }
 sections:
   - heading: Forms
     body: Learn these.
@@ -140,6 +141,7 @@ id: small-talk
 level: A2
 status: draft
 title: { german: Hallo, english: Hello }
+icon: coffee
 situation: You meet someone.
 dialogue:
   - { speaker: Du, german: Hallo!, english: Hello! }

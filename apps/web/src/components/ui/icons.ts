@@ -7,6 +7,8 @@ import chat from '@phosphor-icons/core/bold/chat-circle-text-bold.svg?raw'
 import checkCircle from '@phosphor-icons/core/bold/check-circle-bold.svg?raw'
 import cloudCheck from '@phosphor-icons/core/bold/cloud-check-bold.svg?raw'
 import cloudWarning from '@phosphor-icons/core/bold/cloud-warning-bold.svg?raw'
+import coffee from '@phosphor-icons/core/bold/coffee-bold.svg?raw'
+import confetti from '@phosphor-icons/core/bold/confetti-bold.svg?raw'
 import cube from '@phosphor-icons/core/bold/cube-bold.svg?raw'
 import desktop from '@phosphor-icons/core/bold/desktop-bold.svg?raw'
 import dotsThreeCircle from '@phosphor-icons/core/bold/dots-three-circle-bold.svg?raw'
@@ -18,6 +20,7 @@ import gear from '@phosphor-icons/core/bold/gear-bold.svg?raw'
 import graduationCap from '@phosphor-icons/core/bold/graduation-cap-bold.svg?raw'
 import tap from '@phosphor-icons/core/bold/hand-tap-bold.svg?raw'
 import house from '@phosphor-icons/core/bold/house-bold.svg?raw'
+import identificationCard from '@phosphor-icons/core/bold/identification-card-bold.svg?raw'
 import lightbulb from '@phosphor-icons/core/bold/lightbulb-bold.svg?raw'
 import link from '@phosphor-icons/core/bold/link-bold.svg?raw'
 import magnifyingGlass from '@phosphor-icons/core/bold/magnifying-glass-bold.svg?raw'
@@ -32,7 +35,9 @@ import smiley from '@phosphor-icons/core/bold/smiley-bold.svg?raw'
 import smileyMeh from '@phosphor-icons/core/bold/smiley-meh-bold.svg?raw'
 import smileyWink from '@phosphor-icons/core/bold/smiley-wink-bold.svg?raw'
 import speaker from '@phosphor-icons/core/bold/speaker-high-bold.svg?raw'
+import stethoscope from '@phosphor-icons/core/bold/stethoscope-bold.svg?raw'
 import sun from '@phosphor-icons/core/bold/sun-bold.svg?raw'
+import thermometer from '@phosphor-icons/core/bold/thermometer-bold.svg?raw'
 import trash from '@phosphor-icons/core/bold/trash-bold.svg?raw'
 import warning from '@phosphor-icons/core/bold/warning-bold.svg?raw'
 import xCircle from '@phosphor-icons/core/bold/x-circle-bold.svg?raw'
@@ -47,6 +52,8 @@ export const ICONS = {
   'check-circle': checkCircle,
   'cloud-check': cloudCheck,
   'cloud-warning': cloudWarning,
+  coffee,
+  confetti,
   cube,
   desktop,
   'dots-three-circle': dotsThreeCircle,
@@ -57,6 +64,7 @@ export const ICONS = {
   gear,
   'graduation-cap': graduationCap,
   house,
+  'identification-card': identificationCard,
   lightbulb,
   link,
   'magnifying-glass': magnifyingGlass,
@@ -71,8 +79,10 @@ export const ICONS = {
   'smiley-meh': smileyMeh,
   'smiley-wink': smileyWink,
   speaker,
+  stethoscope,
   sun,
   tap,
+  thermometer,
   trash,
   warning,
   'x-circle': xCircle,
