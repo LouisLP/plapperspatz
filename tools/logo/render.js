@@ -8,6 +8,7 @@ import { pathToFileURL } from 'node:url'
 import sharp from 'sharp'
 import { poses } from './poses.js'
 
+const MASCOT_POSES = ['right', 'wrong', 'lost', 'asleep']
 const PAGE = '#fbf6ee'
 const CLEAR = '#0000'
 const here = import.meta.dirname
@@ -66,6 +67,12 @@ function render(wanted) {
   return Promise.all(images.map(image => sharp(image).trim({ background: CLEAR, threshold: 1 }).png().toBuffer()))
 }
 
+function picture(image, size) {
+  return sharp(image)
+    .resize(size, size, { fit: 'contain', background: CLEAR })
+    .webp({ quality: 82 })
+}
+
 async function icon(image, size, fill, background) {
   const inner = Math.round(size * fill)
   const bird = await sharp(image).resize(inner, inner, { fit: 'contain', background: CLEAR }).toBuffer()
@@ -111,11 +118,12 @@ async function renderPreviews(names) {
 }
 
 async function renderAssets() {
-  const [logo] = await render([poses.logo])
-  await sharp(logo)
-    .resize(528, 528, { fit: 'contain', background: CLEAR })
-    .webp({ quality: 82 })
-    .toFile(join(assets, 'sparrow.webp'))
+  const [logo, ...mascots] = await render([
+    poses.logo,
+    ...MASCOT_POSES.map(name => poses[name]),
+  ])
+  await picture(logo, 528).toFile(join(assets, 'sparrow.webp'))
+  await Promise.all(mascots.map((image, index) => picture(image, 352).toFile(join(assets, `sparrow-${MASCOT_POSES[index]}.webp`))))
 
   const icons = [
     ['favicon.png', await icon(await face(logo), 64, 1, CLEAR)],

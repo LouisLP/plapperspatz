@@ -4,6 +4,7 @@ import type { AnswerCheck } from '@plapperspatz/core'
 import { checkAnswer } from '@plapperspatz/core'
 import { computed, shallowRef, useId, useTemplateRef, watch } from 'vue'
 import GermanField from './GermanField.vue'
+import SparrowImage from './SparrowImage.vue'
 import SpokenGerman from './SpokenGerman.vue'
 import UiButton from './ui/UiButton.vue'
 import UiIcon from './ui/UiIcon.vue'
@@ -54,30 +55,35 @@ function retry(): void {
     </label>
     <GermanField :id="id" ref="field" v-model="typed" :sentence="exercise.kind === 'build'" />
     <div role="status">
-      <template v-if="result?.correct">
-        <SpokenGerman :german="solution">
-          <p><UiIcon name="check-circle" /> <strong>Correct!</strong> <span lang="de">{{ expected }}</span></p>
-        </SpokenGerman>
-        <p v-if="result.miscapitalised.length > 0">
-          Watch the capitalisation: <span lang="de">{{ result.miscapitalised.join(', ') }}</span>
-        </p>
-      </template>
-      <template v-else-if="result">
-        <SpokenGerman :german="solution">
-          <p><UiIcon name="x-circle" /> <strong>Not quite.</strong> Expected: <span lang="de">{{ expected }}</span></p>
-        </SpokenGerman>
-        <p>
-          Your answer, corrected:
-          <span lang="de">
-            <template v-for="({ kind, text }, index) in result.parts" :key="index">
-              <del v-if="kind === 'extra'">{{ text }}</del>
-              <ins v-else-if="kind === 'missing'">{{ text }}</ins>
-              <template v-else>{{ text }}</template>
-              {{ ' ' }}
-            </template>
-          </span>
-        </p>
-      </template>
+      <div v-if="result" class="result">
+        <SparrowImage :pose="result.correct ? 'right' : 'wrong'" :size="80" />
+        <div>
+          <template v-if="result.correct">
+            <SpokenGerman :german="solution">
+              <p><UiIcon name="check-circle" /> <strong>Correct!</strong> <span lang="de">{{ expected }}</span></p>
+            </SpokenGerman>
+            <p v-if="result.miscapitalised.length > 0">
+              Watch the capitalisation: <span lang="de">{{ result.miscapitalised.join(', ') }}</span>
+            </p>
+          </template>
+          <template v-else>
+            <SpokenGerman :german="solution">
+              <p><UiIcon name="x-circle" /> <strong>Not quite.</strong> Expected: <span lang="de">{{ expected }}</span></p>
+            </SpokenGerman>
+            <p>
+              Your answer, corrected:
+              <span lang="de">
+                <template v-for="({ kind, text }, index) in result.parts" :key="index">
+                  <del v-if="kind === 'extra'">{{ text }}</del>
+                  <ins v-else-if="kind === 'missing'">{{ text }}</ins>
+                  <template v-else>{{ text }}</template>
+                  {{ ' ' }}
+                </template>
+              </span>
+            </p>
+          </template>
+        </div>
+      </div>
     </div>
     <div class="actions">
       <UiButton type="submit">
@@ -119,6 +125,13 @@ ins {
 
 del {
   color: var(--color-text-muted);
+}
+
+.result {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--gap-stack);
 }
 
 .actions {

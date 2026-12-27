@@ -138,6 +138,7 @@ describe('a session', () => {
       await answer('4')
     }
     await waitForText('That\'s it for today')
+    expect(app.get('.hero img').attributes('src')).toContain('sparrow-asleep')
     expect(app.get('.hero a').attributes('href')).toContain('/lessons/saying-goodbye')
   })
 
@@ -180,6 +181,10 @@ describe('finishing a lesson', () => {
     await openExercises()
     await submit(0, 'Bis morgen, Jonas')
     expect(exercise(0).text()).toContain('Not quite')
+    expect(exercise(0).get('img').attributes()).toMatchObject({
+      src: expect.stringContaining('sparrow-wrong'),
+      alt: '',
+    })
     expect(exercise(0).findAll('del').map(part => part.text())).toEqual(['morgen,'])
     expect(exercise(0).findAll('ins').map(part => part.text())).toEqual(['bald,'])
 
@@ -189,6 +194,7 @@ describe('finishing a lesson', () => {
 
     await submit(0, 'bis bald, jonas')
     expect(exercise(0).text()).toContain('Correct!')
+    expect(exercise(0).get('img').attributes('src')).toContain('sparrow-right')
     expect(exercise(0).text()).toContain('Watch the capitalisation: Bis, Jonas')
     expect(await storedReviews()).toEqual([])
   })
