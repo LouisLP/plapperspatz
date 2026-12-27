@@ -17,6 +17,7 @@ const { title, intro } = defineProps<{ title: string, intro: string }>()
 <style scoped>
 .page {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--gap-stack);
 }
 

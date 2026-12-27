@@ -22,6 +22,12 @@ export const router = createRouter({
       component: () => import('./views/ReferenceView.vue'),
     },
     {
+      path: '/reference/:id',
+      name: 'reference-page',
+      component: () => import('./views/ReferencePageView.vue'),
+      props: true,
+    },
+    {
       path: '/:path(.*)*',
       redirect: { name: 'today' },
     },
