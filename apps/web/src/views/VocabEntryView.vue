@@ -77,6 +77,7 @@ const lessons = computed(() => content.lessons.filter(lesson => lesson.vocab.inc
 
 .details {
   margin-top: var(--gap-stack);
+  overflow-wrap: anywhere;
 }
 
 dt,

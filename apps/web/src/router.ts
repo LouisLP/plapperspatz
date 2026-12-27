@@ -7,6 +7,11 @@ export const router = createRouter({
   routes: [
     { path: '/', name: 'today', component: TodayView },
     {
+      path: '/session',
+      name: 'session',
+      component: () => import('./views/SessionView.vue'),
+    },
+    {
       path: '/lessons',
       name: 'lessons',
       component: () => import('./views/LessonsView.vue'),

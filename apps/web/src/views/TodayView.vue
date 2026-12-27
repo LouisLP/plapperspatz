@@ -1,25 +1,45 @@
 <script setup lang="ts">
-import content from 'virtual:content'
+import { onBeforeUnmount, onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import PageStack from '@/components/PageStack.vue'
+import StorageProblem from '@/components/StorageProblem.vue'
 import UiButton from '@/components/ui/UiButton.vue'
+import { useSession } from '@/composables/useSession.ts'
 
 const sparrow = `${import.meta.env.BASE_URL}sparrow.svg`
+
+const { state, load } = useSession()
+
+function loadWhenVisible(): void {
+  if (document.visibilityState === 'visible')
+    void load()
+}
+
+onMounted(() => {
+  void load()
+  document.addEventListener('visibilitychange', loadWhenVisible)
+})
+
+onBeforeUnmount(() => document.removeEventListener('visibilitychange', loadWhenVisible))
 </script>
 
 <template>
-  <PageStack title="Hallo!" intro="Daily sessions are on their way. Until then, have a look around.">
+  <PageStack title="Hallo!" intro="A few cards a day keep your German chattering.">
     <div class="hero">
       <img :src="sparrow" alt="A small brown sparrow, chattering" width="176" height="176">
-      <p>
-        {{ content.vocab.length }} words, {{ content.lessons.length }} lesson and
-        {{ content.references.length }} reference page so far.
-      </p>
-      <UiButton as-child>
-        <RouterLink :to="{ name: 'vocab' }">
-          Browse vocab
-        </RouterLink>
-      </UiButton>
+      <StorageProblem v-if="state.status === 'failed'" />
+      <template v-else-if="state.status === 'ready' && state.queue.length > 0">
+        <h2>{{ state.queue.length }} {{ state.queue.length === 1 ? 'card is' : 'cards are' }} waiting</h2>
+        <UiButton as-child>
+          <RouterLink :to="{ name: 'session' }">
+            Start session
+          </RouterLink>
+        </UiButton>
+      </template>
+      <template v-else-if="state.status === 'ready'">
+        <h2>That's it for today</h2>
+        <p>Your cards will be back when it's time to see them again. Bis bald!</p>
+      </template>
     </div>
   </PageStack>
 </template>

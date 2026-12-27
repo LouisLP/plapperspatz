@@ -13,6 +13,8 @@ const { vocab } = defineProps<{ vocab: Vocab }>()
 <style scoped>
 .term {
   font-weight: 800;
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 
 .article[data-gender='der'] {

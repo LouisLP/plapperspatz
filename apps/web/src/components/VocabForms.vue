@@ -1,0 +1,23 @@
+<script setup lang="ts">
+import type { Vocab } from '@plapperspatz/content'
+
+const { vocab } = defineProps<{ vocab: Vocab }>()
+</script>
+
+<template>
+  <p v-if="vocab.kind === 'noun' && !vocab.plural" class="forms">
+    no plural
+  </p>
+  <p v-else-if="vocab.kind === 'noun'" class="forms" lang="de">
+    die {{ vocab.plural }}
+  </p>
+  <p v-else-if="vocab.kind === 'verb'" class="forms" lang="de">
+    {{ vocab.perfect }}
+  </p>
+</template>
+
+<style scoped>
+.forms {
+  color: var(--color-text-muted);
+}
+</style>

@@ -1,0 +1,63 @@
+<script setup lang="ts">
+import { watch } from 'vue'
+import { RouterLink, useRouter } from 'vue-router'
+import FlashCard from '@/components/FlashCard.vue'
+import StorageProblem from '@/components/StorageProblem.vue'
+import { useSession } from '@/composables/useSession.ts'
+
+const { state, load, rate } = useSession()
+const router = useRouter()
+
+void load()
+
+watch(state, (current) => {
+  if (current.status === 'ready' && current.queue.length === 0)
+    void router.replace({ name: 'today' })
+})
+</script>
+
+<template>
+  <section class="session">
+    <h1 class="heading">
+      Session
+    </h1>
+    <StorageProblem v-if="state.status === 'failed'" />
+    <template v-else-if="state.status === 'ready' && state.queue[0]">
+      <div class="bar">
+        <span>{{ state.queue.length }} to go</span>
+        <RouterLink :to="{ name: 'today' }">
+          Stop for now
+        </RouterLink>
+      </div>
+      <FlashCard
+        :key="state.log.length"
+        :vocab="state.queue[0]"
+        @rate="rate(state.queue[0], $event)"
+      />
+    </template>
+  </section>
+</template>
+
+<style scoped>
+.session {
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 1fr);
+  gap: var(--gap-stack);
+  min-height: 100%;
+}
+
+.heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--color-text-muted);
+}
+</style>
