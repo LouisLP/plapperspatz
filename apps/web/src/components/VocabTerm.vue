@@ -12,7 +12,7 @@ const { vocab } = defineProps<{ vocab: AnyVocab }>()
 
 <style scoped>
 .term {
-  font-weight: 800;
+  font-weight: 700;
   hyphens: auto;
   overflow-wrap: anywhere;
 }

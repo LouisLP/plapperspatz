@@ -1,4 +1,4 @@
-<img src="apps/web/public/sparrow.svg" alt="" width="120">
+<img src="apps/web/public/sparrow.webp" alt="" width="120">
 
 # Plapperspatz
 
@@ -19,6 +19,8 @@ pnpm check
 Lessons, vocab and reference pages are YAML files in [`packages/content/data`](packages/content/data). The build fails if one is incomplete or links to something that doesn't exist.
 
 Login and sync are optional and stay hidden until a Supabase project is configured, see [`docs/supabase.md`](docs/supabase.md).
+
+The sparrow is a 3D model in [`tools/logo`](tools/logo). `pnpm sparrow` renders the logo and icons again, and `pnpm sparrow hello lost` renders the named poses from `poses.js` into `tools/logo/out`. Both need Chrome.
 
 ## Roadmap
 

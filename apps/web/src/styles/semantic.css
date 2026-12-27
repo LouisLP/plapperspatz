@@ -17,7 +17,8 @@
   --color-die: light-dark(var(--red-700), var(--red-300));
   --color-das: light-dark(var(--green-700), var(--green-300));
 
-  --font-body: 'Nunito Variable', ui-rounded, system-ui, sans-serif;
+  --font-heading: 'DynaPuff Variable', ui-rounded, system-ui, sans-serif;
+  --font-body: 'Fredoka Variable', ui-rounded, system-ui, sans-serif;
   --text-small: var(--size-sm);
   --text-body: var(--size-md);
   --text-heading: var(--size-lg);

@@ -147,7 +147,7 @@ onMounted(focusMainAction)
 
 .prompt {
   font-size: var(--text-title);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.2;
 }
 

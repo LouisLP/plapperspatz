@@ -2,7 +2,7 @@
 import { RouterLink } from 'vue-router'
 import SettingsDialog from './SettingsDialog.vue'
 
-const logo = `${import.meta.env.BASE_URL}sparrow.svg`
+const logo = `${import.meta.env.BASE_URL}sparrow.webp`
 </script>
 
 <template>
@@ -31,8 +31,9 @@ const logo = `${import.meta.env.BASE_URL}sparrow.svg`
   align-items: center;
   gap: var(--gap-inline);
   color: var(--color-text);
+  font-family: var(--font-heading);
   font-size: var(--text-heading);
-  font-weight: 800;
+  font-weight: 700;
   text-decoration: none;
 }
 </style>

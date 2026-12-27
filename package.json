@@ -17,6 +17,7 @@
     "test": "vitest run",
     "typecheck": "pnpm -r --parallel typecheck",
     "check": "pnpm run \"/^(lint|test|typecheck|build)$/\"",
+    "sparrow": "node tools/logo/render.js",
     "changeset": "changeset",
     "version": "changeset version"
   },
@@ -26,6 +27,7 @@
     "@types/node": "catalog:",
     "eslint": "catalog:",
     "eslint-plugin-format": "catalog:",
+    "sharp": "catalog:",
     "supabase": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:",
