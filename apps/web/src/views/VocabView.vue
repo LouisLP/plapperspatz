@@ -3,6 +3,7 @@ import { LEVELS } from '@plapperspatz/core'
 import content from 'virtual:content'
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
+import LevelHeading from '@/components/LevelHeading.vue'
 import PageStack from '@/components/PageStack.vue'
 import SparrowImage from '@/components/SparrowImage.vue'
 import StorageProblem from '@/components/StorageProblem.vue'
@@ -39,11 +40,11 @@ const results = computed(() => vocabs.value.filter(vocab =>
 
 const groups = computed(() => [
   {
-    title: 'Your words',
+    level: 'own' as const,
     vocab: results.value.filter(vocab => vocab.status === 'own'),
   },
   ...LEVELS.map(level => ({
-    title: level,
+    level,
     vocab: results.value.filter(vocab => vocab.status !== 'own' && vocab.level === level),
   })),
 ].filter(({ vocab }) => vocab.length > 0))
@@ -71,8 +72,8 @@ const groups = computed(() => [
           Clear search and filters
         </UiButton>
       </div>
-      <section v-for="{ title, vocab } in groups" :key="title" class="level">
-        <h2>{{ title }}</h2>
+      <section v-for="{ level, vocab } in groups" :key="level" class="level">
+        <LevelHeading :level="level" />
         <VocabList :vocab="vocab" />
       </section>
     </div>
