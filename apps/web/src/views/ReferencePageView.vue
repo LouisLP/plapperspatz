@@ -22,7 +22,7 @@ const lesson = computed(() => content.lessons.find(entry => entry.id === route.q
         Back to lesson
       </RouterLink>
     </p>
-    <EntryTags :level="page.level" :status="page.status" />
+    <EntryTags :entry="page" />
     <section v-for="{ heading, body, table } in page.sections" :key="heading" class="section">
       <h2>{{ heading }}</h2>
       <p>{{ body }}</p>

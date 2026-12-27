@@ -1,4 +1,4 @@
-import type { Vocab } from '@plapperspatz/content'
+import type { AnyVocab } from './anyVocab.ts'
 
 const SPELLINGS: Readonly<Record<string, string>> = {
   a: '[aä]',
@@ -18,7 +18,7 @@ function toPattern(word: string): RegExp {
   return new RegExp(escaped.replace(/[aou]e|[aou]/g, letters => SPELLINGS[letters] ?? letters))
 }
 
-function searchableText(vocab: Vocab): string {
+function searchableText(vocab: AnyVocab): string {
   const word = `${vocab.german} ${vocab.english}`
   switch (vocab.kind) {
     case 'noun':
@@ -30,7 +30,7 @@ function searchableText(vocab: Vocab): string {
   }
 }
 
-export function matchesSearch(vocab: Vocab, search: string): boolean {
+export function matchesSearch(vocab: AnyVocab, search: string): boolean {
   const text = normalise(searchableText(vocab))
   return normalise(search)
     .split(/\s+/)

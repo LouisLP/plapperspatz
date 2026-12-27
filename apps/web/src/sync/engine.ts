@@ -6,7 +6,7 @@ import { createClient, isAuthRetryableFetchError } from '@supabase/supabase-js'
 import { Effect, Queue, Result } from 'effect'
 import { markSynced, readPosition, readUnsynced, savePulled, switchAccount } from '@/storage.ts'
 import { DeviceStorageFailed, LoggedOut, Refused, Unreachable, Unreadable } from './errors.ts'
-import { finishedLessonLog, reviewLog } from './logs.ts'
+import { finishedLessonLog, ownWordLog, reviewLog } from './logs.ts'
 
 const BATCH_SIZE = 500
 const REQUEST_TIMEOUT = '20 seconds'
@@ -139,8 +139,10 @@ export function startEngine(url: string, key: string, { onState, onPulled }: Syn
     yield* onDevice(() => switchAccount(userId))
     yield* push(client, reviewLog)
     yield* push(client, finishedLessonLog)
+    yield* push(client, ownWordLog)
     yield* pull(client, reviewLog, onPulled)
     yield* pull(client, finishedLessonLog, onPulled)
+    yield* pull(client, ownWordLog, onPulled)
   })
 
   Effect.runFork(Effect.gen(function* () {

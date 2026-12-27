@@ -27,6 +27,7 @@ The publishable key is public by design: row-level security protects the rows. T
 ```sh
 curl "$VITE_SUPABASE_URL/rest/v1/reviews?select=*" -H "apikey: $VITE_SUPABASE_PUBLISHABLE_KEY"
 curl "$VITE_SUPABASE_URL/rest/v1/finished_lessons?select=*" -H "apikey: $VITE_SUPABASE_PUBLISHABLE_KEY"
+curl "$VITE_SUPABASE_URL/rest/v1/own_words?select=*" -H "apikey: $VITE_SUPABASE_PUBLISHABLE_KEY"
 ```
 
-Both must answer `permission denied` and no rows.
+All must answer `permission denied` and no rows.

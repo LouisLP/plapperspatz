@@ -1,4 +1,4 @@
-import type { Vocab } from '@plapperspatz/content'
+import type { AnyVocab } from './anyVocab.ts'
 
 export const KINDS = [
   'noun',
@@ -7,7 +7,8 @@ export const KINDS = [
   'adverb',
   'connector',
   'phrase',
-] as const satisfies ReadonlyArray<Vocab['kind']>
+  'other',
+] as const satisfies ReadonlyArray<AnyVocab['kind']>
 
 export const KIND_LABELS: Readonly<Record<typeof KINDS[number], string>> = {
   noun: 'Noun',
@@ -16,4 +17,5 @@ export const KIND_LABELS: Readonly<Record<typeof KINDS[number], string>> = {
   adverb: 'Adverb',
   connector: 'Connector',
   phrase: 'Phrase',
+  other: 'Other',
 }

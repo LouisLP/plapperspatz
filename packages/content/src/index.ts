@@ -1,1 +1,1 @@
-export type { Content, Exercise, Gender, Lesson, Reference, Status, Vocab } from './schema.ts'
+export type { Content, Exercise, Lesson, Reference, Status, Vocab } from './schema.ts'

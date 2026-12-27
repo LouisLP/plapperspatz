@@ -1,9 +1,9 @@
-import { LEVELS } from '@plapperspatz/core'
+import { GENDERS, LEVELS } from '@plapperspatz/core'
 import { Schema } from 'effect'
 
 const Id = Schema.String.pipe(Schema.check(Schema.isPattern(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)))
 const Text = Schema.NonEmptyString
-const Gender = Schema.Literals(['der', 'die', 'das'])
+const Gender = Schema.Literals(GENDERS)
 const Status = Schema.Literals(['draft', 'reviewed'])
 
 const Translated = Schema.Struct({ german: Text, english: Text })
@@ -91,7 +91,6 @@ export const Reference = Schema.Struct({
 
 export const VocabFile = Schema.NonEmptyArray(Vocab)
 
-export type Gender = typeof Gender.Type
 export type Status = typeof Status.Type
 export type Vocab = typeof Vocab.Type
 export type Exercise = typeof Exercise.Type

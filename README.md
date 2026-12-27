@@ -26,7 +26,7 @@ Login and sync are optional and stay hidden until a Supabase project is configur
 - [ ] Learning loop: flashcards, daily session, lesson player
 - [ ] Starter content
 - [x] Login and sync
-- [ ] Your own words
+- [x] Your own words
 
 ## Licence
 

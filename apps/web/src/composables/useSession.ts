@@ -1,44 +1,55 @@
-import type { Lesson, Vocab } from '@plapperspatz/content'
-import type { Direction, FinishedLesson, Rating, Review } from '@plapperspatz/core'
-import { mergeReviews, nextLesson, planToday, vocabFromFinished } from '@plapperspatz/core'
+import type { Lesson } from '@plapperspatz/content'
+import type { Direction, FinishedLesson, OwnVocab, Rating, Review } from '@plapperspatz/core'
+import type { AnyVocab } from '@/vocab/anyVocab.ts'
+import { currentOwnVocab, mergeReviews, nextLesson, planToday, vocabFromFinished } from '@plapperspatz/core'
 import content from 'virtual:content'
 import { readonly, shallowRef, watch } from 'vue'
-import { addReview, readFinishedLessons, readReviews } from '@/storage.ts'
+import { addReview, readFinishedLessons, readOwnWordChanges, readReviews } from '@/storage.ts'
 import { useSync } from '@/sync/useSync.ts'
 import { useLimits } from './useLimits.ts'
 
 interface SessionCard {
-  readonly vocab: Vocab
+  readonly vocab: AnyVocab
   readonly direction: Direction
 }
 
-type SessionState
-  = | { readonly status: 'loading' | 'failed' }
-    | {
-      readonly status: 'ready'
-      readonly log: readonly Review[]
-      readonly finished: readonly FinishedLesson[]
-      readonly queue: readonly SessionCard[]
-      readonly postponed: number
-      readonly lesson: Lesson | undefined
-    }
+interface Progress {
+  readonly log: readonly Review[]
+  readonly finished: readonly FinishedLesson[]
+  readonly ownVocab: readonly OwnVocab[]
+}
 
-const vocabById = new Map(content.vocab.map(vocab => [vocab.id, vocab]))
+interface ReadySession extends Progress {
+  readonly status: 'ready'
+  readonly queue: readonly SessionCard[]
+  readonly postponed: number
+  readonly lesson: Lesson | undefined
+}
+
+type SessionState = { readonly status: 'loading' | 'failed' } | ReadySession
 
 const { limits } = useLimits()
 const { pulls, requestSync } = useSync()
 
 const state = shallowRef<SessionState>({ status: 'loading' })
 
-function show(log: readonly Review[], finished: readonly FinishedLesson[]): void {
+function show({ log, finished, ownVocab }: Progress): void {
+  const vocabById = new Map<string, AnyVocab>([
+    ...ownVocab,
+    ...content.vocab,
+  ].map(vocab => [vocab.id, vocab]))
   const { cards, postponed } = planToday(log, [
     ...vocabById.keys(),
-  ], vocabFromFinished(content.lessons, finished), new Date(), limits.value)
+  ], [
+    ...ownVocab.map(({ id }) => id),
+    ...vocabFromFinished(content.lessons, finished),
+  ], new Date(), limits.value)
 
   state.value = {
     status: 'ready',
     log,
     finished,
+    ownVocab,
     postponed,
     lesson: nextLesson(content.lessons, finished),
     queue: cards
@@ -55,7 +66,7 @@ function show(log: readonly Review[], finished: readonly FinishedLesson[]): void
 
 watch(limits, () => {
   if (state.value.status === 'ready')
-    show(state.value.log, state.value.finished)
+    show(state.value)
 })
 
 function shownLog(): readonly Review[] {
@@ -66,11 +77,16 @@ function shownLog(): readonly Review[] {
 
 async function load(): Promise<void> {
   try {
-    const [stored, finished] = await Promise.all([
+    const [stored, finished, ownWordChanges] = await Promise.all([
       readReviews(),
       readFinishedLessons(),
+      readOwnWordChanges(),
     ])
-    show(mergeReviews(stored, shownLog()), finished)
+    show({
+      log: mergeReviews(stored, shownLog()),
+      finished,
+      ownVocab: currentOwnVocab(ownWordChanges),
+    })
   }
   catch {
     state.value = { status: 'failed' }
@@ -83,7 +99,7 @@ async function rate({ vocab, direction }: SessionCard, rating: Rating): Promise<
   if (state.value.status !== 'ready')
     return
 
-  const { finished } = state.value
+  const { finished, ownVocab } = state.value
   const review: Review = {
     id: crypto.randomUUID(),
     vocabId: vocab.id,
@@ -94,7 +110,11 @@ async function rate({ vocab, direction }: SessionCard, rating: Rating): Promise<
 
   try {
     await addReview(review)
-    show(mergeReviews(shownLog(), [review]), finished)
+    show({
+      log: mergeReviews(shownLog(), [review]),
+      finished,
+      ownVocab,
+    })
     requestSync()
   }
   catch {
