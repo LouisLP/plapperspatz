@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Lesson } from '@plapperspatz/content'
 import { ref } from 'vue'
-import SpokenGerman from './SpokenGerman.vue'
+import GermanSentence from './GermanSentence.vue'
 import UiButton from './ui/UiButton.vue'
 import UiIcon from './ui/UiIcon.vue'
 
@@ -23,11 +23,7 @@ const translated = ref(false)
         <p class="speaker" lang="de">
           {{ speaker }}
         </p>
-        <SpokenGerman :german="german">
-          <p lang="de">
-            {{ german }}
-          </p>
-        </SpokenGerman>
+        <GermanSentence :german="german" />
         <p v-if="translated" class="translation">
           {{ english }}
         </p>

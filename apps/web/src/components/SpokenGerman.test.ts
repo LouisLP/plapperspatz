@@ -52,11 +52,18 @@ const appointment: Vocab = {
   gender: 'der',
   plural: 'Termine',
   english: 'appointment',
-  example: { german: 'Ich habe einen Termin.', english: 'I have an appointment.' },
+  example: {
+    german: ['Ich habe einen Termin.'],
+    english: 'I have an appointment.',
+  },
 }
 
 const lines = [
-  { speaker: 'Mia', german: 'Guten Tag!', english: 'Hello!' },
+  {
+    speaker: 'Mia',
+    german: ['Guten Tag!'],
+    english: 'Hello!',
+  },
 ] as const
 
 describe('hearing the German', () => {
@@ -69,7 +76,7 @@ describe('hearing the German', () => {
 
   it('speaks a noun with its article and the example on a recognise card', async () => {
     wrapper = mount(FlashCard, {
-      props: { vocab: appointment, direction: 'recognise' },
+      props: { vocab: appointment, direction: 'recognise', concealed: [] },
     })
     expect(listenButtons()).toHaveLength(1)
 
@@ -82,7 +89,7 @@ describe('hearing the German', () => {
 
   it('offers audio on a produce card only after flipping', async () => {
     wrapper = mount(FlashCard, {
-      props: { vocab: appointment, direction: 'produce' },
+      props: { vocab: appointment, direction: 'produce', concealed: [] },
     })
     expect(listenButtons()).toHaveLength(0)
 

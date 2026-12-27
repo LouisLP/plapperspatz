@@ -7,7 +7,10 @@ import { router } from '@/router.ts'
 vi.mock('virtual:content', () => {
   const shared = {
     status: 'draft',
-    example: { german: 'Ein Beispiel.', english: 'An example.' },
+    example: {
+      german: ['Ein Beispiel.'],
+      english: 'An example.',
+    },
   } as const
   const content: Content = {
     vocab: [
@@ -49,7 +52,11 @@ vi.mock('virtual:content', () => {
         title: { german: 'An der Tür', english: 'At the door' },
         situation: 'Someone rings.',
         dialogue: [
-          { speaker: 'Du', german: 'Hallo!', english: 'Hello!' },
+          {
+            speaker: 'Du',
+            german: ['Hallo!'],
+            english: 'Hello!',
+          },
         ],
         vocab: ['tuer'],
         grammar: { explanation: 'None.', reference: 'none' },

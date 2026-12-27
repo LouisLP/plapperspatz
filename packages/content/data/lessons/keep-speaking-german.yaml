@@ -7,25 +7,25 @@ title:
 situation: You order in a café, the waiter switches to English, and you want to carry on in German.
 dialogue:
   - speaker: Du
-    german: Hallo, ich hätte gern einen Kaffee und ein … Moment, mir fällt das Wort nicht ein.
+    german: Hallo, ich hätte gern einen Kaffee und ein … Moment, [mir fällt das Wort nicht ein](mir-faellt-das-wort-nicht-ein).
     english: Hello, I'd like a coffee and a … hang on, I can't think of the word.
   - speaker: Kellner
     german: No problem, we can speak English!
     english: No problem, we can speak English!
   - speaker: Du
-    german: Danke, das ist nett. Aber können wir Deutsch sprechen? Ich möchte üben, weil ich hier wohne.
+    german: Danke, das ist nett. Aber [können wir Deutsch sprechen](koennen-wir-deutsch-sprechen)? Ich möchte [üben](ueben), [weil](weil) ich hier wohne.
     english: Thanks, that's kind. But can we speak German? I want to practise because I live here.
   - speaker: Kellner
     german: Ach so, klar! Was möchten Sie denn zum Kaffee?
     english: Oh, I see, of course! What would you like with your coffee?
   - speaker: Du
-    german: Das da vorne. Wie sagt man das auf Deutsch?
+    german: Das da vorne. [Wie sagt man das auf Deutsch](wie-sagt-man-das-auf-deutsch)?
     english: That one at the front. How do you say that in German?
   - speaker: Kellner
     german: Das ist ein Streuselkuchen. Möchten Sie ihn hier essen oder mitnehmen?
     english: That's a crumble cake. Would you like to eat it here or take it away?
   - speaker: Du
-    german: Entschuldigung, das habe ich nicht verstanden. Etwas langsamer, bitte.
+    german: Entschuldigung, [das habe ich nicht verstanden](das-habe-ich-nicht-verstanden). [Etwas langsamer, bitte](etwas-langsamer-bitte).
     english: Sorry, I didn't understand that. A bit slower, please.
   - speaker: Kellner
     german: Gern. Essen Sie hier, oder möchten Sie den Kuchen mitnehmen?

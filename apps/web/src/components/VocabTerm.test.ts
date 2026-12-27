@@ -8,7 +8,10 @@ const shared = {
   level: 'A2',
   status: 'draft',
   english: 'heating',
-  example: { german: 'Die Heizung ist kalt.', english: 'The heating is cold.' },
+  example: {
+    german: ['Die Heizung ist kalt.'],
+    english: 'The heating is cold.',
+  },
 } as const
 
 function textOf(vocab: Vocab): string {

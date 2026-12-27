@@ -33,6 +33,7 @@ watch(state, (current) => {
         :key="`${state.log.length}:${state.queue[0].direction}:${state.queue[0].vocab.id}`"
         :vocab="state.queue[0].vocab"
         :direction="state.queue[0].direction"
+        :concealed="state.queue.map(({ vocab }) => vocab.id)"
         @rate="rate(state.queue[0], $event)"
       />
     </template>

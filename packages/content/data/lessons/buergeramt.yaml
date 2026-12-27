@@ -7,28 +7,28 @@ title:
 situation: You have moved into a new flat and go to the Bürgeramt to register your address.
 dialogue:
   - speaker: Du
-    german: Guten Morgen. Ich habe um zehn einen Termin.
+    german: Guten Morgen. [Ich habe um zehn einen Termin](ich-habe-um-zehn-einen-termin).
     english: Good morning. I have an appointment at ten.
   - speaker: Mitarbeiterin
     german: Guten Morgen. Worum geht es denn?
     english: Good morning. What is it about?
   - speaker: Du
-    german: Ich bin umgezogen und möchte mich anmelden.
+    german: Ich bin [umgezogen](umziehen) und möchte [mich anmelden](sich-anmelden).
     english: I've moved and would like to register.
   - speaker: Mitarbeiterin
-    german: Haben Sie Ihren Ausweis und die Wohnungsgeberbestätigung mitgebracht?
+    german: Haben Sie Ihren [Ausweis](ausweis) und die [Wohnungsgeberbestätigung](wohnungsgeberbestaetigung) [mitgebracht](mitbringen)?
     english: Have you brought your ID and the landlord's confirmation?
   - speaker: Du
-    german: Ja, hier bitte. Das Formular habe ich auch schon ausgefüllt.
+    german: Ja, hier bitte. Das [Formular](formular) habe ich auch schon [ausgefüllt](ausfuellen).
     english: Yes, here you are. I've already filled in the form too.
   - speaker: Mitarbeiterin
-    german: Sehr gut. Dann unterschreiben Sie bitte hier unten.
+    german: Sehr gut. Dann [unterschreiben](unterschreiben) Sie bitte hier unten.
     english: Very good. Then please sign down here.
   - speaker: Du
     german: Gern. Brauchen Sie sonst noch etwas?
     english: Sure. Do you need anything else?
   - speaker: Mitarbeiterin
-    german: Nein, das war's schon. Schönen Tag noch!
+    german: Nein, [das war's schon](das-wars-schon). Schönen Tag noch!
     english: No, that's it already. Have a nice day!
 vocab:
   - buergeramt

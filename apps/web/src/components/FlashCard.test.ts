@@ -8,7 +8,10 @@ import FlashCard from './FlashCard.vue'
 const shared = {
   level: 'A2',
   status: 'draft',
-  example: { german: 'Beispiel', english: 'Example' },
+  example: {
+    german: ['Beispiel'],
+    english: 'Example',
+  },
 } as const
 
 const appointment: Vocab = {
@@ -42,7 +45,7 @@ describe('a produce card', () => {
     },
   ])('asks for $vocab.english and answers with the full German', async ({ vocab, answer }) => {
     const card = mount(FlashCard, {
-      props: { vocab, direction: 'produce' },
+      props: { vocab, direction: 'produce', concealed: [] },
     })
     expect(card.get('.question').text()).toBe(vocab.english)
     expect(card.get('.answer').text()).toBe('')
@@ -54,7 +57,7 @@ describe('a produce card', () => {
 
   it('can be flagged in a new tab once flipped', async () => {
     const card = mount(FlashCard, {
-      props: { vocab: appointment, direction: 'produce' },
+      props: { vocab: appointment, direction: 'produce', concealed: [] },
     })
     expect(card.find('a').exists()).toBe(false)
 
@@ -75,7 +78,7 @@ describe('a produce card', () => {
       example: null,
     }
     const card = mount(FlashCard, {
-      props: { vocab: nonsense, direction: 'produce' },
+      props: { vocab: nonsense, direction: 'produce', concealed: [] },
     })
     await card.get('button').trigger('click')
     expect(card.get('.answer').text()).toContain('der\u00A0Quatsch')

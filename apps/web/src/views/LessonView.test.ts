@@ -1,4 +1,5 @@
 import type { VueWrapper } from '@vue/test-utils'
+import { plainText } from '@plapperspatz/content'
 import { flushPromises, mount } from '@vue/test-utils'
 import content from 'virtual:content'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -72,7 +73,7 @@ describe('lessons', () => {
   it('hides dialogue translations until asked for', async () => {
     await open(`/lessons/${lesson.id}/dialogue`)
     const { german, english } = lesson.dialogue[0]
-    expect(wrapper.text()).toContain(german)
+    expect(wrapper.text()).toContain(plainText(german))
     expect(wrapper.text()).not.toContain(english)
 
     await wrapper.get('button').trigger('click')

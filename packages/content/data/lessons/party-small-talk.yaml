@@ -10,25 +10,25 @@ dialogue:
     german: Hi, ich bin Jonas. Woher kennst du Miriam?
     english: Hi, I'm Jonas. How do you know Miriam?
   - speaker: Du
-    german: Wir haben früher zusammen in einer WG gewohnt. Und ihr, woher kennt ihr euch?
+    german: Wir haben früher zusammen in einer [WG](wg) gewohnt. Und ihr, [woher kennt ihr euch](woher-kennt-ihr-euch)?
     english: We used to live together in a shared flat. And you two, how do you know each other?
   - speaker: Jonas
-    german: Wir haben uns beim Sport kennengelernt. Wohnst du auch hier in der Nähe?
+    german: Wir haben uns beim Sport [kennengelernt](kennenlernen). Wohnst du auch hier in der Nähe?
     english: We met through sport. Do you live around here too?
   - speaker: Du
-    german: Ja, ich bin gerade erst umgezogen. Und was machst du so?
+    german: Ja, ich bin gerade erst [umgezogen](umziehen). Und [was machst du so](was-machst-du-so)?
     english: Yes, I've only just moved. And what do you do?
   - speaker: Jonas
-    german: Ich bin Lehrer. Und selbst?
+    german: Ich bin Lehrer. [Und selbst](und-selbst)?
     english: I'm a teacher. And you?
   - speaker: Du
-    german: Ich arbeite in einem Café. Der Kuchen da drüben ist übrigens von mir.
+    german: Ich arbeite in einem Café. Der Kuchen da drüben ist [übrigens](uebrigens) von mir.
     english: I work in a café. The cake over there is mine, by the way.
   - speaker: Jonas
-    german: Echt? Der ist super! Ich hol mir mal was zu trinken. Willst du auch was?
+    german: Echt? Der ist super! [Ich hol mir mal was zu trinken](ich-hol-mir-was-zu-trinken). Willst du auch was?
     english: Really? It's great! I'm just going to get myself a drink. Do you want something too?
   - speaker: Du
-    german: Gern, ich komme mit. Schön, dich kennenzulernen!
+    german: Gern, ich komme mit. [Schön, dich kennenzulernen](schoen-dich-kennenzulernen)!
     english: Sure, I'll come with you. Nice to meet you!
 vocab:
   - wg

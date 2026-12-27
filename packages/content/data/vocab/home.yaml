@@ -7,7 +7,7 @@
   plural: Heizungen
   english: heating, radiator
   example:
-    german: Die Heizung wird nicht warm.
+    german: Die [Heizung](heizung) wird nicht warm.
     english: The heating isn't getting warm.
 
 - id: hausverwaltung
@@ -19,7 +19,7 @@
   plural: Hausverwaltungen
   english: property management
   example:
-    german: Ich habe der Hausverwaltung schon zweimal geschrieben.
+    german: Ich habe der [Hausverwaltung](hausverwaltung) schon zweimal geschrieben.
     english: I've already written to the property management twice.
 
 - id: termin
@@ -31,7 +31,7 @@
   plural: Termine
   english: appointment
   example:
-    german: Wann hätten Sie einen Termin frei?
+    german: Wann hätten Sie einen [Termin](termin) frei?
     english: When would you have an appointment available?
 
 - id: vorbeikommen
@@ -42,7 +42,7 @@
   perfect: ist vorbeigekommen
   english: to come by, to drop in
   example:
-    german: Der Techniker kommt morgen vorbei.
+    german: Der Techniker [kommt](vorbeikommen) morgen [vorbei](vorbeikommen).
     english: The technician is coming by tomorrow.
 
 - id: sich-kuemmern-um
@@ -53,7 +53,7 @@
   perfect: hat sich gekümmert
   english: to take care of (+ accusative)
   example:
-    german: Ich kümmere mich sofort darum.
+    german: Ich [kümmere mich](sich-kuemmern-um) sofort [darum](sich-kuemmern-um).
     english: I'll take care of it right away.
 
 - id: seit-gestern
@@ -63,5 +63,5 @@
   german: seit gestern
   english: since yesterday
   example:
-    german: Seit gestern haben wir kein warmes Wasser.
+    german: '[Seit gestern](seit-gestern) haben wir kein warmes Wasser.'
     english: We haven't had hot water since yesterday.

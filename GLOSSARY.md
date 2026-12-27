@@ -8,6 +8,10 @@ A place to practise German by producing it: short lessons built around everyday 
 A single word or whole phrase worth learning, with its translation and an example sentence. It exists once, however many lessons use it.
 _Avoid_: Term, item
 
+**Mark**:
+The link from a stretch of a German sentence to the vocab it contains, so the learner can look it up there. A split verb has one mark per part.
+_Avoid_: Highlight, annotation
+
 **Own word**:
 A vocab the learner added for themselves, a word or a whole phrase. Only they can see it, and it has no level.
 _Avoid_: Custom card, private vocab

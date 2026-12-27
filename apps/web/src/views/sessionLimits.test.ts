@@ -15,7 +15,10 @@ vi.mock('virtual:content', () => {
       status: 'draft',
       german: `Wort ${index}.`,
       english: `Word ${index}.`,
-      example: { german: `Beispiel ${index}.`, english: `Example ${index}.` },
+      example: {
+        german: [`Beispiel ${index}.`],
+        english: `Example ${index}.`,
+      },
     })),
     lessons: [],
     references: [],

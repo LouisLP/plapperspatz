@@ -7,7 +7,7 @@
   plural: null
   english: cough
   example:
-    german: Der Husten wird nachts schlimmer.
+    german: Der [Husten](husten) wird nachts schlimmer.
     english: The cough gets worse at night.
 
 - id: fieber
@@ -19,7 +19,7 @@
   plural: null
   english: fever, temperature
   example:
-    german: Ich hatte gestern Abend Fieber.
+    german: Ich hatte gestern Abend [Fieber](fieber).
     english: I had a temperature last night.
 
 - id: rezept
@@ -31,7 +31,7 @@
   plural: Rezepte
   english: prescription; recipe
   example:
-    german: Brauche ich dafür ein Rezept?
+    german: Brauche ich dafür ein [Rezept](rezept)?
     english: Do I need a prescription for that?
 
 - id: versichertenkarte
@@ -43,7 +43,7 @@
   plural: Versichertenkarten
   english: health insurance card
   example:
-    german: Haben Sie Ihre Versichertenkarte dabei?
+    german: Haben Sie Ihre [Versichertenkarte](versichertenkarte) dabei?
     english: Do you have your health insurance card with you?
 
 - id: wehtun
@@ -54,7 +54,7 @@
   perfect: hat wehgetan
   english: to hurt (+ dative)
   example:
-    german: Mir tut der Rücken weh.
+    german: Mir [tut](wehtun) der Rücken [weh](wehtun).
     english: My back hurts.
 
 - id: sich-ausruhen
@@ -65,7 +65,7 @@
   perfect: hat sich ausgeruht
   english: to rest
   example:
-    german: Ruhen Sie sich ein paar Tage aus.
+    german: '[Ruhen](sich-ausruhen) Sie [sich](sich-ausruhen) ein paar Tage [aus](sich-ausruhen).'
     english: Rest for a few days.
 
 - id: krankschreiben
@@ -76,7 +76,7 @@
   perfect: hat krankgeschrieben
   english: to sign (someone) off work sick
   example:
-    german: Können Sie mich bis Freitag krankschreiben?
+    german: Können Sie mich bis Freitag [krankschreiben](krankschreiben)?
     english: Can you sign me off sick until Friday?
 
 - id: ich-habe-halsschmerzen
@@ -86,7 +86,7 @@
   german: Ich habe Halsschmerzen.
   english: I have a sore throat.
   example:
-    german: Ich habe Halsschmerzen und kann kaum schlucken.
+    german: '[Ich habe Halsschmerzen](ich-habe-halsschmerzen) und kann kaum schlucken.'
     english: I have a sore throat and can hardly swallow.
 
 - id: mir-ist-schwindelig
@@ -96,7 +96,7 @@
   german: Mir ist schwindelig.
   english: I feel dizzy.
   example:
-    german: Mir ist seit heute Morgen schwindelig.
+    german: '[Mir ist](mir-ist-schwindelig) seit heute Morgen [schwindelig](mir-ist-schwindelig).'
     english: I've been feeling dizzy since this morning.
 
 - id: mir-gehts-nicht-gut
@@ -106,7 +106,7 @@
   german: Mir geht's nicht gut.
   english: I'm not feeling well.
   example:
-    german: Ich bleibe heute zu Hause, mir geht's nicht gut.
+    german: Ich bleibe heute zu Hause, [mir geht's nicht gut](mir-gehts-nicht-gut).
     english: I'm staying at home today, I'm not feeling well.
 
 - id: gute-besserung
@@ -116,5 +116,5 @@
   german: Gute Besserung!
   english: Get well soon!
   example:
-    german: Du klingst ja schrecklich. Gute Besserung!
+    german: Du klingst ja schrecklich. [Gute Besserung](gute-besserung)!
     english: You sound terrible. Get well soon!

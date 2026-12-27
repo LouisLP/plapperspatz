@@ -7,7 +7,7 @@
   plural: Bürgerämter
   english: citizens' office, local registration office
   example:
-    german: Ich muss morgen früh zum Bürgeramt.
+    german: Ich muss morgen früh zum [Bürgeramt](buergeramt).
     english: I have to go to the citizens' office tomorrow morning.
 
 - id: anmeldung
@@ -19,7 +19,7 @@
   plural: Anmeldungen
   english: registration
   example:
-    german: Für die Anmeldung brauche ich Ihren Ausweis.
+    german: Für die [Anmeldung](anmeldung) brauche ich Ihren [Ausweis](ausweis).
     english: I need your ID for the registration.
 
 - id: formular
@@ -31,7 +31,7 @@
   plural: Formulare
   english: form
   example:
-    german: Wo finde ich das Formular?
+    german: Wo finde ich das [Formular](formular)?
     english: Where can I find the form?
 
 - id: ausweis
@@ -43,7 +43,7 @@
   plural: Ausweise
   english: ID, identity card
   example:
-    german: Kann ich bitte Ihren Ausweis sehen?
+    german: Kann ich bitte Ihren [Ausweis](ausweis) sehen?
     english: Can I see your ID, please?
 
 - id: wohnungsgeberbestaetigung
@@ -55,7 +55,7 @@
   plural: Wohnungsgeberbestätigungen
   english: landlord's confirmation that you have moved in
   example:
-    german: Die Wohnungsgeberbestätigung bekommen Sie von Ihrem Vermieter.
+    german: Die [Wohnungsgeberbestätigung](wohnungsgeberbestaetigung) bekommen Sie von Ihrem Vermieter.
     english: You get the confirmation of moving in from your landlord.
 
 - id: sich-anmelden
@@ -66,7 +66,7 @@
   perfect: hat sich angemeldet
   english: to register
   example:
-    german: Ich bin umgezogen und möchte mich anmelden.
+    german: Ich bin [umgezogen](umziehen) und möchte [mich anmelden](sich-anmelden).
     english: I've moved and would like to register.
 
 - id: ausfuellen
@@ -77,7 +77,7 @@
   perfect: hat ausgefüllt
   english: to fill in, to fill out
   example:
-    german: Füllen Sie das bitte hier aus.
+    german: '[Füllen](ausfuellen) Sie das bitte hier [aus](ausfuellen).'
     english: Please fill this in here.
 
 - id: mitbringen
@@ -88,7 +88,7 @@
   perfect: hat mitgebracht
   english: to bring along
   example:
-    german: Ich habe alle Unterlagen mitgebracht.
+    german: Ich habe alle Unterlagen [mitgebracht](mitbringen).
     english: I've brought all the documents.
 
 - id: unterschreiben
@@ -99,7 +99,7 @@
   perfect: hat unterschrieben
   english: to sign
   example:
-    german: Wo muss ich unterschreiben?
+    german: Wo muss ich [unterschreiben](unterschreiben)?
     english: Where do I have to sign?
 
 - id: ich-habe-um-zehn-einen-termin
@@ -109,7 +109,7 @@
   german: Ich habe um zehn einen Termin.
   english: I have an appointment at ten.
   example:
-    german: Guten Morgen, ich habe um zehn einen Termin.
+    german: Guten Morgen, [ich habe um zehn einen Termin](ich-habe-um-zehn-einen-termin).
     english: Good morning, I have an appointment at ten.
 
 - id: was-muss-ich-mitbringen
@@ -119,7 +119,7 @@
   german: Was muss ich mitbringen?
   english: What do I have to bring?
   example:
-    german: Ich möchte mich anmelden. Was muss ich mitbringen?
+    german: Ich möchte [mich anmelden](sich-anmelden). [Was muss ich mitbringen](was-muss-ich-mitbringen)?
     english: I'd like to register. What do I have to bring?
 
 - id: das-wars-schon
@@ -129,5 +129,5 @@
   german: Das war's schon.
   english: That's it already, that's all.
   example:
-    german: Noch eine Unterschrift, und das war's schon.
+    german: Noch eine Unterschrift, und [das war's schon](das-wars-schon).
     english: One more signature and that's it.
