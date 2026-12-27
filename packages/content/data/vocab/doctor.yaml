@@ -1,0 +1,120 @@
+- id: husten
+  kind: noun
+  level: A2
+  status: draft
+  german: Husten
+  gender: der
+  plural: null
+  english: cough
+  example:
+    german: Der Husten wird nachts schlimmer.
+    english: The cough gets worse at night.
+
+- id: fieber
+  kind: noun
+  level: A2
+  status: draft
+  german: Fieber
+  gender: das
+  plural: null
+  english: fever, temperature
+  example:
+    german: Ich hatte gestern Abend Fieber.
+    english: I had a temperature last night.
+
+- id: rezept
+  kind: noun
+  level: A2
+  status: draft
+  german: Rezept
+  gender: das
+  plural: Rezepte
+  english: prescription; recipe
+  example:
+    german: Brauche ich dafür ein Rezept?
+    english: Do I need a prescription for that?
+
+- id: versichertenkarte
+  kind: noun
+  level: B1
+  status: draft
+  german: Versichertenkarte
+  gender: die
+  plural: Versichertenkarten
+  english: health insurance card
+  example:
+    german: Haben Sie Ihre Versichertenkarte dabei?
+    english: Do you have your health insurance card with you?
+
+- id: wehtun
+  kind: verb
+  level: A2
+  status: draft
+  german: wehtun
+  perfect: hat wehgetan
+  english: to hurt (+ dative)
+  example:
+    german: Mir tut der Rücken weh.
+    english: My back hurts.
+
+- id: sich-ausruhen
+  kind: verb
+  level: A2
+  status: draft
+  german: sich ausruhen
+  perfect: hat sich ausgeruht
+  english: to rest
+  example:
+    german: Ruhen Sie sich ein paar Tage aus.
+    english: Rest for a few days.
+
+- id: krankschreiben
+  kind: verb
+  level: B1
+  status: draft
+  german: krankschreiben
+  perfect: hat krankgeschrieben
+  english: to sign (someone) off work sick
+  example:
+    german: Können Sie mich bis Freitag krankschreiben?
+    english: Can you sign me off sick until Friday?
+
+- id: ich-habe-halsschmerzen
+  kind: phrase
+  level: A2
+  status: draft
+  german: Ich habe Halsschmerzen.
+  english: I have a sore throat.
+  example:
+    german: Ich habe Halsschmerzen und kann kaum schlucken.
+    english: I have a sore throat and can hardly swallow.
+
+- id: mir-ist-schwindelig
+  kind: phrase
+  level: B1
+  status: draft
+  german: Mir ist schwindelig.
+  english: I feel dizzy.
+  example:
+    german: Mir ist seit heute Morgen schwindelig.
+    english: I've been feeling dizzy since this morning.
+
+- id: mir-gehts-nicht-gut
+  kind: phrase
+  level: A2
+  status: draft
+  german: Mir geht's nicht gut.
+  english: I'm not feeling well.
+  example:
+    german: Ich bleibe heute zu Hause, mir geht's nicht gut.
+    english: I'm staying at home today, I'm not feeling well.
+
+- id: gute-besserung
+  kind: phrase
+  level: A2
+  status: draft
+  german: Gute Besserung!
+  english: Get well soon!
+  example:
+    german: Du klingst ja schrecklich. Gute Besserung!
+    english: You sound terrible. Get well soon!

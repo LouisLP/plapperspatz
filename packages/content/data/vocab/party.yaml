@@ -1,0 +1,114 @@
+- id: wg
+  kind: noun
+  level: A2
+  status: draft
+  german: WG
+  gender: die
+  plural: WGs
+  english: shared flat, flatshare
+  example:
+    german: Wir haben früher zusammen in einer WG gewohnt.
+    english: We used to live together in a shared flat.
+
+- id: kennenlernen
+  kind: verb
+  level: A2
+  status: draft
+  german: kennenlernen
+  perfect: hat kennengelernt
+  english: to meet (for the first time), to get to know
+  example:
+    german: Wir haben uns im Urlaub kennengelernt.
+    english: We met on holiday.
+
+- id: sich-unterhalten
+  kind: verb
+  level: B1
+  status: draft
+  german: sich unterhalten
+  perfect: hat sich unterhalten
+  english: to chat, to have a conversation
+  example:
+    german: Wir haben uns den ganzen Abend unterhalten.
+    english: We chatted all evening.
+
+- id: umziehen
+  kind: verb
+  level: A2
+  status: draft
+  german: umziehen
+  perfect: ist umgezogen
+  english: to move (house)
+  example:
+    german: Ich bin vor zwei Monaten umgezogen.
+    english: I moved two months ago.
+
+- id: gemuetlich
+  kind: adjective
+  level: A2
+  status: draft
+  german: gemütlich
+  english: cosy, comfortable
+  example:
+    german: Eure Wohnung ist echt gemütlich.
+    english: Your flat is really cosy.
+
+- id: uebrigens
+  kind: adverb
+  level: B1
+  status: draft
+  german: übrigens
+  english: by the way
+  example:
+    german: Der Kuchen ist übrigens selbst gebacken.
+    english: The cake is homemade, by the way.
+
+- id: woher-kennt-ihr-euch
+  kind: phrase
+  level: A2
+  status: draft
+  german: Woher kennt ihr euch?
+  english: How do you know each other?
+  example:
+    german: Und woher kennt ihr euch? Von der Arbeit?
+    english: And how do you know each other? From work?
+
+- id: was-machst-du-so
+  kind: phrase
+  level: A2
+  status: draft
+  german: Was machst du so?
+  english: What do you do? (casual)
+  example:
+    german: Und was machst du so, wenn du nicht arbeitest?
+    english: And what do you do when you're not working?
+
+- id: und-selbst
+  kind: phrase
+  level: B1
+  status: draft
+  german: Und selbst?
+  english: And you? (returning a question)
+  example:
+    german: Mir geht's super, danke. Und selbst?
+    english: I'm great, thanks. And you?
+
+- id: ich-hol-mir-was-zu-trinken
+  kind: phrase
+  level: B1
+  status: draft
+  german: Ich hol mir mal was zu trinken.
+  english: I'm just going to get myself a drink.
+  example:
+    german: Ich hol mir mal was zu trinken. Willst du auch was?
+    english: I'm just going to get myself a drink. Do you want something too?
+
+- id: schoen-dich-kennenzulernen
+  kind: phrase
+  level: A2
+  status: draft
+  german: Schön, dich kennenzulernen.
+  english: Nice to meet you. (informal)
+  example:
+    german: Ich bin Jonas. Schön, dich kennenzulernen.
+    english: I'm Jonas. Nice to meet you.

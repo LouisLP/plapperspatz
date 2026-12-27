@@ -1,0 +1,21 @@
+id: separable-verbs
+level: A2
+status: draft
+title: Separable verbs
+summary: Verbs like anmelden and ausfüllen split in two, and the first part moves to the end.
+sections:
+  - heading: When they split
+    body: 'In a simple sentence, the prefix goes to the end: Ich fülle das Formular aus. The same happens in questions and in polite instructions: Füllen Sie das bitte aus.'
+  - heading: When they stay together
+    body: 'After a verb like müssen, können or möchte, the whole verb stands at the end in one piece: Ich muss das Formular ausfüllen. It also stays together at the end of a clause with weil, wenn or dass: Ich rufe an, wenn ich ankomme.'
+  - heading: The past participle
+    body: The ge goes between the prefix and the rest of the verb.
+    table:
+      columns: [Verb, Present, Perfect, English]
+      rows:
+        - [anmelden, ich melde mich an, ich habe mich angemeldet, to register]
+        - [ausfüllen, ich fülle aus, ich habe ausgefüllt, to fill in]
+        - [mitbringen, ich bringe mit, ich habe mitgebracht, to bring along]
+        - [vorbeikommen, ich komme vorbei, ich bin vorbeigekommen, to come by]
+  - heading: How to tell
+    body: 'Listen for the stress. Separable verbs are stressed on the prefix: ANmelden, AUSfüllen. Verbs stressed on the stem do not split and take no ge: unterSCHREIben, ich unterschreibe, ich habe unterschrieben. The prefixes be, ent, er, ge, ver and zer never split.'

@@ -1,0 +1,22 @@
+id: subordinate-clauses
+level: B1
+status: draft
+title: Clauses with weil, wenn and dass
+summary: After words like weil, wenn and dass, the conjugated verb goes to the end.
+sections:
+  - heading: The verb goes to the end
+    body: 'Compare the two sentences: Ich wohne hier. Ich lerne Deutsch, weil ich hier wohne. There is always a comma before the new clause.'
+    table:
+      columns: [Word, English, Example]
+      rows:
+        - [weil, because, 'Ich übe, weil ich hier wohne.']
+        - [wenn, 'if, when', 'Es hilft mir, wenn Sie langsam sprechen.']
+        - [dass, that, 'Ich glaube, dass ich das verstanden habe.']
+        - [ob, whether, 'Ich weiß nicht, ob das richtig ist.']
+        - [obwohl, although, 'Ich spreche Deutsch, obwohl ich Fehler mache.']
+  - heading: Two verbs
+    body: 'When there are two verbs, the conjugated one comes last: weil ich Deutsch lernen möchte, weil ich das nicht verstanden habe.'
+  - heading: Starting with the clause
+    body: 'If the clause comes first, the main verb follows directly after the comma: Wenn ich einen Fehler mache, können Sie mich gern verbessern.'
+  - heading: Denn, aber, und
+    body: 'Denn also means "because", but it does not change the word order: Ich übe, denn ich wohne hier. The same goes for und, aber and oder.'

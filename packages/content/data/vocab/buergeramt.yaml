@@ -1,0 +1,133 @@
+- id: buergeramt
+  kind: noun
+  level: A2
+  status: draft
+  german: Bürgeramt
+  gender: das
+  plural: Bürgerämter
+  english: citizens' office, local registration office
+  example:
+    german: Ich muss morgen früh zum Bürgeramt.
+    english: I have to go to the citizens' office tomorrow morning.
+
+- id: anmeldung
+  kind: noun
+  level: A2
+  status: draft
+  german: Anmeldung
+  gender: die
+  plural: Anmeldungen
+  english: registration
+  example:
+    german: Für die Anmeldung brauche ich Ihren Ausweis.
+    english: I need your ID for the registration.
+
+- id: formular
+  kind: noun
+  level: A2
+  status: draft
+  german: Formular
+  gender: das
+  plural: Formulare
+  english: form
+  example:
+    german: Wo finde ich das Formular?
+    english: Where can I find the form?
+
+- id: ausweis
+  kind: noun
+  level: A1
+  status: draft
+  german: Ausweis
+  gender: der
+  plural: Ausweise
+  english: ID, identity card
+  example:
+    german: Kann ich bitte Ihren Ausweis sehen?
+    english: Can I see your ID, please?
+
+- id: wohnungsgeberbestaetigung
+  kind: noun
+  level: B1
+  status: draft
+  german: Wohnungsgeberbestätigung
+  gender: die
+  plural: Wohnungsgeberbestätigungen
+  english: landlord's confirmation that you have moved in
+  example:
+    german: Die Wohnungsgeberbestätigung bekommen Sie von Ihrem Vermieter.
+    english: You get the confirmation of moving in from your landlord.
+
+- id: sich-anmelden
+  kind: verb
+  level: A2
+  status: draft
+  german: sich anmelden
+  perfect: hat sich angemeldet
+  english: to register
+  example:
+    german: Ich bin umgezogen und möchte mich anmelden.
+    english: I've moved and would like to register.
+
+- id: ausfuellen
+  kind: verb
+  level: A2
+  status: draft
+  german: ausfüllen
+  perfect: hat ausgefüllt
+  english: to fill in, to fill out
+  example:
+    german: Füllen Sie das bitte hier aus.
+    english: Please fill this in here.
+
+- id: mitbringen
+  kind: verb
+  level: A2
+  status: draft
+  german: mitbringen
+  perfect: hat mitgebracht
+  english: to bring along
+  example:
+    german: Ich habe alle Unterlagen mitgebracht.
+    english: I've brought all the documents.
+
+- id: unterschreiben
+  kind: verb
+  level: A2
+  status: draft
+  german: unterschreiben
+  perfect: hat unterschrieben
+  english: to sign
+  example:
+    german: Wo muss ich unterschreiben?
+    english: Where do I have to sign?
+
+- id: ich-habe-um-zehn-einen-termin
+  kind: phrase
+  level: A2
+  status: draft
+  german: Ich habe um zehn einen Termin.
+  english: I have an appointment at ten.
+  example:
+    german: Guten Morgen, ich habe um zehn einen Termin.
+    english: Good morning, I have an appointment at ten.
+
+- id: was-muss-ich-mitbringen
+  kind: phrase
+  level: A2
+  status: draft
+  german: Was muss ich mitbringen?
+  english: What do I have to bring?
+  example:
+    german: Ich möchte mich anmelden. Was muss ich mitbringen?
+    english: I'd like to register. What do I have to bring?
+
+- id: das-wars-schon
+  kind: phrase
+  level: B1
+  status: draft
+  german: Das war's schon.
+  english: That's it already, that's all.
+  example:
+    german: Noch eine Unterschrift, und das war's schon.
+    english: One more signature and that's it.
