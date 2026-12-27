@@ -1,12 +1,12 @@
 <script setup lang="ts">
-const { title, intro } = defineProps<{ title: string, intro: string }>()
+const { title, intro } = defineProps<{ title: string, intro?: string }>()
 </script>
 
 <template>
   <section class="page">
     <header>
       <h1>{{ title }}</h1>
-      <p class="intro">
+      <p v-if="intro" class="intro">
         {{ intro }}
       </p>
     </header>

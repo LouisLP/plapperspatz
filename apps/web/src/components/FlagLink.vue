@@ -1,13 +1,23 @@
 <script setup lang="ts">
 import UiIcon from './ui/UiIcon.vue'
 
-const { href } = defineProps<{ href: string }>()
+const { href, compact = false } = defineProps<{ href: string, compact?: boolean }>()
 </script>
 
 <template>
-  <a class="flag" :href="href" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">
+  <a
+    class="flag"
+    :class="{ compact }"
+    :href="href"
+    target="_blank"
+    rel="noopener noreferrer"
+    :aria-label="compact ? 'Flag a mistake on GitHub' : undefined"
+    :title="compact ? 'Flag a mistake on GitHub (opens in a new tab)' : 'Opens in a new tab'"
+  >
     <UiIcon name="flag" />
-    Flag a mistake on GitHub
+    <template v-if="!compact">
+      Flag a mistake on GitHub
+    </template>
   </a>
 </template>
 
@@ -20,6 +30,11 @@ const { href } = defineProps<{ href: string }>()
   min-height: var(--control-height);
   color: var(--color-text-muted);
   font-size: var(--text-small);
+}
+
+.compact {
+  justify-content: center;
+  min-width: var(--control-height);
 }
 
 .flag:hover {

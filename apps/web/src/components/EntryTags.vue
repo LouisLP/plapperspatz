@@ -2,7 +2,7 @@
 import type { TaggedEntry } from '@/vocab/anyVocab.ts'
 import UiTag from './ui/UiTag.vue'
 
-const { entry } = defineProps<{ entry: TaggedEntry }>()
+const { entry, hideLevel = false } = defineProps<{ entry: TaggedEntry, hideLevel?: boolean }>()
 </script>
 
 <template>
@@ -14,7 +14,9 @@ const { entry } = defineProps<{ entry: TaggedEntry }>()
       <UiTag v-if="entry.status === 'draft'" title="Not reviewed yet, so it may contain mistakes">
         Draft
       </UiTag>
-      <UiTag>{{ entry.level }}</UiTag>
+      <UiTag v-if="!hideLevel">
+        {{ entry.level }}
+      </UiTag>
     </template>
   </div>
 </template>

@@ -119,20 +119,7 @@ const GapExercise = Schema.Struct({
 
 const Exercise = Schema.Union([BuildExercise, GapExercise])
 
-export const Lesson = Schema.Struct({
-  ...entry,
-  title: Translated,
-  situation: Text,
-  dialogue: Schema.NonEmptyArray(Schema.Struct({
-    ...Sentence.fields,
-    speaker: Text,
-  })),
-  vocab: Schema.NonEmptyArray(Id),
-  grammar: Schema.Struct({ explanation: Text, reference: Id }),
-  exercises: Schema.NonEmptyArray(Exercise),
-})
-
-const ReferenceBlock = Schema.Union([
+const GrammarBlock = Schema.Union([
   Schema.Struct({
     kind: Schema.Literals(['examples']),
     examples: Examples,
@@ -164,6 +151,23 @@ const ReferenceBlock = Schema.Union([
   }),
 ])
 
+export const Lesson = Schema.Struct({
+  ...entry,
+  title: Translated,
+  situation: Text,
+  dialogue: Schema.NonEmptyArray(Schema.Struct({
+    ...Sentence.fields,
+    speaker: Text,
+  })),
+  vocab: Schema.NonEmptyArray(Id),
+  grammar: Schema.Struct({
+    explanation: FocusedText,
+    blocks: Schema.NonEmptyArray(GrammarBlock),
+    reference: Id,
+  }),
+  exercises: Schema.NonEmptyArray(Exercise),
+})
+
 export const Reference = Schema.Struct({
   ...entry,
   title: Text,
@@ -171,7 +175,7 @@ export const Reference = Schema.Struct({
   sections: Schema.NonEmptyArray(Schema.Struct({
     heading: Text,
     body: FocusedText,
-    blocks: Schema.optionalKey(Schema.NonEmptyArray(ReferenceBlock)),
+    blocks: Schema.optionalKey(Schema.NonEmptyArray(GrammarBlock)),
   })),
 })
 
@@ -182,7 +186,7 @@ export type Vocab = typeof Vocab.Type
 export type Exercise = typeof Exercise.Type
 export type Lesson = typeof Lesson.Type
 export type Reference = typeof Reference.Type
-export type ReferenceBlock = typeof ReferenceBlock.Type
+export type GrammarBlock = typeof GrammarBlock.Type
 
 export interface Content {
   readonly vocab: readonly Vocab[]

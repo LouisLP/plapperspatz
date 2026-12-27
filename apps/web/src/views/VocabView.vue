@@ -38,7 +38,7 @@ const results = computed(() => vocabs.value.filter(vocab =>
 </script>
 
 <template>
-  <PageStack title="Vocab" intro="Words and phrases, including your own.">
+  <PageStack title="Vocab">
     <UiButton as-child class="start">
       <RouterLink :to="{ name: 'add-word' }">
         <UiIcon name="plus" />

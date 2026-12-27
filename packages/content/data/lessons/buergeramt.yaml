@@ -44,7 +44,23 @@ vocab:
   - was-muss-ich-mitbringen
   - das-wars-schon
 grammar:
-  explanation: Anmelden, ausfüllen and mitbringen split in a simple sentence, as in "Ich fülle das Formular aus." After möchte or muss they stay in one piece at the end, as in "Ich möchte mich anmelden."
+  explanation: In a simple sentence, verbs like *aus*füllen split and the *prefix* goes to the end. After *möchte* or *muss* they stay in one piece.
+  blocks:
+    - kind: word-order
+      columns:
+        - label: Start
+        - label: Verb
+          verb: true
+        - label: Middle
+        - label: End
+          verb: true
+      sentences:
+        - german: [Ich, '[fülle](ausfuellen)', 'das [Formular](formular)', '[aus](ausfuellen).']
+          english: I'm filling in the form.
+        - german: [Ich, muss, 'das [Formular](formular)', '[ausfüllen](ausfuellen).']
+          english: I have to fill in the form.
+        - german: [Ich, '[bringe](mitbringen)', 'meinen [Ausweis](ausweis)', '[mit](mitbringen).']
+          english: I'm bringing my ID.
   reference: separable-verbs
 exercises:
   - kind: build

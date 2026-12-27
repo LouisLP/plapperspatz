@@ -3,6 +3,7 @@ import type { GermanSegment } from '@plapperspatz/content'
 import { plainText } from '@plapperspatz/content'
 import GermanText from './GermanText.vue'
 import SpokenGerman from './SpokenGerman.vue'
+import TranslatedSentence from './TranslatedSentence.vue'
 
 const { examples } = defineProps<{
   examples: ReadonlyArray<{ readonly german: readonly GermanSegment[], readonly english: string }>
@@ -12,17 +13,16 @@ const { examples } = defineProps<{
 <template>
   <ul class="examples">
     <li v-for="({ german, english }, index) in examples" :key="index">
-      <SpokenGerman :german="german.map(segment => plainText(segment.german)).join('')">
-        <p lang="de">
-          <template v-for="(segment, segmentIndex) in german" :key="segmentIndex">
-            <strong v-if="segment.focused" class="focus"><GermanText :german="segment.german" /></strong>
-            <GermanText v-else :german="segment.german" />
-          </template>
-        </p>
-      </SpokenGerman>
-      <p class="english">
-        {{ english }}
-      </p>
+      <TranslatedSentence :english="english">
+        <SpokenGerman :german="german.map(segment => plainText(segment.german)).join('')">
+          <p lang="de">
+            <template v-for="(segment, segmentIndex) in german" :key="segmentIndex">
+              <strong v-if="segment.focused" class="focus"><GermanText :german="segment.german" /></strong>
+              <GermanText v-else :german="segment.german" />
+            </template>
+          </p>
+        </SpokenGerman>
+      </TranslatedSentence>
     </li>
   </ul>
 </template>
@@ -37,9 +37,5 @@ const { examples } = defineProps<{
 .focus {
   color: var(--color-accent-text);
   font-weight: 700;
-}
-
-.english {
-  color: var(--color-text-muted);
 }
 </style>

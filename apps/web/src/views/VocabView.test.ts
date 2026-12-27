@@ -67,7 +67,21 @@ vi.mock('virtual:content', () => {
           },
         ],
         vocab: ['tuer'],
-        grammar: { explanation: 'None.', reference: 'none' },
+        grammar: {
+          explanation: [
+            { text: 'None.', focused: false },
+          ],
+          blocks: [
+            {
+              kind: 'callout',
+              tone: 'tip',
+              text: [
+                { text: 'Say it out loud.', focused: false },
+              ],
+            },
+          ],
+          reference: 'none',
+        },
         exercises: [
           { kind: 'build', english: 'Hello!', german: 'Hallo!' },
         ],

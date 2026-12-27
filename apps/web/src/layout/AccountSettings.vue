@@ -56,7 +56,6 @@ async function submit(): Promise<void> {
       Sync
     </h3>
     <form v-if="state.status === 'logged-out'" class="account" @submit.prevent="submit">
-      <p>Log in to carry on with the same progress on your other devices.</p>
       <UiTextField v-model="email" label="Email" name="email" type="email" autocomplete="username" />
       <UiTextField
         v-model="password"

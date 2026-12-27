@@ -6,7 +6,7 @@ import PageStack from '@/components/PageStack.vue'
 </script>
 
 <template>
-  <PageStack title="Reference" intro="Grammar to look up when you need it.">
+  <PageStack title="Reference">
     <EntryCard v-for="page in content.references" :key="page.id" :entry="page">
       <h2>
         <RouterLink class="link" :to="{ name: 'reference-page', params: { id: page.id } }">

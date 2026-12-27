@@ -32,7 +32,21 @@ vocab:
   - sich-kuemmern-um
   - seit-gestern
 grammar:
-  explanation: Könnten and würden soften a request. The second verb goes to the end in the infinitive, as in "Könnten Sie jemanden vorbeischicken?"
+  explanation: '*Könnten* and *würden* soften a request. The second verb goes to the end in the *infinitive*.'
+  blocks:
+    - kind: word-order
+      columns:
+        - label: Verb
+          verb: true
+        - label: Person
+        - label: Middle
+        - label: Infinitive
+          verb: true
+      sentences:
+        - german: [Könnten, Sie, jemanden, vorbeischicken?]
+          english: Could you send someone round?
+        - german: [Würden, Sie, mich bitte, zurückrufen?]
+          english: Would you call me back, please?
   reference: polite-requests
 exercises:
   - kind: build

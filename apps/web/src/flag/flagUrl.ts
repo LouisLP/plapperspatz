@@ -1,4 +1,4 @@
-import type { Exercise, Lesson, Vocab } from '@plapperspatz/content'
+import type { Exercise, GrammarBlock, Lesson, Segment, Vocab } from '@plapperspatz/content'
 import type { LessonStep } from '@/lesson/steps.ts'
 import { plainText } from '@plapperspatz/content'
 import { STEP_LABELS } from '@/lesson/steps.ts'
@@ -36,6 +36,32 @@ function exerciseText(exercise: Exercise): string {
     : `${exercise.sentence} (${exercise.hint}) → ${exercise.answer}`
 }
 
+function focusedText(segments: readonly Segment[]): string {
+  return segments.map(({ text }) => text).join('')
+}
+
+function examplesText(examples: Extract<GrammarBlock, { kind: 'examples' }>['examples']): readonly string[] {
+  return examples.map(({ german, english }) =>
+    `${german.map(segment => plainText(segment.german)).join('')} (${english})`)
+}
+
+function blockText(block: GrammarBlock): readonly string[] {
+  switch (block.kind) {
+    case 'examples':
+      return examplesText(block.examples)
+    case 'comparison':
+      return block.sides.flatMap(({ examples }) => examplesText(examples))
+    case 'word-order':
+      return block.sentences.map(({ german, english }) => `${german.map(plainText).join(' ')} (${english})`)
+    case 'callout':
+      return [
+        focusedText(block.text),
+      ]
+    case 'table':
+      return block.rows.map(row => row.map(focusedText).join(' | '))
+  }
+}
+
 function stepText(lesson: Lesson, step: FlaggableStep): readonly string[] {
   switch (step) {
     case 'situation':
@@ -43,7 +69,10 @@ function stepText(lesson: Lesson, step: FlaggableStep): readonly string[] {
     case 'dialogue':
       return lesson.dialogue.map(({ speaker, german, english }) => `${speaker}: ${plainText(german)} (${english})`)
     case 'grammar':
-      return [lesson.grammar.explanation]
+      return [
+        focusedText(lesson.grammar.explanation),
+        ...lesson.grammar.blocks.flatMap(blockText),
+      ]
     case 'exercises':
       return lesson.exercises.map(exerciseText)
   }

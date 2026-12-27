@@ -1,14 +1,11 @@
 <script setup lang="ts">
 import type { AnyVocab } from '@/vocab/anyVocab.ts'
 import { RouterLink } from 'vue-router'
-import { spokenVocab } from '@/vocab/spokenVocab.ts'
 import EntryTags from './EntryTags.vue'
-import LanguageFlag from './LanguageFlag.vue'
-import SpokenGerman from './SpokenGerman.vue'
 import UiHoverCard from './ui/UiHoverCard.vue'
 import UiIcon from './ui/UiIcon.vue'
 import VerbForms from './VerbForms.vue'
-import VocabForms from './VocabForms.vue'
+import VocabMeaning from './VocabMeaning.vue'
 import VocabTerm from './VocabTerm.vue'
 import WordType from './WordType.vue'
 
@@ -22,17 +19,7 @@ const { vocab } = defineProps<{ vocab: AnyVocab }>()
         <VocabTerm :vocab="vocab" />
       </slot>
     </template>
-    <div class="meaning">
-      <LanguageFlag class="flag" language="german" />
-      <div>
-        <SpokenGerman class="german" :german="spokenVocab(vocab)">
-          <VocabTerm :vocab="vocab" />
-        </SpokenGerman>
-        <VocabForms :vocab="vocab" />
-      </div>
-      <LanguageFlag class="flag" language="english" />
-      <p>{{ vocab.english }}</p>
-    </div>
+    <VocabMeaning :vocab="vocab" />
     <VerbForms v-if="vocab.kind === 'verb'" class="present" :present="vocab.present" />
     <template #footer>
       <div class="labels">
@@ -48,21 +35,6 @@ const { vocab } = defineProps<{ vocab: AnyVocab }>()
 </template>
 
 <style scoped>
-.meaning {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: var(--gap-inline);
-}
-
-.flag {
-  margin-top: calc((1lh - var(--flag-width) / 1.5) / 2);
-}
-
-.german {
-  font-size: var(--text-heading);
-  line-height: 1.2;
-}
-
 .present {
   width: 100%;
   padding-top: var(--gap-inline);

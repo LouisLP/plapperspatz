@@ -19,7 +19,7 @@ void load()
 </script>
 
 <template>
-  <PageStack title="Edit word" intro="Your reviews of it are kept.">
+  <PageStack title="Edit word">
     <StorageProblem v-if="state.status === 'failed'" />
     <OwnWordForm
       v-else-if="vocab"

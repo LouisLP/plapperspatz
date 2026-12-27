@@ -125,6 +125,36 @@ sections:
     await expect(loadContent(dataDir)).rejects.toThrow(problem)
   })
 
+  it.each([
+    {
+      block: '{ kind: table, columns: [Verb, Perfect], rows: [[wohnen]] }',
+      problem: 'the grammar of lesson "small-talk" has uneven columns',
+    },
+    {
+      block: '{ kind: examples, examples: [{ german: "Ich [gehe](gehen).", english: I am going. }] }',
+      problem: 'the grammar of lesson "small-talk" marks unknown vocab "gehen"',
+    },
+  ])('rejects the lesson grammar block $block', async ({ block, problem }) => {
+    await writeFile(join(dataDir, 'lessons', 'small-talk.yaml'), `
+id: small-talk
+level: A2
+status: draft
+title: { german: Hallo, english: Hello }
+situation: You meet someone.
+dialogue:
+  - { speaker: Du, german: Hallo!, english: Hello! }
+vocab: [hallo]
+grammar:
+  explanation: Learn *these*.
+  blocks:
+    - ${block}
+  reference: past
+exercises:
+  - { kind: build, english: Hello!, german: Hallo! }
+`)
+    await expect(loadContent(dataDir)).rejects.toThrow(problem)
+  })
+
   it('rejects an id that could belong to an own word', async () => {
     await writeFile(join(dataDir, 'vocab', 'home.yaml'), `
 - id: ${ownWordId('na-ja')}

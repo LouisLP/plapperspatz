@@ -24,11 +24,7 @@ const lesson = computed(() => content.lessons.find(entry => entry.id === route.q
     <EntryTags :entry="page" />
     <ReferenceSection v-for="section in page.sections" :key="section.heading" :section="section" />
   </PageStack>
-  <PageStack
-    v-else
-    title="Page not found"
-    intro="There is no reference page at this address. The link may be incomplete or out of date."
-  >
+  <PageStack v-else title="Page not found">
     <div>
       <UiButton as-child>
         <RouterLink :to="{ name: 'reference' }">

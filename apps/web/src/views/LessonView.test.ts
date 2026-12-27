@@ -27,17 +27,24 @@ async function follow(text: string): Promise<void> {
 
 const title = () => wrapper.get('h1').text()
 const stepHeading = () => wrapper.get('h2').text()
+const currentStep = () => wrapper.get('[aria-current=step]').text()
 
 describe('lessons', () => {
   const lesson = content.lessons[0]!
 
   afterEach(() => wrapper.unmount())
 
-  it('links to every lesson from the list', async () => {
+  it('links to every lesson from the list, grouped by level', async () => {
     await open('/lessons')
 
-    expect(wrapper.findAll('h2 a').map(link => link.attributes('href')))
-      .toEqual(content.lessons.map(({ id }) => router.resolve(`/lessons/${id}`).href))
+    const levels = wrapper.findAll('h2').map(heading => heading.text())
+    expect(levels).toEqual([
+      ...new Set(content.lessons.map(({ level }) => level)),
+    ].sort())
+    expect(wrapper.findAll('section section').map(group => group.findAll('h3 a').map(link => link.attributes('href'))))
+      .toEqual(levels.map(level => content.lessons
+        .filter(entry => entry.level === level)
+        .map(({ id }) => router.resolve(`/lessons/${id}`).href)))
   })
 
   it.each(content.lessons)('opens $id from its own address with its tags', async (entry) => {
@@ -52,17 +59,17 @@ describe('lessons', () => {
   it('steps forward in order and back again', async () => {
     await open(`/lessons/${lesson.id}`)
     expect(stepHeading()).toBe('Situation')
-    expect(wrapper.text()).toContain('Step 1 of 5')
+    expect(currentStep()).toBe('Situation')
 
-    for (const [index, label] of [
+    for (const label of [
       'Dialogue',
       'Vocab',
       'Grammar',
       'Exercises',
-    ].entries()) {
+    ]) {
       await follow(`Next: ${label}`)
       expect(stepHeading()).toBe(label)
-      expect(wrapper.text()).toContain(`Step ${index + 2} of 5`)
+      expect(currentStep()).toBe(label)
       expect(document.activeElement).toBe(wrapper.get('h2').element)
     }
 
@@ -81,6 +88,13 @@ describe('lessons', () => {
 
     await wrapper.get('button').trigger('click')
     expect(wrapper.text()).not.toContain(english)
+  })
+
+  it('jumps to any step from the list of steps', async () => {
+    await open(`/lessons/${lesson.id}`)
+    await follow('Grammar')
+    expect(stepHeading()).toBe('Grammar')
+    expect(currentStep()).toBe('Grammar')
   })
 
   it('shows every vocab of the lesson', async () => {
