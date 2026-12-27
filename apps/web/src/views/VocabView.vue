@@ -60,29 +60,32 @@ const groups = computed(() => [
     <UiSearchField v-model="search" label="Search German or English" />
     <UiToggleGroup v-model="levels" label="Level" :options="levelOptions" />
     <UiToggleGroup v-model="kinds" label="Type" :options="kindOptions" />
-    <p class="count" role="status">
-      {{ results.length === 0 ? 'No vocab matches your search and filters.' : `${results.length} of ${vocabs.length} shown` }}
-    </p>
-    <div v-if="results.length === 0" class="nothing">
-      <SparrowImage pose="lost" :size="176" />
-      <UiButton @click="clear">
-        Clear search and filters
-      </UiButton>
+    <div class="results">
+      <p class="message" role="status">
+        {{ groups.length === 0 ? 'No vocab matches your search and filters.' : '' }}
+      </p>
+      <div v-if="groups.length === 0" class="nothing">
+        <SparrowImage pose="lost" :size="176" />
+        <UiButton @click="clear">
+          Clear search and filters
+        </UiButton>
+      </div>
+      <section v-for="{ title, vocab } in groups" :key="title" class="level">
+        <h2>{{ title }}</h2>
+        <VocabList :vocab="vocab" />
+      </section>
     </div>
-    <section v-for="{ title, vocab } in groups" :key="title" class="results">
-      <h2>{{ title }}</h2>
-      <VocabList :vocab="vocab" />
-    </section>
   </PageStack>
 </template>
 
 <style scoped>
-.count {
-  color: var(--color-text-muted);
-}
-
 .start {
   justify-self: start;
+}
+
+.message {
+  color: var(--color-text-muted);
+  text-align: center;
 }
 
 .nothing {
@@ -91,12 +94,12 @@ const groups = computed(() => [
   gap: var(--gap-stack);
 }
 
-.results {
+.level {
   display: grid;
   gap: var(--gap-inline);
 }
 
-.results:not(:last-child) {
-  margin-bottom: var(--gap-stack);
+.level:not(:last-child) {
+  margin-bottom: var(--gap-section);
 }
 </style>

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { AnyVocab } from '@/vocab/anyVocab.ts'
 import { RouterLink } from 'vue-router'
-import EntryTags from './EntryTags.vue'
 import VocabTerm from './VocabTerm.vue'
 import WordType from './WordType.vue'
 
@@ -11,16 +10,13 @@ const { vocab } = defineProps<{ vocab: readonly AnyVocab[] }>()
 <template>
   <ul class="list">
     <li v-for="entry in vocab" :key="entry.id" class="entry">
-      <WordType compact :kind="entry.kind" />
-      <div>
-        <RouterLink class="link" :to="{ name: 'vocab-entry', params: { id: entry.id }, query: $route.query }">
-          <VocabTerm :vocab="entry" />
-        </RouterLink>
-        <p class="english">
-          {{ entry.english }}
-        </p>
-      </div>
-      <EntryTags v-if="entry.status !== 'own'" hide-level :entry="entry" />
+      <RouterLink class="link" :to="{ name: 'vocab-entry', params: { id: entry.id }, query: $route.query }">
+        <VocabTerm :vocab="entry" />
+      </RouterLink>
+      <p class="english">
+        {{ entry.english }}
+      </p>
+      <WordType class="type" compact :kind="entry.kind" />
     </li>
   </ul>
 </template>
@@ -35,13 +31,15 @@ const { vocab } = defineProps<{ vocab: readonly AnyVocab[] }>()
 .entry {
   position: relative;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--gap-inline);
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: var(--gap-text);
   padding: var(--inset-row);
+  overflow: clip;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
+  line-height: 1.15;
 }
 
 .entry:hover {
@@ -66,11 +64,19 @@ const { vocab } = defineProps<{ vocab: readonly AnyVocab[] }>()
 
 .link:focus-visible::after {
   outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
+  outline-offset: -3px;
 }
 
 .english {
   color: var(--color-text-muted);
-  line-height: 1.25;
+}
+
+.type {
+  --icon-size: var(--icon-size-backdrop);
+
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: calc(var(--icon-size) / -2);
+  opacity: 0.25;
 }
 </style>

@@ -82,7 +82,7 @@ async function addNoun(): Promise<void> {
   await press('der')
   await press('No plural')
   await save()
-  await waitForPage('2 of 2 shown')
+  await waitForPage('Your words')
 }
 
 describe('own words', () => {
@@ -131,7 +131,7 @@ describe('own words', () => {
     expect(page()).not.toContain('der der')
     expect(page()).toContain('Your words')
     await press('Noun')
-    expect(page()).toContain('1 of 2 shown')
+    expect(page()).not.toContain('bis bald')
     await app.get('input[type=search]').setValue('nonsense')
     await flushPromises()
     expect(page()).toContain('der Quatsch')
@@ -156,7 +156,7 @@ describe('own words', () => {
     expect(page()).toContain('der Quatsch')
     await press('Delete')
     await press('Delete word')
-    await waitForPage('1 of 1 shown')
+    await waitForPage('bis bald')
     expect(page()).not.toContain('Quatsch')
   })
 

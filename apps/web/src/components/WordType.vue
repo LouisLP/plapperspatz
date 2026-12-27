@@ -13,7 +13,6 @@ const { kind, compact = false } = defineProps<{ kind: AnyVocab['kind'], compact?
     :data-kind="kind"
     :role="compact ? 'img' : undefined"
     :aria-label="compact ? KIND_LABELS[kind] : undefined"
-    :title="compact ? KIND_LABELS[kind] : undefined"
   >
     <UiIcon :name="KIND_ICONS[kind]" />
     <template v-if="!compact">
@@ -35,7 +34,8 @@ const { kind, compact = false } = defineProps<{ kind: AnyVocab['kind'], compact?
 }
 
 .compact {
-  padding: var(--gap-inline);
+  padding: 0;
+  background: none;
 }
 
 .type[data-kind='noun'] {
