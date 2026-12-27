@@ -32,6 +32,7 @@
   --inset-card: var(--space-4);
   --inset-page: var(--space-4);
   --control-height: 2.75rem;
+  --icon-size: 1.25rem;
   --slider-track: 0.75rem;
   --slider-thumb: 1.5rem;
 
