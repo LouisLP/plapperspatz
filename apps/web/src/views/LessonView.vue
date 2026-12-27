@@ -3,6 +3,7 @@ import type { LessonStep } from '@/lesson/steps.ts'
 import content from 'virtual:content'
 import { computed, useTemplateRef, watch } from 'vue'
 import { RouterLink } from 'vue-router'
+import BackLink from '@/components/BackLink.vue'
 import EntryCard from '@/components/EntryCard.vue'
 import EntryTags from '@/components/EntryTags.vue'
 import FlagLink from '@/components/FlagLink.vue'
@@ -11,6 +12,7 @@ import LessonExercises from '@/components/LessonExercises.vue'
 import PageStack from '@/components/PageStack.vue'
 import SpokenGerman from '@/components/SpokenGerman.vue'
 import UiButton from '@/components/ui/UiButton.vue'
+import UiIcon from '@/components/ui/UiIcon.vue'
 import VocabForms from '@/components/VocabForms.vue'
 import VocabTerm from '@/components/VocabTerm.vue'
 import { flagLessonUrl, flagVocabUrl } from '@/flag/flagUrl.ts'
@@ -34,9 +36,9 @@ watch(() => step, () => heading.value?.focus({ preventScroll: true }), { flush: 
 
 <template>
   <article v-if="lesson" class="lesson">
-    <RouterLink :to="{ name: 'lessons' }">
+    <BackLink :to="{ name: 'lessons' }">
       All lessons
-    </RouterLink>
+    </BackLink>
     <header>
       <h1 lang="de">
         {{ lesson.title.german }}
@@ -93,12 +95,14 @@ watch(() => step, () => heading.value?.focus({ preventScroll: true }), { flush: 
     <nav class="actions" aria-label="Lesson steps">
       <UiButton v-if="previous" as-child variant="quiet">
         <RouterLink :to="{ name: 'lesson-step', params: { id, step: previous } }">
+          <UiIcon name="arrow-left" />
           Back
         </RouterLink>
       </UiButton>
       <UiButton v-if="next" as-child class="next">
         <RouterLink :to="{ name: 'lesson-step', params: { id, step: next } }">
           Next: {{ STEP_LABELS[next] }}
+          <UiIcon name="arrow-right" />
         </RouterLink>
       </UiButton>
     </nav>

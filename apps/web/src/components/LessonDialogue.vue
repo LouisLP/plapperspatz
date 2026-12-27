@@ -3,6 +3,7 @@ import type { Lesson } from '@plapperspatz/content'
 import { ref } from 'vue'
 import SpokenGerman from './SpokenGerman.vue'
 import UiButton from './ui/UiButton.vue'
+import UiIcon from './ui/UiIcon.vue'
 
 const { lines } = defineProps<{ lines: Lesson['dialogue'] }>()
 
@@ -13,6 +14,7 @@ const translated = ref(false)
   <div class="dialogue">
     <div>
       <UiButton variant="quiet" @click="translated = !translated">
+        <UiIcon :name="translated ? 'eye-slash' : 'eye'" />
         {{ translated ? 'Hide translations' : 'Show translations' }}
       </UiButton>
     </div>

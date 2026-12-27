@@ -131,7 +131,7 @@ async function pickUp(device: Device): Promise<void> {
     },
   })
   await vi.waitFor(() => expect(app!.text()).toMatch(/waiting|That's it/))
-  await app.findAll('button').find(button => button.text() === 'Settings')!.trigger('click')
+  await app.get('button[aria-label="Settings"]').trigger('click')
   await flushPromises()
 }
 

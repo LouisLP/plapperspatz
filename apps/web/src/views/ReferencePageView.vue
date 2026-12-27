@@ -2,6 +2,7 @@
 import content from 'virtual:content'
 import { computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
+import BackLink from '@/components/BackLink.vue'
 import EntryTags from '@/components/EntryTags.vue'
 import PageStack from '@/components/PageStack.vue'
 import UiButton from '@/components/ui/UiButton.vue'
@@ -17,11 +18,9 @@ const lesson = computed(() => content.lessons.find(entry => entry.id === route.q
 
 <template>
   <PageStack v-if="page" :title="page.title" :intro="page.summary">
-    <p v-if="lesson">
-      <RouterLink :to="{ name: 'lesson-step', params: { id: lesson.id, step: 'grammar' } }">
-        Back to lesson
-      </RouterLink>
-    </p>
+    <BackLink v-if="lesson" :to="{ name: 'lesson-step', params: { id: lesson.id, step: 'grammar' } }">
+      Back to lesson
+    </BackLink>
     <EntryTags :entry="page" />
     <section v-for="{ heading, body, table } in page.sections" :key="heading" class="section">
       <h2>{{ heading }}</h2>
