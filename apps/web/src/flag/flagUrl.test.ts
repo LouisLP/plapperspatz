@@ -5,7 +5,7 @@ import { LESSON_STEPS } from '@/lesson/steps.ts'
 import template from '../../../../.github/ISSUE_TEMPLATE/odd-german.yml?raw'
 import { flagLessonUrl, flagVocabUrl } from './flagUrl.ts'
 
-const lesson = content.lessons[0]!
+const lesson = content.lessons.find(({ id }) => id === 'broken-heating')!
 const steps = LESSON_STEPS.filter(step => step !== 'vocab')
 const longestUrl = 8000
 

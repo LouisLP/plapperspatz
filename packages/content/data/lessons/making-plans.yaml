@@ -1,0 +1,92 @@
+id: making-plans
+level: A2
+status: draft
+title:
+  german: Hast du schon was vor?
+  english: Do you have plans?
+icon: calendar
+situation: A friend wants to meet up at the weekend, and you find a time that works for both of you.
+dialogue:
+  - speaker: Lena
+    german: Hey, [hast du am Samstag schon was vor](hast-du-am-samstag-schon-was-vor)?
+    english: Hey, do you have any plans on Saturday?
+  - speaker: Du
+    german: Nein, [ich hab noch nichts vor](ich-hab-noch-nichts-vor). Warum?
+    english: No, I don't have any plans yet. Why?
+  - speaker: Lena
+    german: '[Wollen wir zusammen frühstücken](wollen-wir-zusammen-fruehstuecken)? Bei mir um die Ecke gibt es ein neues Café.'
+    english: Shall we have breakfast together? There's a new café round the corner from me.
+  - speaker: Du
+    german: Ja, gern! Wann denn?
+    english: Yes, I'd love to! When?
+  - speaker: Lena
+    german: '[Wie wär''s um zehn](wie-waers-um-zehn)?'
+    english: How about ten?
+  - speaker: Du
+    german: '[Da kann ich leider nicht](da-kann-ich-leider-nicht). Geht auch halb zwölf?'
+    english: I can't make it then, unfortunately. Would half past eleven work too?
+  - speaker: Lena
+    german: Klar, das passt. Ich [sag](bescheid-sagen) Paul auch noch [Bescheid](bescheid-sagen).
+    english: Sure, that works. I'll let Paul know too.
+  - speaker: Du
+    german: Super. Und wenn was [dazwischenkommt](dazwischenkommen), schreib ich dir.
+    english: Great. And if something comes up, I'll text you.
+  - speaker: Lena
+    german: Alles klar. [Ich freu mich](ich-freu-mich)!
+    english: All right. I'm looking forward to it!
+  - speaker: Du
+    german: Ich mich auch. Bis Samstag!
+    english: Me too. See you on Saturday!
+vocab:
+  - wochenende
+  - sich-verabreden
+  - absagen
+  - bescheid-sagen
+  - dazwischenkommen
+  - hast-du-am-samstag-schon-was-vor
+  - ich-hab-noch-nichts-vor
+  - wollen-wir-zusammen-fruehstuecken
+  - wie-waers-um-zehn
+  - da-kann-ich-leider-nicht
+  - ich-freu-mich
+grammar:
+  explanation: Use *um* for clock times, *am* for days and *im* for months and seasons.
+  blocks:
+    - kind: comparison
+      sides:
+        - title: um + clock time
+          examples:
+            - german: Wir treffen uns *um* zehn.
+              english: We're meeting at ten.
+        - title: am + day
+          examples:
+            - german: Was machst du *am* [Wochenende](wochenende)?
+              english: What are you doing at the weekend?
+        - title: im + month or season
+          examples:
+            - german: Ich habe *im* Juli Urlaub.
+              english: I'm on holiday in July.
+    - kind: callout
+      tone: warning
+      text: '*Halb zwölf* is 11:30, not 12:30. Think "halfway to twelve".'
+  reference: time-expressions
+exercises:
+  - kind: gap
+    sentence: Hast du ___ Samstag schon was vor?
+    answer: am
+    hint: am, im or um?
+  - kind: build
+    english: Shall we have breakfast together?
+    german: Wollen wir zusammen frühstücken?
+  - kind: gap
+    sentence: Wir treffen uns ___ sieben vor dem Kino.
+    answer: um
+    hint: am, im or um?
+  - kind: gap
+    sentence: Es ist 7:30 Uhr, also halb ___.
+    answer: acht
+    hint: halfway to the next hour
+  - kind: gap
+    sentence: Ich sag dir morgen ___.
+    answer: Bescheid
+    hint: I'll let you know tomorrow

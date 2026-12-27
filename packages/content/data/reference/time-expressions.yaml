@@ -1,0 +1,80 @@
+id: time-expressions
+level: A2
+status: draft
+title: Talking about time
+summary: Use um, am and im to say when, and seit and vor to say how long or how long ago.
+example:
+  german: Wir treffen uns *am* Samstag *um* zehn.
+  english: We're meeting on Saturday at ten.
+sections:
+  - heading: Um, am or im?
+    body: The size of the time decides the word.
+    blocks:
+      - kind: table
+        columns: [Word, Use it for, Example]
+        rows:
+          - ['*um*', clock times, um zehn Uhr]
+          - ['*am*', days and dates, 'am Samstag, am 3. Mai']
+          - ['*am*', parts of the day, 'am Morgen, am Abend']
+          - ['*im*', months and seasons, 'im Juli, im Winter']
+      - kind: callout
+        tone: warning
+        text: 'Two exceptions: *in der* Nacht, and years with no word at all, as in "Ich bin *2020* umgezogen".'
+  - heading: Telling the time
+    body: '*Halb* counts towards the next hour.'
+    blocks:
+      - kind: table
+        columns: [Time, People say]
+        rows:
+          - ['10:10', zehn *nach* zehn]
+          - ['10:15', Viertel *nach* zehn]
+          - ['10:25', fünf vor *halb elf*]
+          - ['10:30', '*halb elf*']
+          - ['10:45', Viertel *vor* elf]
+      - kind: callout
+        tone: tip
+        text: In parts of the east and south, people say *viertel elf* for 10:15 and *drei viertel elf* for 10:45.
+  - heading: Once or every week?
+    body: Add an *s* to a day or part of the day for something that happens regularly. These words are written small.
+    blocks:
+      - kind: comparison
+        sides:
+          - title: Once
+            examples:
+              - german: Ich arbeite *am Samstag*.
+                english: I'm working on Saturday.
+          - title: Regularly
+            examples:
+              - german: Ich arbeite *samstags*.
+                english: I work on Saturdays.
+      - kind: callout
+        tone: warning
+        text: '*Morgen* means "tomorrow" and *der Morgen* means "the morning". Tomorrow morning is *morgen früh*.'
+  - heading: Seit and vor
+    body: '*Seit* is for something that is still going on, so the verb is in the present. *Vor* means "ago". Both take the dative.'
+    blocks:
+      - kind: comparison
+        sides:
+          - title: Still going on
+            examples:
+              - german: Ich wohne *seit zwei Jahren* hier.
+                english: I've lived here for two years.
+          - title: Ago
+            examples:
+              - german: Ich bin *vor zwei Jahren* [umgezogen](umziehen).
+                english: I moved two years ago.
+  - heading: Where the time goes
+    body: Put it first or after the verb. The *verb* stays in second place, and time usually comes before place.
+    blocks:
+      - kind: word-order
+        columns:
+          - label: Start
+          - label: Verb
+            verb: true
+          - label: Middle
+          - label: Place
+        sentences:
+          - german: [Ich, fahre, morgen, nach Berlin.]
+            english: I'm going to Berlin tomorrow.
+          - german: [Am Samstag, fahre, ich, nach Berlin.]
+            english: On Saturday I'm going to Berlin.

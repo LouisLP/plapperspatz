@@ -1,0 +1,75 @@
+id: indirect-questions
+level: B1
+status: draft
+title: Indirect questions
+summary: Wrap a question in können Sie mir sagen or wissen Sie to sound friendlier.
+example:
+  german: Wissen Sie, wo der Ausgang *ist*?
+  english: Do you know where the exit is?
+sections:
+  - heading: Why use them
+    body: A direct question to a stranger can sound abrupt. An opening makes it softer and moves the *verb* to the end.
+    blocks:
+      - kind: comparison
+        sides:
+          - title: Direct
+            examples:
+              - german: Wo *ist* der Ausgang?
+                english: Where is the exit?
+          - title: Softer
+            examples:
+              - german: Können Sie mir sagen, wo der Ausgang *ist*?
+                english: Can you tell me where the exit is?
+  - heading: With a question word
+    body: Keep words like *wann*, *wo*, *wie* and *warum*. They follow the comma.
+    blocks:
+      - kind: word-order
+        columns:
+          - label: Opening
+          - label: Question word
+          - label: Middle
+          - label: Verb
+            verb: true
+        sentences:
+          - german: ['Wissen Sie,', wann, der Laden, aufmacht?]
+            english: Do you know when the shop opens?
+          - german: ['Können Sie mir sagen,', wie viel, das, kostet?]
+            english: Can you tell me how much that costs?
+  - heading: Yes or no? Use ob
+    body: If the answer is yes or no, there is no question word to keep. *Ob* takes its place.
+    blocks:
+      - kind: comparison
+        sides:
+          - title: Direct
+            examples:
+              - german: '*Hat* der Zug [Verspätung](verspaetung)?'
+                english: Is the train late?
+          - title: With ob
+            examples:
+              - german: Wissen Sie, *ob* der Zug [Verspätung](verspaetung) *hat*?
+                english: Do you know if the train is late?
+      - kind: callout
+        tone: warning
+        text: English "if" can be *ob* or *wenn*. If you could say "whether", use *ob*.
+  - heading: Useful openings
+    body: These work with any question.
+    blocks:
+      - kind: table
+        columns: [German, English]
+        rows:
+          - ['Können Sie mir sagen, …', Can you tell me …]
+          - ['Wissen Sie, …', Do you know …]
+          - ['Ich wollte fragen, …', I wanted to ask …]
+          - ['Ich weiß nicht, …', "I don't know …"]
+      - kind: callout
+        tone: tip
+        text: The opening decides the ending. *Wissen Sie* needs a question mark, *ich weiß nicht* a full stop.
+  - heading: Two verbs and split verbs
+    body: The *conjugated* verb comes last, and a separable verb joins up again.
+    blocks:
+      - kind: examples
+        examples:
+          - german: Wissen Sie, wo ich [umsteigen](umsteigen) *muss*?
+            english: Do you know where I have to change?
+          - german: Ich weiß nicht, wann der Zug *ankommt*.
+            english: I don't know when the train arrives.

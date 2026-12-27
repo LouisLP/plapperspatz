@@ -22,7 +22,7 @@ describe('published content', () => {
   })
 
   it('reports links to entries that do not exist', () => {
-    const lesson = content.lessons[0]!
+    const lesson = content.lessons.find(({ id }) => id === 'broken-heating')!
     expect(findProblems({
       vocab: [],
       lessons: [lesson],

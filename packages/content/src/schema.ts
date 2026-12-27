@@ -155,11 +155,14 @@ export const Lesson = Schema.Struct({
   ...entry,
   title: Translated,
   icon: Schema.Literals([
+    'bread',
+    'calendar',
     'coffee',
     'confetti',
     'identification-card',
     'stethoscope',
     'thermometer',
+    'train',
   ]),
   situation: Text,
   dialogue: Schema.NonEmptyArray(Schema.Struct({

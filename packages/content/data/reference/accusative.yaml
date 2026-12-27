@@ -1,0 +1,78 @@
+id: accusative
+level: A1
+status: draft
+title: The accusative
+summary: Use einen, den and mich for the thing or person you order, need, see or call.
+example:
+  german: Ich nehme *einen* Kaffee.
+  english: I'll have a coffee.
+sections:
+  - heading: Only der words change
+    body: The one doing something is the subject. What they take, need or see is in the *accusative*.
+    blocks:
+      - kind: comparison
+        sides:
+          - title: Subject
+            examples:
+              - german: '*Der* Kaffee ist heiß.'
+                english: The coffee is hot.
+          - title: Accusative
+            examples:
+              - german: Ich nehme *den* Kaffee.
+                english: I'll take the coffee.
+      - kind: table
+        columns: [English, der, die, das, Plural]
+        rows:
+          - [the, '*den*', die, das, die]
+          - [a, '*einen*', eine, ein, –]
+          - ['no, not any', '*keinen*', keine, kein, keine]
+          - [my, '*meinen*', meine, mein, meine]
+  - heading: Verbs that use it
+    body: Most verbs with an object take it, such as *haben*, *nehmen*, *brauchen* and *kaufen*. So does *es gibt*.
+    blocks:
+      - kind: examples
+        examples:
+          - german: Ich habe *einen* [Termin](termin).
+            english: I have an appointment.
+          - german: Ich brauche *eine* [Tüte](tuete).
+            english: I need a bag.
+          - german: Gibt es hier *einen* Supermarkt?
+            english: Is there a supermarket here?
+      - kind: callout
+        tone: warning
+        text: 'Not after *sein*: das ist *ein* Kaffee.'
+  - heading: Talking about people
+    body: These short words replace a person or thing.
+    blocks:
+      - kind: table
+        columns: [Nominative, Accusative, English]
+        rows:
+          - [ich, '*mich*', me]
+          - [du, '*dich*', you]
+          - [er, '*ihn*', him]
+          - [sie, sie, her]
+          - [es, es, it]
+          - [wir, '*uns*', us]
+          - [ihr, '*euch*', you (several people)]
+          - [sie, sie, them]
+          - [Sie, Sie, you (formal)]
+      - kind: examples
+        examples:
+          - german: Ich rufe *dich* morgen an.
+            english: I'll call you tomorrow.
+          - german: Kennst du *ihn*?
+            english: Do you know him?
+      - kind: callout
+        tone: tip
+        text: 'Things follow their article too. Der Kaffee: ich nehme *ihn* mit.'
+  - heading: After für and ohne
+    body: '*Für*, *ohne*, *durch*, *gegen* and *um* are always followed by the accusative.'
+    blocks:
+      - kind: examples
+        examples:
+          - german: Der Kaffee ist für *mich*.
+            english: The coffee is for me.
+          - german: Das ist ein Geschenk für *meinen* Bruder.
+            english: This is a present for my brother.
+          - german: Wir fangen ohne *ihn* an.
+            english: We'll start without him.

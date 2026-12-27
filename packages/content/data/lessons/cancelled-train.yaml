@@ -1,0 +1,89 @@
+id: cancelled-train
+level: B1
+status: draft
+title:
+  german: Der Zug fällt aus
+  english: The train is cancelled
+icon: train
+situation: Your train to Leipzig is cancelled, and you ask at the station how to get there.
+dialogue:
+  - speaker: Du
+    german: Entschuldigung, mein Zug nach Leipzig [fällt aus](ausfallen). [Können Sie mir sagen, wann der nächste fährt](koennen-sie-mir-sagen-wann-der-naechste-faehrt)?
+    english: Excuse me, my train to Leipzig is cancelled. Can you tell me when the next one leaves?
+  - speaker: Bahnmitarbeiter
+    german: Der nächste direkte Zug fährt [erst](erst) in zwei Stunden. Aber Sie können auch über Erfurt fahren.
+    english: The next direct train doesn't leave for another two hours. But you can also go via Erfurt.
+  - speaker: Du
+    german: Gilt mein Ticket da auch?
+    english: Is my ticket valid for that too?
+  - speaker: Bahnmitarbeiter
+    german: Ja, die [Zugbindung](zugbindung) ist aufgehoben. Sie [steigen](umsteigen) dann in Erfurt [um](umsteigen) und haben acht Minuten Zeit.
+    english: Yes, you're no longer tied to a specific train. You then change in Erfurt and have eight minutes.
+  - speaker: Du
+    german: Oh, [das ist knapp](das-ist-knapp). Und wenn ich den [Anschluss](anschluss) [verpasse](verpassen)?
+    english: Oh, that's tight. And if I miss the connection?
+  - speaker: Bahnmitarbeiter
+    german: Dann nehmen Sie einfach den nächsten Zug.
+    english: Then just take the next train.
+  - speaker: Du
+    german: Okay. Und [von welchem Gleis fährt der Zug](von-welchem-gleis-faehrt-der-zug)?
+    english: Okay. And which platform does the train leave from?
+  - speaker: Bahnmitarbeiter
+    german: Von [Gleis](gleis) sieben. Er hat gerade fünf Minuten [Verspätung](verspaetung).
+    english: From platform seven. It's running five minutes late at the moment.
+  - speaker: Du
+    german: Dann schaffe ich das noch. Vielen Dank!
+    english: Then I can still make it. Thank you very much!
+  - speaker: Bahnmitarbeiter
+    german: Gern. [Gute Reise](gute-reise)!
+    english: You're welcome. Have a good trip!
+vocab:
+  - gleis
+  - verspaetung
+  - anschluss
+  - zugbindung
+  - ausfallen
+  - umsteigen
+  - verpassen
+  - erst
+  - koennen-sie-mir-sagen-wann-der-naechste-faehrt
+  - von-welchem-gleis-faehrt-der-zug
+  - das-ist-knapp
+  - gute-reise
+grammar:
+  explanation: Start with *Können Sie mir sagen* or *Wissen Sie* to soften a question. The *verb* then goes to the end. Without a question word, use *ob*.
+  blocks:
+    - kind: word-order
+      columns:
+        - label: Opening
+        - label: Link
+        - label: Middle
+        - label: Verb
+          verb: true
+      sentences:
+        - german: ['Können Sie mir sagen,', wann, der Zug, fährt?]
+          english: Can you tell me when the train leaves?
+        - german: ['Wissen Sie,', ob, 'der Zug [Verspätung](verspaetung)', hat?]
+          english: Do you know whether the train is late?
+        - german: ['Ich weiß nicht,', wo, 'ich [umsteigen](umsteigen)', muss.]
+          english: I don't know where I have to change.
+  reference: indirect-questions
+exercises:
+  - kind: gap
+    sentence: Können Sie mir sagen, wann der nächste Zug ___?
+    answer: fährt
+    hint: fahren
+  - kind: gap
+    sentence: Wissen Sie, ___ der Zug Verspätung hat?
+    answer: ob
+    hint: whether
+  - kind: build
+    english: Do I have to change trains?
+    german: Muss ich umsteigen?
+  - kind: gap
+    sentence: Ich habe meinen Anschluss ___.
+    answer: verpasst
+    hint: verpassen, past participle
+  - kind: build
+    english: Can you tell me where platform seven is?
+    german: Können Sie mir sagen, wo Gleis sieben ist?
