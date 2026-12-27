@@ -43,6 +43,7 @@ onBeforeUnmount(() => {
 }
 
 .main {
+  isolation: isolate;
   width: 100%;
   max-width: var(--width-content);
   margin-inline: auto;
