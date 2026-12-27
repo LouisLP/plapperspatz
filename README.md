@@ -23,8 +23,8 @@ Login and sync are optional and stay hidden until a Supabase project is configur
 ## Roadmap
 
 - [x] Scaffold: app shell, design tokens, content pipeline
-- [ ] Learning loop: flashcards, daily session, lesson player
-- [ ] Starter content
+- [x] Learning loop: flashcards, daily session, lesson player
+- [x] Starter content
 - [x] Login and sync
 - [x] Your own words
 
