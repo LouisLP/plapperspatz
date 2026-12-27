@@ -53,7 +53,7 @@ describe('lessons', () => {
     expect(wrapper.get('h1').text()).toBe(entry.title.german)
     expect(wrapper.text()).toContain(entry.situation)
     expect(wrapper.text()).toContain(entry.level)
-    expect(wrapper.text().includes('Draft')).toBe(entry.status === 'draft')
+    expect(wrapper.find('[aria-label^="Checked by AI"]').exists()).toBe(entry.status === 'draft')
   })
 
   it('steps forward in order and back again', async () => {
@@ -83,10 +83,10 @@ describe('lessons', () => {
     expect(wrapper.text()).toContain(plainText(german))
     expect(wrapper.text()).not.toContain(english)
 
-    await wrapper.get('button').trigger('click')
+    await wrapper.get('.step button').trigger('click')
     expect(wrapper.text()).toContain(english)
 
-    await wrapper.get('button').trigger('click')
+    await wrapper.get('.step button').trigger('click')
     expect(wrapper.text()).not.toContain(english)
   })
 

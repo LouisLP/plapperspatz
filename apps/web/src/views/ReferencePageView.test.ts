@@ -24,7 +24,7 @@ describe('reference pages', () => {
     expect(wrapper.findAll('h2').map(heading => heading.text()))
       .toEqual(page.sections.map(({ heading }) => heading))
     expect(wrapper.text()).toContain(page.level)
-    expect(wrapper.text().includes('Draft')).toBe(page.status === 'draft')
+    expect(wrapper.find('[aria-label^="Checked by AI"]').exists()).toBe(page.status === 'draft')
   })
 
   it('labels table columns and rows with header cells', async () => {

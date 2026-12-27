@@ -27,6 +27,7 @@ import palette from '@phosphor-icons/core/bold/palette-bold.svg?raw'
 import pencil from '@phosphor-icons/core/bold/pencil-simple-bold.svg?raw'
 import running from '@phosphor-icons/core/bold/person-simple-run-bold.svg?raw'
 import plus from '@phosphor-icons/core/bold/plus-bold.svg?raw'
+import robot from '@phosphor-icons/core/bold/robot-bold.svg?raw'
 import smiley from '@phosphor-icons/core/bold/smiley-bold.svg?raw'
 import smileyMeh from '@phosphor-icons/core/bold/smiley-meh-bold.svg?raw'
 import smileyWink from '@phosphor-icons/core/bold/smiley-wink-bold.svg?raw'
@@ -64,6 +65,7 @@ export const ICONS = {
   palette,
   pencil,
   plus,
+  robot,
   running,
   smiley,
   'smiley-meh': smileyMeh,

@@ -27,10 +27,14 @@ German learning webapp. Use the terms in `GLOSSARY.md`; read `docs/adr/` before 
 ## Content
 
 - Standard German from Germany, explanations in English.
-- New or changed content is `status: draft`. Only a person sets `reviewed`.
+- New or changed content is `status: draft`, which means checked by AI. Only a person sets `reviewed`.
 - Prefer words and phrases people say out loud in the lesson's situation.
 - Mark vocab in dialogues and examples as `[kümmere mich](sich-kuemmern-um)`, repeating the ID on each part of a split verb. Prefer the longest vocab that fits.
 - Put the part to notice in a reference page or a lesson's grammar between asterisks, as in `an*ge*meldet`.
-- Check gender, plural and perfect forms in a second pass against a dictionary.
+- Before a merge, check new or changed content in a separate pass from the one that wrote it:
+  - gender, plural, present and perfect forms against a dictionary
+  - every German sentence for grammar, and for whether people would say it in that situation
+  - translations against the German
+  - rewrite doubtful sentences or list them in the pull request
 - Never rename or reuse a published vocab ID.
 - This repo is public: no personal details in content, examples or docs.

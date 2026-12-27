@@ -4,6 +4,7 @@ import content from 'virtual:content'
 import { computed, useTemplateRef, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import BackLink from '@/components/BackLink.vue'
+import DraftNote from '@/components/DraftNote.vue'
 import EntryTags from '@/components/EntryTags.vue'
 import FlagLink from '@/components/FlagLink.vue'
 import LessonDialogue from '@/components/LessonDialogue.vue'
@@ -44,7 +45,9 @@ watch(() => step, () => heading.value?.focus({ preventScroll: true }), { flush: 
         {{ lesson.title.english }}
       </p>
     </header>
-    <EntryTags :entry="lesson" />
+    <EntryTags :entry="lesson">
+      <DraftNote :status="lesson.status" />
+    </EntryTags>
     <LessonSteps :id="id" :step="step" />
     <section class="step">
       <h2 ref="heading" tabindex="-1">

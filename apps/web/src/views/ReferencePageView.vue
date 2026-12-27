@@ -3,6 +3,7 @@ import content from 'virtual:content'
 import { computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import BackLink from '@/components/BackLink.vue'
+import DraftNote from '@/components/DraftNote.vue'
 import EntryTags from '@/components/EntryTags.vue'
 import PageStack from '@/components/PageStack.vue'
 import ReferenceSection from '@/components/ReferenceSection.vue'
@@ -21,7 +22,9 @@ const lesson = computed(() => content.lessons.find(entry => entry.id === route.q
     <BackLink v-if="lesson" :to="{ name: 'lesson-step', params: { id: lesson.id, step: 'grammar' } }">
       Back to lesson
     </BackLink>
-    <EntryTags :entry="page" />
+    <EntryTags :entry="page">
+      <DraftNote :status="page.status" />
+    </EntryTags>
     <ReferenceSection v-for="section in page.sections" :key="section.heading" :section="section" />
   </PageStack>
   <PageStack v-else title="Page not found">

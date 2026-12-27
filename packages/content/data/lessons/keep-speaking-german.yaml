@@ -31,7 +31,7 @@ dialogue:
     german: Gern. Essen Sie hier, oder möchten Sie den Kuchen mitnehmen?
     english: Sure. Are you eating here, or would you like to take the cake away?
   - speaker: Du
-    german: Ich esse hier. Danke, dass Sie Deutsch mit mir sprechen!
+    german: Ich esse hier. Danke, dass Sie mit mir Deutsch sprechen!
     english: I'm eating here. Thanks for speaking German with me!
 vocab:
   - fehler
@@ -59,7 +59,7 @@ grammar:
           english: I want to practise because I work here.
         - german: ['Es hilft mir,', wenn, Sie langsam, sprechen.]
           english: It helps me when you speak slowly.
-        - german: ['Danke,', dass, Sie Deutsch mit mir, sprechen!]
+        - german: ['Danke,', dass, Sie mit mir Deutsch, sprechen!]
           english: Thanks for speaking German with me!
   reference: subordinate-clauses
 exercises:

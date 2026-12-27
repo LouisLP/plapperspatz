@@ -5,6 +5,7 @@ import content from 'virtual:content'
 import { computed, ref } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import BackLink from '@/components/BackLink.vue'
+import DraftNote from '@/components/DraftNote.vue'
 import LinkCard from '@/components/LinkCard.vue'
 import StorageProblem from '@/components/StorageProblem.vue'
 import UiButton from '@/components/ui/UiButton.vue'
@@ -50,6 +51,9 @@ async function remove(ownId: OwnWordId): Promise<void> {
     <template v-if="vocab">
       <VocabCard :vocab="vocab">
         <h1><VocabTerm :vocab="vocab" /></h1>
+        <template #note>
+          <DraftNote :status="vocab.status" />
+        </template>
       </VocabCard>
       <div v-if="vocab.kind === 'verb'" class="verb">
         <section class="present">
@@ -95,9 +99,6 @@ async function remove(ownId: OwnWordId): Promise<void> {
           </li>
         </ul>
       </section>
-      <UiCallout v-if="vocab.status === 'draft'" tone="warning">
-        <p>Nobody has reviewed this vocab yet, so it may contain mistakes.</p>
-      </UiCallout>
     </template>
     <h1 v-else-if="!isOwnWordId(id) || ownWords.status === 'ready'">
       This vocab does not exist
