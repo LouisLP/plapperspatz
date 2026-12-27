@@ -23,12 +23,12 @@ describe('vocabForms', () => {
     const vocab = { ...milk, plural: 'Milche' }
     expect(mount(VocabForms, {
       props: { vocab },
-    }).text()).toBe('die Milche')
+    }).text()).toBe('Plural die Milche')
   })
 
   it('says when a noun has no plural', () => {
     expect(mount(VocabForms, {
       props: { vocab: milk },
-    }).text()).toBe('no plural')
+    }).text()).toBe('No plural')
   })
 })

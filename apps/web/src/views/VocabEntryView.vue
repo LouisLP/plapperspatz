@@ -5,23 +5,17 @@ import content from 'virtual:content'
 import { computed, ref } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import BackLink from '@/components/BackLink.vue'
-import EntryCard from '@/components/EntryCard.vue'
-import FlagLink from '@/components/FlagLink.vue'
-import GrammarHint from '@/components/GrammarHint.vue'
-import SpokenGerman from '@/components/SpokenGerman.vue'
+import LinkCard from '@/components/LinkCard.vue'
 import StorageProblem from '@/components/StorageProblem.vue'
 import UiButton from '@/components/ui/UiButton.vue'
 import UiCallout from '@/components/ui/UiCallout.vue'
 import UiConfirm from '@/components/ui/UiConfirm.vue'
 import UiIcon from '@/components/ui/UiIcon.vue'
 import VerbForms from '@/components/VerbForms.vue'
-import VocabExample from '@/components/VocabExample.vue'
+import VocabCard from '@/components/VocabCard.vue'
 import VocabPreview from '@/components/VocabPreview.vue'
 import VocabTerm from '@/components/VocabTerm.vue'
-import WordType from '@/components/WordType.vue'
 import { useOwnWords } from '@/composables/useOwnWords.ts'
-import { flagVocabUrl } from '@/flag/flagUrl.ts'
-import { spokenVocab } from '@/vocab/spokenVocab.ts'
 
 const { id } = defineProps<{ id: string }>()
 
@@ -38,6 +32,7 @@ const lessons = computed(() => content.lessons.filter(lesson => lesson.vocab.inc
 const related = computed(() => ownWords.value.status === 'ready' && ownVocab.value
   ? ownWords.value.vocab.filter(entry => entry.id !== id).slice(0, 8)
   : content.vocab.filter(entry => entry.id !== id && lessons.value.some(lesson => lesson.vocab.includes(entry.id))))
+const perfectTense = content.references.find(page => page.id === 'perfect-tense')
 const deleteFailed = ref(false)
 
 async function remove(ownId: OwnWordId): Promise<void> {
@@ -53,69 +48,45 @@ async function remove(ownId: OwnWordId): Promise<void> {
       Back to vocab
     </BackLink>
     <template v-if="vocab">
-      <EntryCard :entry="vocab">
-        <SpokenGerman :german="spokenVocab(vocab)">
-          <h1><VocabTerm :vocab="vocab" /></h1>
-        </SpokenGerman>
-        <p>{{ vocab.english }}</p>
-        <dl class="details">
-          <div>
-            <dt>Type</dt>
-            <dd><WordType :kind="vocab.kind" /></dd>
-          </div>
-          <div v-if="vocab.kind === 'noun'">
-            <dt>Plural</dt>
-            <dd v-if="vocab.plural" lang="de">
-              die {{ vocab.plural }}
-            </dd>
-            <dd v-else>
-              No plural
-            </dd>
-          </div>
-          <div v-if="vocab.kind === 'verb'">
-            <dt>Present</dt>
-            <dd>
-              <VerbForms :present="vocab.present" />
-            </dd>
-          </div>
-          <div v-if="vocab.kind === 'verb'">
-            <dt>Perfect</dt>
-            <dd lang="de">
-              {{ vocab.perfect }}
-            </dd>
-            <dd>
-              <GrammarHint id="perfect-tense" />
-            </dd>
-          </div>
-          <div v-if="vocab.example">
-            <dt>Example</dt>
-            <dd>
-              <VocabExample :vocab="vocab" />
-            </dd>
-          </div>
-          <div v-if="vocab.status !== 'own'">
-            <dt>Lessons</dt>
-            <dd v-for="lesson in lessons" :key="lesson.id">
-              <RouterLink :to="{ name: 'lesson', params: { id: lesson.id } }" lang="de">
-                {{ lesson.title.german }}
-              </RouterLink>
-            </dd>
-            <dd v-if="lessons.length === 0">
-              Not used in a lesson yet
-            </dd>
-          </div>
-        </dl>
-      </EntryCard>
-      <UiCallout v-if="vocab.kind === 'verb' && vocab.perfect.startsWith('ist ')" tone="tip">
-        <p>
-          The perfect uses <strong lang="de">sein</strong>, not <strong lang="de">haben</strong>:
-          say “<span lang="de">ich bin</span>”, not “<span lang="de">ich habe</span>”.
-        </p>
-      </UiCallout>
-      <UiCallout v-if="vocab.status === 'draft'" tone="warning">
-        <p>Nobody has reviewed this vocab yet, so it may contain mistakes.</p>
-        <FlagLink :href="flagVocabUrl(vocab)" />
-      </UiCallout>
+      <VocabCard :vocab="vocab">
+        <h1><VocabTerm :vocab="vocab" /></h1>
+      </VocabCard>
+      <div v-if="vocab.kind === 'verb'" class="verb">
+        <section class="present">
+          <h2 class="tense">
+            Present
+          </h2>
+          <VerbForms class="forms" :present="vocab.present" />
+        </section>
+        <div class="perfect">
+          <UiCallout v-if="vocab.perfect.startsWith('ist ')" tone="tip">
+            <p>
+              The perfect uses <strong lang="de">sein</strong>, not <strong lang="de">haben</strong>:
+              say “<span lang="de">ich bin</span>”, not “<span lang="de">ich habe</span>”.
+            </p>
+          </UiCallout>
+          <LinkCard
+            v-if="perfectTense"
+            icon="book-open"
+            :to="{ name: 'reference-page', params: { id: perfectTense.id } }"
+            :summary="perfectTense.summary"
+          >
+            {{ perfectTense.title }}
+          </LinkCard>
+        </div>
+      </div>
+      <section v-if="lessons.length > 0" class="group">
+        <h2>In lessons</h2>
+        <LinkCard
+          v-for="lesson in lessons"
+          :key="lesson.id"
+          icon="graduation-cap"
+          :to="{ name: 'lesson', params: { id: lesson.id } }"
+          :summary="lesson.situation"
+        >
+          <span lang="de">{{ lesson.title.german }}</span>
+        </LinkCard>
+      </section>
       <section v-if="related.length > 0" :key="vocab.id">
         <h2>{{ ownVocab ? 'More of your words' : 'From the same lesson' }}</h2>
         <ul class="related">
@@ -124,6 +95,9 @@ async function remove(ownId: OwnWordId): Promise<void> {
           </li>
         </ul>
       </section>
+      <UiCallout v-if="vocab.status === 'draft'" tone="warning">
+        <p>Nobody has reviewed this vocab yet, so it may contain mistakes.</p>
+      </UiCallout>
     </template>
     <h1 v-else-if="!isOwnWordId(id) || ownWords.status === 'ready'">
       This vocab does not exist
@@ -156,26 +130,40 @@ async function remove(ownId: OwnWordId): Promise<void> {
 
 <style scoped>
 .page,
-.details {
+.group,
+.perfect {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
   gap: var(--gap-stack);
 }
 
-.details {
-  margin-top: var(--gap-stack);
-  overflow-wrap: anywhere;
+.verb {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--width-column)), 1fr));
+  align-items: start;
+  gap: var(--gap-stack);
+}
+
+.present {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.tense {
+  padding: var(--inset-control);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.forms {
+  padding: var(--inset-card);
 }
 
 .related {
   display: flex;
   flex-wrap: wrap;
   column-gap: var(--gap-stack);
-}
-
-dt {
-  color: var(--color-text-muted);
-  font-size: var(--text-small);
-  font-weight: 700;
 }
 
 .actions {

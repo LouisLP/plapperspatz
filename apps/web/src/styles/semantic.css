@@ -38,18 +38,22 @@
   --text-heading: var(--size-lg);
   --text-title: var(--size-xl);
 
+  --gap-text: var(--space-1);
   --gap-inline: var(--space-2);
   --gap-stack: var(--space-4);
   --gap-section: var(--space-8);
   --inset-control: var(--space-2) var(--space-4);
   --inset-group: var(--space-1);
   --inset-cell: var(--space-2);
+  --inset-tile: var(--space-2) var(--space-1);
+  --inset-row: var(--space-3) var(--space-4);
   --inset-card: var(--space-4);
   --inset-callout: var(--space-4) var(--space-4) var(--space-4) var(--space-8);
   --inset-page: var(--space-4);
   --control-height: 2.75rem;
   --icon-size: 1.25rem;
   --icon-size-large: var(--space-8);
+  --icon-size-backdrop: 6rem;
   --flag-width: 1.25rem;
   --slider-track: 0.75rem;
   --slider-thumb: 1.5rem;
@@ -63,6 +67,7 @@
 
   --width-content: 44rem;
   --width-column: 16rem;
+  --width-tile: 4.75rem;
   --width-hover-card: 20rem;
 }
 

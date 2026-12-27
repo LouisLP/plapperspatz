@@ -3,6 +3,7 @@ import { LEVELS } from '@plapperspatz/core'
 import content from 'virtual:content'
 import { RouterLink } from 'vue-router'
 import EntryCard from '@/components/EntryCard.vue'
+import LevelHeading from '@/components/LevelHeading.vue'
 import PageStack from '@/components/PageStack.vue'
 
 const groups = LEVELS
@@ -16,7 +17,7 @@ const groups = LEVELS
 <template>
   <PageStack title="Lessons">
     <section v-for="{ level, lessons } in groups" :key="level" class="group">
-      <h2>{{ level }}</h2>
+      <LevelHeading :level="level" />
       <EntryCard v-for="lesson in lessons" :key="lesson.id" :entry="lesson" hide-level>
         <h3 lang="de">
           <RouterLink class="link" :to="{ name: 'lesson', params: { id: lesson.id } }">
