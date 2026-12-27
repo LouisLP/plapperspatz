@@ -5,18 +5,75 @@ title: Clauses with weil, wenn and dass
 summary: After words like weil, wenn and dass, the conjugated verb goes to the end.
 sections:
   - heading: The verb goes to the end
-    body: 'Compare the two sentences: Ich wohne hier. Ich lerne Deutsch, weil ich hier wohne. There is always a comma before the new clause.'
-    table:
-      columns: [Word, English, Example]
-      rows:
-        - [weil, because, 'Ich übe, weil ich hier wohne.']
-        - [wenn, 'if, when', 'Es hilft mir, wenn Sie langsam sprechen.']
-        - [dass, that, 'Ich glaube, dass ich das verstanden habe.']
-        - [ob, whether, 'Ich weiß nicht, ob das richtig ist.']
-        - [obwohl, although, 'Ich spreche Deutsch, obwohl ich Fehler mache.']
+    body: The word after the comma opens a new clause and sends its *verb* to the end.
+    blocks:
+      - kind: word-order
+        columns:
+          - label: Main clause
+          - label: Word
+          - label: Middle
+          - label: Verb
+            verb: true
+        sentences:
+          - german: ['Ich [übe](ueben),', '[weil](weil)', ich hier, wohne.]
+            english: I'm practising because I live here.
+          - german: ['Es hilft mir,', wenn, Sie langsam, sprechen.]
+            english: It helps me when you speak slowly.
+          - german: ['Ich glaube,', dass, das richtig, ist.]
+            english: I think that's right.
+      - kind: callout
+        tone: warning
+        text: There is always a *comma* between the two clauses.
+  - heading: Words that do this
+    body: Learn these five first.
+    blocks:
+      - kind: table
+        columns: [Word, English]
+        rows:
+          - [weil, because]
+          - [wenn, 'if, when']
+          - [dass, that]
+          - [ob, whether]
+          - [obwohl, although]
+      - kind: examples
+        examples:
+          - german: Ich weiß nicht, *ob* das richtig *ist*.
+            english: I don't know whether that's right.
+          - german: Ich spreche Deutsch, *obwohl* ich [Fehler](fehler) *mache*.
+            english: I speak German although I make mistakes.
   - heading: Two verbs
-    body: 'When there are two verbs, the conjugated one comes last: weil ich Deutsch lernen möchte, weil ich das nicht verstanden habe.'
+    body: When there are two verbs, the *conjugated* one comes last.
+    blocks:
+      - kind: examples
+        examples:
+          - german: Ich [übe](ueben), [weil](weil) ich Deutsch lernen *möchte*.
+            english: I'm practising because I'd like to learn German.
+          - german: Ich frage, [weil](weil) ich das nicht verstanden *habe*.
+            english: I'm asking because I didn't understand that.
   - heading: Starting with the clause
-    body: 'If the clause comes first, the main verb follows directly after the comma: Wenn ich einen Fehler mache, können Sie mich gern verbessern.'
-  - heading: Denn, aber, und
-    body: 'Denn also means "because", but it does not change the word order: Ich übe, denn ich wohne hier. The same goes for und, aber and oder.'
+    body: If the clause comes first, the main *verb* follows directly after the comma.
+    blocks:
+      - kind: word-order
+        columns:
+          - label: First clause
+          - label: Verb
+            verb: true
+          - label: Rest
+        sentences:
+          - german: ['Wenn ich Zeit habe,', rufe, ich dich an.]
+            english: If I have time, I'll call you.
+          - german: ['[Weil](weil) ich krank bin,', bleibe, ich zu Hause.]
+            english: Because I'm ill, I'm staying at home.
+  - heading: Weil or denn?
+    body: '*Denn* also means "because", but it does not move the verb. The same goes for *und*, *aber* and *oder*.'
+    blocks:
+      - kind: comparison
+        sides:
+          - title: weil moves the verb
+            examples:
+              - german: Ich [übe](ueben), [weil](weil) ich hier *wohne*.
+                english: I'm practising because I live here.
+          - title: denn does not
+            examples:
+              - german: Ich [übe](ueben), denn ich *wohne* hier.
+                english: I'm practising because I live here.

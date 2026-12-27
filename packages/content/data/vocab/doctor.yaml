@@ -51,6 +51,13 @@
   level: A2
   status: draft
   german: wehtun
+  present:
+    ich: tue weh
+    du: tust weh
+    er: tut weh
+    wir: tun weh
+    ihr: tut weh
+    sie: tun weh
   perfect: hat wehgetan
   english: to hurt (+ dative)
   example:
@@ -62,6 +69,13 @@
   level: A2
   status: draft
   german: sich ausruhen
+  present:
+    ich: ruhe mich aus
+    du: ruhst dich aus
+    er: ruht sich aus
+    wir: ruhen uns aus
+    ihr: ruht euch aus
+    sie: ruhen sich aus
   perfect: hat sich ausgeruht
   english: to rest
   example:
@@ -73,6 +87,13 @@
   level: B1
   status: draft
   german: krankschreiben
+  present:
+    ich: schreibe krank
+    du: schreibst krank
+    er: schreibt krank
+    wir: schreiben krank
+    ihr: schreibt krank
+    sie: schreiben krank
   perfect: hat krankgeschrieben
   english: to sign (someone) off work sick
   example:

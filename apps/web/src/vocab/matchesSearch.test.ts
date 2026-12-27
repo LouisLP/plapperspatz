@@ -34,6 +34,14 @@ const close: Vocab = {
   ...shared,
   kind: 'verb',
   german: 'schließen',
+  present: {
+    ich: 'schließe',
+    du: 'schließt',
+    er: 'schließt',
+    wir: 'schließen',
+    ihr: 'schließt',
+    sie: 'schließen',
+  },
   perfect: 'hat geschlossen',
   english: 'to close (a door)',
 }

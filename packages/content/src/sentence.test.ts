@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { hasOnlyCompleteMarks, markedVocab, parseGerman, plainText } from './sentence.ts'
+import { hasOnlyCompleteFocus, hasOnlyCompleteMarks, markedVocab, parseFocused, parseFocusedGerman, parseGerman, plainText } from './sentence.ts'
 
 const split = 'Ich [kümmere mich](sich-kuemmern-um) sofort [darum](sich-kuemmern-um).'
 
@@ -29,5 +29,45 @@ describe('a marked sentence', () => {
     'Ein [Termin] (termin).',
   ])('is incomplete in "%s"', (source) => {
     expect(hasOnlyCompleteMarks(source)).toBe(false)
+  })
+})
+
+describe('an example with a focus', () => {
+  it('separates the focus and keeps its marks', () => {
+    expect(parseFocusedGerman('*[Füllen](ausfuellen)* Sie das *[aus](ausfuellen)*.')).toEqual([
+      {
+        german: [
+          { text: 'Füllen', vocab: 'ausfuellen' },
+        ],
+        focused: true,
+      },
+      {
+        german: [' Sie das '],
+        focused: false,
+      },
+      {
+        german: [
+          { text: 'aus', vocab: 'ausfuellen' },
+        ],
+        focused: true,
+      },
+      {
+        german: ['.'],
+        focused: false,
+      },
+    ])
+  })
+
+  it('can cover part of a word', () => {
+    expect(parseFocused('an*ge*meldet')).toEqual([
+      { text: 'an', focused: false },
+      { text: 'ge', focused: true },
+      { text: 'meldet', focused: false },
+    ])
+  })
+
+  it('is incomplete when the focus never ends', () => {
+    expect(hasOnlyCompleteFocus('*Mir ist kalt.')).toBe(false)
+    expect(hasOnlyCompleteFocus('*Mir* ist kalt.')).toBe(true)
   })
 })

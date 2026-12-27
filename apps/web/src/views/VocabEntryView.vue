@@ -14,6 +14,7 @@ import UiButton from '@/components/ui/UiButton.vue'
 import UiCallout from '@/components/ui/UiCallout.vue'
 import UiConfirm from '@/components/ui/UiConfirm.vue'
 import UiIcon from '@/components/ui/UiIcon.vue'
+import VerbForms from '@/components/VerbForms.vue'
 import VocabExample from '@/components/VocabExample.vue'
 import VocabPreview from '@/components/VocabPreview.vue'
 import VocabTerm from '@/components/VocabTerm.vue'
@@ -69,6 +70,12 @@ async function remove(ownId: OwnWordId): Promise<void> {
             </dd>
             <dd v-else>
               No plural
+            </dd>
+          </div>
+          <div v-if="vocab.kind === 'verb'">
+            <dt>Present</dt>
+            <dd>
+              <VerbForms :present="vocab.present" />
             </dd>
           </div>
           <div v-if="vocab.kind === 'verb'">

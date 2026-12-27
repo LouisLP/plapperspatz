@@ -45,16 +45,19 @@
   --inset-page: var(--space-4);
   --control-height: 2.75rem;
   --icon-size: 1.25rem;
+  --flag-width: 1.25rem;
   --slider-track: 0.75rem;
   --slider-thumb: 1.5rem;
 
   --radius-control: var(--radius-full);
   --radius-card: var(--radius-m);
+  --radius-flag: var(--radius-xs);
   --radius-dialog: var(--radius-l);
 
   --shadow-floating: 0 0.5rem 1.5rem rgb(31 24 19 / 20%);
 
   --width-content: 44rem;
+  --width-column: 16rem;
   --width-hover-card: 20rem;
 }
 

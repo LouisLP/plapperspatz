@@ -92,6 +92,39 @@ describe('invalid files', () => {
     await expect(loadContent(dataDir)).rejects.toThrow(problem)
   })
 
+  it.each([
+    {
+      block: '{ kind: table, columns: [Verb, Perfect], rows: [[wohnen]] }',
+      problem: 'reference "past" has uneven columns in "Forms"',
+    },
+    {
+      block: '{ kind: word-order, columns: [{ label: Start }, { label: Verb }], sentences: [{ german: [Ich], english: I }] }',
+      problem: 'reference "past" has uneven columns in "Forms"',
+    },
+    {
+      block: '{ kind: examples, examples: [{ german: "Ich [gehe](gehen).", english: I am going. }] }',
+      problem: 'an example in reference "past" marks unknown vocab "gehen"',
+    },
+    {
+      block: '{ kind: examples, examples: [{ german: "Ich *gehe.", english: I am going. }] }',
+      problem: 'the focus must look like',
+    },
+  ])('rejects the reference block $block', async ({ block, problem }) => {
+    await writeFile(join(dataDir, 'reference', 'past.yaml'), `
+id: past
+level: A2
+status: draft
+title: The past
+summary: Talk about the past.
+sections:
+  - heading: Forms
+    body: Learn these.
+    blocks:
+      - ${block}
+`)
+    await expect(loadContent(dataDir)).rejects.toThrow(problem)
+  })
+
   it('rejects an id that could belong to an own word', async () => {
     await writeFile(join(dataDir, 'vocab', 'home.yaml'), `
 - id: ${ownWordId('na-ja')}

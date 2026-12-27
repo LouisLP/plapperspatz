@@ -5,18 +5,65 @@ title: The perfect tense
 summary: Use haben or sein with a past participle to talk about the past in conversation.
 sections:
   - heading: How it works
-    body: 'Haben or sein takes the second position and the participle goes to the end: Wir haben uns im Urlaub kennengelernt. In conversation this covers both "we met" and "we have met".'
-  - heading: Haben or sein
-    body: 'Most verbs take haben, including reflexive verbs like sich unterhalten. Verbs without an object take sein when they describe a move from one place to another or a change of state: Ich bin umgezogen. Ich bin eingeschlafen. Sein and bleiben also take sein: Ich bin zu Hause geblieben.'
+    body: '*Haben* or *sein* comes second and the *participle* goes to the end.'
+    blocks:
+      - kind: word-order
+        columns:
+          - label: Start
+          - label: Verb
+            verb: true
+          - label: Middle
+          - label: Participle
+            verb: true
+        sentences:
+          - german: [Ich, habe, heute, gearbeitet.]
+            english: I worked today.
+          - german: [Wir, haben, '[uns](sich-unterhalten) lange', '[unterhalten](sich-unterhalten).']
+            english: We talked for a long time.
+          - german: [Gestern, bin, ich früh, gegangen.]
+            english: I left early yesterday.
+      - kind: callout
+        tone: tip
+        text: In conversation, this covers both *we talked* and *we have talked*.
+  - heading: Haben or sein?
+    body: Most verbs take *haben*. Verbs without an object take *sein* when something moves from one place to another or changes state.
+    blocks:
+      - kind: comparison
+        sides:
+          - title: haben
+            examples:
+              - german: Ich *habe* das Formular *[ausgefüllt](ausfuellen)*.
+                english: I filled in the form.
+              - german: Wir *haben* uns im Urlaub *[kennengelernt](kennenlernen)*.
+                english: We met on holiday.
+          - title: sein
+            examples:
+              - german: Ich *bin* letztes Jahr *[umgezogen](umziehen)*.
+                english: I moved last year.
+              - german: Ich *bin* sofort *eingeschlafen*.
+                english: I fell asleep straight away.
+      - kind: callout
+        tone: warning
+        text: '*Bleiben* takes sein too, although nothing moves: ich *bin* zu Hause *geblieben*.'
   - heading: Building the participle
-    body: Regular participles end in t, and many irregular ones end in en. Learn the irregular ones together with haben or sein.
-    table:
-      columns: [Type, Verb, Perfect]
-      rows:
-        - [regular, wohnen, hat gewohnt]
-        - [irregular, sprechen, hat gesprochen]
-        - [separable, umziehen, ist umgezogen]
-        - [no ge after an unstressed prefix, verstehen, hat verstanden]
-        - [no ge with ieren, telefonieren, hat telefoniert]
+    body: Regular participles end in *t*, and many irregular ones end in *en*. Learn those together with haben or sein.
+    blocks:
+      - kind: table
+        columns: [Verb, Perfect, Type]
+        rows:
+          - [wohnen, 'hat *ge*wohn*t*', regular]
+          - [sprechen, 'hat *ge*sproch*en*', irregular]
+          - [umziehen, 'ist um*ge*zog*en*', separable]
+          - [verstehen, 'hat verstand*en*', no ge after an unstressed prefix]
+          - [telefonieren, 'hat telefonier*t*', no ge with ieren]
   - heading: Verbs that prefer the simple past
-    body: 'With sein, haben and verbs like können and müssen, people usually use the simple past, even in conversation: Ich war müde. Ich hatte Fieber. Ich musste arbeiten.'
+    body: With *sein*, *haben* and verbs like *können* and *müssen*, people usually use the simple past, even in conversation.
+    blocks:
+      - kind: examples
+        examples:
+          - german: Ich *war* müde.
+            english: I was tired.
+          - german: Ich *hatte* [Fieber](fieber).
+            english: I had a temperature.
+          - german: Ich *musste* arbeiten.
+            english: I had to work.

@@ -15,6 +15,13 @@
   level: A2
   status: draft
   german: kennenlernen
+  present:
+    ich: lerne kennen
+    du: lernst kennen
+    er: lernt kennen
+    wir: lernen kennen
+    ihr: lernt kennen
+    sie: lernen kennen
   perfect: hat kennengelernt
   english: to meet (for the first time), to get to know
   example:
@@ -26,6 +33,13 @@
   level: B1
   status: draft
   german: sich unterhalten
+  present:
+    ich: unterhalte mich
+    du: unterhältst dich
+    er: unterhält sich
+    wir: unterhalten uns
+    ihr: unterhaltet euch
+    sie: unterhalten sich
   perfect: hat sich unterhalten
   english: to chat, to have a conversation
   example:
@@ -37,6 +51,13 @@
   level: A2
   status: draft
   german: umziehen
+  present:
+    ich: ziehe um
+    du: ziehst um
+    er: zieht um
+    wir: ziehen um
+    ihr: zieht um
+    sie: ziehen um
   perfect: ist umgezogen
   english: to move (house)
   example:

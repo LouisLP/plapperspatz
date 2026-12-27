@@ -63,6 +63,13 @@
   level: A2
   status: draft
   german: sich anmelden
+  present:
+    ich: melde mich an
+    du: meldest dich an
+    er: meldet sich an
+    wir: melden uns an
+    ihr: meldet euch an
+    sie: melden sich an
   perfect: hat sich angemeldet
   english: to register
   example:
@@ -74,6 +81,13 @@
   level: A2
   status: draft
   german: ausfüllen
+  present:
+    ich: fülle aus
+    du: füllst aus
+    er: füllt aus
+    wir: füllen aus
+    ihr: füllt aus
+    sie: füllen aus
   perfect: hat ausgefüllt
   english: to fill in, to fill out
   example:
@@ -85,6 +99,13 @@
   level: A2
   status: draft
   german: mitbringen
+  present:
+    ich: bringe mit
+    du: bringst mit
+    er: bringt mit
+    wir: bringen mit
+    ihr: bringt mit
+    sie: bringen mit
   perfect: hat mitgebracht
   english: to bring along
   example:
@@ -96,6 +117,13 @@
   level: A2
   status: draft
   german: unterschreiben
+  present:
+    ich: unterschreibe
+    du: unterschreibst
+    er: unterschreibt
+    wir: unterschreiben
+    ihr: unterschreibt
+    sie: unterschreiben
   perfect: hat unterschrieben
   english: to sign
   example:
