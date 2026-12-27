@@ -18,5 +18,11 @@ const { status } = defineProps<{ status: AnyVocab['status'] }>()
 .note {
   display: inline-flex;
   margin: calc((var(--icon-size) - var(--control-height)) / 2);
+  opacity: 0.25;
+}
+
+.note:hover,
+.note:focus-within {
+  opacity: 1;
 }
 </style>
